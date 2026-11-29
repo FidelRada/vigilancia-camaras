@@ -11,9 +11,13 @@ Origen: copia sin historial de `Final/mvp2` (commit `c0b117f`). Adaptado en D0/D
   cualquier equipo de la red local alcanza el login de Odoo (oficina) y la ruta `GET /clip/<id>` (cámaras). El clip exige el token de servicio y TLS;
   el login de Odoo exige usuario y contraseña. No hay segmentación de red ni lista de IP permitidas en Compose: eso es del cortafuegos del anfitrión.
 - **Cifras «de una laptop; no extrapolables al servidor del condominio».**
-- **El modo simulado no aísla.** En `ENLACE=simulado` las dos pilas comparten la red Docker `condo_dist_enlace` (no `internal`): sus contenedores
-  `odoo`, `condo_ofi_proxy`, `conector` y `condo_cam_proxy` se ven entre sí por IP y por el puerto interno del servicio (8069, 8000), sin pasar por TLS, y tienen
-  salida a Internet. En modo `lan` cada repo usa su propia red de salida (`condo_ofi_salida` / `condo_cam_salida`) y esa exposición queda dentro de cada computadora.
+- **Qué se ve en la red de enlace (modo simulado, D3).** `odoo` y `conector` están en `condo_dist_enlace` solo para SALIR hacia el otro lado, pero **no escuchan en esa red**:
+  `conector` liga su servidor a `BIND_HOST=10.78.2.10` y `odoo` a `http_interface = 10.79.2.10` (IPs fijas de sus redes `core`; los proxies los alcanzan por los alias `conector-core` y
+  `odoo-core`, así no resuelven la IP del enlace). Verificado con un contenedor auxiliar (`camaras/pruebas/distribuido/escanea_enlace.sh`: puertos 1-10000 de cada miembro): abiertos solo
+  **443** (`condo_ofi_proxy`) y **8443** (`condo_cam_proxy`). El TLS sigue siendo extremo a extremo y verificado: el conector verifica al proxy de la oficina con `ODOO_CA` y Odoo al proxy de
+  cámaras con `condo.conector_ca`; cada TLS termina en el proxy del lado que sirve. Límites: (1) la garantía es de la aplicación (a qué IP se liga), no de la red: un contenedor de la red de enlace aún
+  puede resolver el nombre `odoo` y enviar paquetes a esos contenedores; `check_policy` exige `BIND_HOST`/`http_interface` = IP fija de `core` y el escaneo de `verifica_camaras.sh` lo comprueba en vivo;
+  (2) `odoo` y `conector` conservan salida a Internet por esa red. En modo `lan` cada repo usa su propia red de salida (`condo_ofi_salida` / `condo_cam_salida`) y nada se publica salvo el proxy.
 - **Odoo y el conector salen por una red no interna.** Para poder llamar al otro lado, `odoo` (oficina) y `conector` (cámaras) pertenecen a la red de enlace; por eso ya
   no están en una red solo interna como en mvp2 (donde no podían salir a Internet). Mitigaciones: ninguno publica puertos, el token de clip y la clave del bot van por archivo,
   y las listas de salida deben controlarse en el cortafuegos del anfitrión (no está en este repo).
@@ -55,7 +59,22 @@ Los instrumentos `frigate-sim` y `odoo-stub` no están en este repo (solo sobrev
 - **Objeto visto a mitad de vida:** si el `new` se pierde, la permanencia se cuenta desde `start_time` del objeto (puede sobrestimar si entró a la zona después de aparecer).
 - **Antirrebote y continuidad A12:** con dos objetos simultáneos de la misma clave (cámara, zona, etiqueta, regla), la ausencia se calcula con la última salida; el segundo infractor simultáneo no recibe aviso propio (declarado en el plan).
 - **Pruebas largas:** los escenarios de 5 min o más (ESC-09 a ESC-15) se probaron con reloj virtual; en vivo solo ESC-30. Los accesos (ESC-16 a ESC-22) son de la Fase 4.
-- **Entrega:** FIFO estricta (una petición atascada retiene la cola hasta el tope: 12 intentos, ~270 s con la configuración de partida); los fallidos se devuelven a la cola a mano (`cli reintentar_fallidos`); tras 401/403 la cola se reanuda a mano (`cli reanudar`).
+- **Entrega:** FIFO estricta; los fallidos se devuelven a la cola a mano (`cli reintentar_fallidos`); tras 401/403 la cola se reanuda a mano (`cli reanudar`).
+  **Corte largo del enlace (D3):** la oficina inaccesible (red caída, timeout, 502/504 del proxy) ya NO agota `tope_reintentos`: el evento espera en la cola (SQLite en el volumen del
+  conector, sin tope de tamaño propio) con reintentos cada `backoff_max_s` (30 s) y la alerta `odoo_inaccesible` desde el 3.er intento; al volver se entrega todo en orden (probado con un corte de 310 s: 250/250,
+  0 duplicados, 0 fallidos). Siguen yendo a `fallidos` los 4xx de negocio y los 500/503 que devuelve el propio Odoo tras 12 intentos (~270 s): ahí sí hay que mirar el mensaje y reintentar con `cli reintentar_fallidos`.
+  Un corte de horas o días acumula la cola en disco (no se probó más de 5 min).
+- **Orden de borrado con Frigate caído o arrancando (D3):** el conector es quien llama a Frigate (DELETE). Si Frigate no responde (red) o contesta 500/502/503/504 (arranca en ~90 s), la orden sigue
+  pendiente y se reintenta cada 60 s; pasado el tope (6 intentos) se emite la alerta CRÍTICA `borrado_atascado_N`, pero no se abandona. Un 4xx explícito de Frigate (salvo 404 = ya inexistente) sí deja la orden
+  `fallida` (alerta crítica; reabrir a mano). Con la computadora de cámaras apagada la orden espera en Odoo (`pendiente`) y se ejecuta cuando el conector vuelva a sondear (cada 5 s). Lo mismo NO se aplicó
+  a la copia del clip al confirmar (`copia.py`, 6 intentos): con Frigate caído más de ~2 min esa copia se cierra como fallida.
+- **Desfase de reloj entre las dos computadoras (D3).** Las claves de idempotencia no dependen del reloj de Odoo (incidencias: `frigate_id|regla`; accesos: `int(t_d)` con la hora del evento de Frigate,
+  de la misma máquina que el conector) y los plazos los calcula Odoo con su reloj, así que un desfase constante no duplica ni pierde eventos. Lo único que compara ambos relojes es `recibir_acceso`:
+  cámaras adelantada más de 5 min => `fecha_hora` se ajusta a la hora de Odoo (`fecha_ajustada`), con lo que esos accesos pierden su orden fino; atrasada => se guardan con la hora atrasada (hasta 30 días de
+  antigüedad; más antiguos se rechazan con 422). `revisa_reloj.sh` avisa (>2 s) solo al arrancar: NTP en ambas computadoras es un requisito, no una comprobación continua.
+- **Secretos en disco (D3).** `secrets/` es 0700 y sus archivos 0644 a propósito (los contenedores corren con otros uid); la clave del bot en oficina es 0600. Cualquier persona del grupo `docker` del
+  anfitrión puede leerlos: es el modelo de amenaza declarado (anfitrión de confianza). `cache/ca` solo contiene certificados públicos (se comprueba que no haya `PRIVATE KEY`).
+
 - **Gancho de pruebas:** `servicios/conector/config/prueba.yaml` (ignorado por git) sobrescribe `reglas.yaml` y `cli reset` vacía el estado; no deben existir en operación real.
 - **Stub ≠ Odoo:** la Fase 1 no ejercita JSON-2 real ni el permiso mínimo del bot; `mail.activity` de alertas es de mejor esfuerzo.
 - Trivy de las imágenes propias 0.2.0: sin vulnerabilidades críticas con corrección; la excepción propuesta de postgres:16.16-alpine sigue pendiente del autor.
