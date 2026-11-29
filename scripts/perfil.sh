@@ -24,7 +24,7 @@ if [ "$SECO" = 0 ]; then
   docker compose "${CF[@]}" -p "$P" --profile pipeline down --remove-orphans
 fi
 if [ "$PERFIL" = camaras ]; then
-  if ss -ltn | awk '{print $4}' | grep -qE "[:.]$PUERTO_CAMARAS$"; then echo "ERROR: el puerto $PUERTO_CAMARAS esta ocupado" >&2; exit 1; fi
+  if [ "$SECO" = 0 ] && ss -ltn | awk '{print $4}' | grep -qE "[:.]$PUERTO_CAMARAS$"; then echo "ERROR: el puerto $PUERTO_CAMARAS esta ocupado" >&2; exit 1; fi
   for f in mqtt_conector_password mqtt_frigate_password mosquitto_passwd odoo_bot_api_key token_clip_servicio; do
     [ -s "secrets/$f" ] || { echo "ERROR: falta secrets/$f (scripts/gen_secrets.sh; odoo_bot_api_key se copia de la oficina)" >&2; exit 1; }
   done
