@@ -1,0 +1,23 @@
+# Politica que check_policy.py exige a la configuracion del repo CAMARAS (T0.8). Los controles VERIFICAN la configuracion, no la operacion real.
+plazos:
+  foto_sin_confirmar_dias: 3
+  infraccion_dias: 90
+  accesos_dias: 30
+copias_max_dias: 90
+puertos_host_prohibidos: [5000, 5432, 1883, 8000, 8554, 8971]   # nunca publicados en el host
+host_ip_obligatoria: 127.0.0.1     # valor POR DEFECTO del compose; en modo lan scripts/enlace.sh pone IP_CAMARAS (IP concreta, nunca 0.0.0.0)
+password_min: 12
+clave_api_caducidad_max_dias: 90
+escala_tiempo: 1
+grupos_requeridos: [condo_revisor, condo_administrador, condo_consulta, condo_residente]
+facial:
+  enabled: false
+  save_attempts_max: 1
+  umbral_min: 0.9
+frigate:
+  inercia_zona: 3
+# Reglas del MVP distribuido (D1)
+distribuido:
+  sin_puertos: [frigate, mosquitto, conector, mediamtx, cam-sim, cam-web]   # estos servicios no llevan `ports`
+  unico_publicador: proxy_cam                                                # el unico servicio que publica un puerto
+  en_enlace: [conector, proxy_cam]                                           # los unicos servicios en la red de enlace
