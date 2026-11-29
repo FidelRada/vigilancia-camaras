@@ -223,7 +223,8 @@ class S(socketserver.ThreadingMixIn, http.server.HTTPServer):
 
 
 if __name__ == "__main__":
-    CLI = Cliente(HOST_MQTT, PUERTO_MQTT, "frigate-sim", "frigate_sim", CLAVE_MQTT, keepalive=30)
+    # MQTT_USUARIO: en el MVP distribuido la ACL solo deja escribir en frigate/# al usuario `frigate` (pruebas/distribuido/corte_enlace.sh lo usa).
+    CLI = Cliente(HOST_MQTT, PUERTO_MQTT, "frigate-sim", os.environ.get("MQTT_USUARIO", "frigate_sim"), CLAVE_MQTT, keepalive=30)
     threading.Thread(target=CLI.correr_siempre, daemon=True).start()
     threading.Thread(target=latido, daemon=True).start()
     S(("0.0.0.0", int(os.environ.get("PUERTO", "5001"))), H).serve_forever()
