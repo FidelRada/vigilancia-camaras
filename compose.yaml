@@ -1,0 +1,247 @@
+# Repo «camaras» del MVP distribuido (proyecto Compose condo_cam). Computadora de las camaras: Frigate, MQTT, conector y su proxy HTTPS.
+# Solo proxy_cam publica un puerto (en 127.0.0.1 en modo simulado o en IP_CAMARAS en modo lan). Frigate 5000, MQTT 1883 y el conector 8000
+# NUNCA se publican. Imagenes por digest (ninguna latest). Arranque: scripts/perfil.sh camaras  (calcula las variables segun ENLACE).
+# Sin las variables de perfil.sh, los valores por defecto corresponden al modo simulado.
+name: condo_cam
+
+x-comun: &comun
+  restart: unless-stopped
+  environment: &env_tz
+    TZ: America/La_Paz
+
+services:
+  mosquitto:
+    <<: *comun
+    image: eclipse-mosquitto:2.0.22@sha256:81a6193ae693942a3231cd3ac52875b02b7e3a19da671b2fb4b55cc874c5b279
+    container_name: condo_cam_mosquitto
+    mem_limit: 64m
+    volumes:
+      - ./servicios/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./secrets/mosquitto_passwd:/mosquitto/config/passwd:ro
+      - ./servicios/mosquitto/mosquitto.acl:/mosquitto/config/acl:ro
+      - mosq_data:/mosquitto/data
+    networks: [core]       # sin ports: el broker solo lo ven Frigate y el conector
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 1883 || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  frigate:
+    <<: *comun
+    image: ghcr.io/blakeblackshear/frigate:0.18.2@sha256:fd60f99ffd4eb6c42360ed4e14953e270586f239309ab3983e55b2e97ffac09a
+    container_name: condo_cam_frigate
+    mem_limit: 2560m
+    shm_size: 256mb
+    # Sin puertos publicados (5000 y 8971 nunca salen de la red interna; el conector usa http://frigate:5000).
+    # La contrasena de MQTT llega como secret FRIGATE_MQTT_PASSWORD (Frigate sustituye {FRIGATE_MQTT_PASSWORD} en config.yml).
+    environment:
+      TZ: America/La_Paz
+    secrets:
+      - source: mqtt_frigate_password
+        target: FRIGATE_MQTT_PASSWORD
+    devices:
+      - /dev/dri/renderD128:/dev/dri/renderD128      # detector OpenVINO sobre la iGPU
+    group_add: ["${RENDER_GID:-987}"]      # GID de `render` en ESTA maquina (getent group render)
+    tmpfs:
+      - /tmp/cache:size=256m
+    volumes:
+      - frigate_config:/config
+      - ./servicios/frigate/config.yml:/config/config.yml:ro
+      - frigate_media:/media/frigate
+    depends_on:
+      mosquitto:
+        condition: service_healthy
+      mediamtx:
+        condition: service_healthy
+      cam-sim:
+        condition: service_healthy
+    networks: [core, cam]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://127.0.0.1:5000/api/version || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 90s
+
+  mediamtx:
+    <<: *comun
+    image: bluenviron/mediamtx:1.21.2-ffmpeg@sha256:c0feb4acc548d5f410d57d9046f62dfa355e2abc4098f5243de9e86430c77a95
+    container_name: condo_cam_mediamtx
+    mem_limit: 256m
+    read_only: true
+    environment:
+      TZ: America/La_Paz
+      # Solo RTSP (8554): sin API, metricas, RTMP, HLS, WebRTC ni SRT.
+      MTX_API: "no"
+      MTX_METRICS: "no"
+      MTX_PPROF: "no"
+      MTX_RTMP: "no"
+      MTX_HLS: "no"
+      MTX_WEBRTC: "no"
+      MTX_SRT: "no"
+    networks: [cam]       # red interna: sin salida a Internet ni puertos publicados
+    healthcheck:
+      test: ["CMD-SHELL", "pidof mediamtx || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  cam-sim:
+    <<: *comun
+    image: bluenviron/mediamtx:1.21.2-ffmpeg@sha256:c0feb4acc548d5f410d57d9046f62dfa355e2abc4098f5243de9e86430c77a95
+    container_name: condo_cam_cam_sim
+    mem_limit: 256m
+    read_only: true
+    # Camara simulada: lee el clip en bucle y lo publica SIN recodificar como rtsp://mediamtx:8554/cam1.
+    entrypoint: ["ffmpeg", "-nostdin", "-loglevel", "warning", "-re", "-stream_loop", "-1", "-i", "/datos/clip_peatonal_h264.mp4",
+                 "-c", "copy", "-an", "-f", "rtsp", "-rtsp_transport", "tcp", "rtsp://mediamtx:8554/cam1"]
+    volumes:
+      - ./servicios/frigate/datos:/datos:ro
+    depends_on:
+      mediamtx:
+        condition: service_healthy
+    networks: [cam]
+    healthcheck:
+      test: ["CMD-SHELL", "pidof ffmpeg || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  conector:
+    <<: *comun
+    build:
+      context: .
+      dockerfile: servicios/conector/Dockerfile
+    image: condo_cam_conector:0.3.0
+    container_name: condo_cam_conector
+    mem_limit: 512m
+    read_only: true
+    environment:
+      TZ: America/La_Paz
+      PUERTO: "8000"
+      MQTT_HOST: mosquitto
+      # HTTPS hacia la oficina. URL_OFICINA la fija scripts/perfil.sh (simulado: https://ofi.condo.local; lan: https://IP_OFICINA:PUERTO_OFICINA).
+      ODOO_URL: ${URL_OFICINA:-https://ofi.condo.local}
+      ODOO_CA: /ca/oficina_root.crt                  # SOLO el certificado raiz publico de la oficina (scripts/importa_ca.sh)
+      FRIGATE_URL: http://frigate:5000
+      ODOO_DB: ${ODOO_DB:-condo_dist}
+      ORIGEN: ${ORIGEN:-frigate_real}
+    secrets: [mqtt_conector_password, odoo_bot_api_key, token_clip_servicio]
+    tmpfs:
+      - /tmp:size=16m
+    volumes:
+      - conector_data:/data
+      - ./servicios/conector/config:/config:ro
+      - ./cache/ca:/ca:ro
+    depends_on:
+      mosquitto:
+        condition: service_healthy
+    networks: [core, enlace]     # enlace: solo para SALIR hacia el proxy de la oficina; el 8000 no se publica
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/',timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  proxy_cam:
+    <<: *comun
+    image: caddy:2.11.8-alpine@sha256:f6228111e5fafa1a5238258d0858e103f10599b8d1659a146e7726681a002bb9
+    container_name: condo_cam_proxy
+    mem_limit: 128m
+    environment:
+      TZ: America/La_Paz
+      SAN_IP: ${SAN_IP_CAMARAS:-127.0.0.11}          # IP_CAMARAS en modo lan (entra al SAN del certificado)
+      SNI_DEFECTO: ${SNI_DEFECTO_CAMARAS:-127.0.0.1}
+    ports:
+      - "${BIND_CAMARAS:-127.0.0.1}:${PUERTO_CAMARAS:-38444}:8443"      # UNICO puerto publicado de esta computadora
+    volumes:
+      - ./servicios/proxy_cam/Caddyfile:/etc/caddy/Caddyfile:ro
+      - proxy_data:/data          # CA interna de Caddy (clave privada): NO se comparte con otros servicios
+    depends_on:
+      conector:
+        condition: service_healthy
+    networks:
+      core: {}
+      enlace:
+        aliases: [cam.condo.local]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:2019/config/ || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  # ---- perfil pipeline (efimeros, sin red, con el stack apagado) ----
+  gitleaks:
+    image: ghcr.io/gitleaks/gitleaks:v8.30.0@sha256:691af3c7c5a48b16f187ce3446d5f194838f91238f27270ed36eef6359a574d9
+    container_name: condo_cam_gitleaks
+    profiles: [pipeline]
+    restart: "no"
+    mem_limit: 256m
+    network_mode: none
+    volumes:
+      - ${ESCANEO_DIR:-.}:/src:ro
+    healthcheck:
+      disable: true     # efimero: su resultado es el codigo de salida
+
+  semgrep:
+    image: semgrep/semgrep:1.183.0@sha256:2e45517a85e13a9cca14a2a00df6bb48affd66b8ebfae1b0991cd57578362fb0
+    container_name: condo_cam_semgrep
+    profiles: [pipeline]
+    restart: "no"
+    mem_limit: 1536m
+    network_mode: none
+    environment:
+      SEMGREP_SEND_METRICS: "off"
+    volumes:
+      - ${ESCANEO_DIR:-.}:/src:ro
+    healthcheck:
+      disable: true
+
+  trivy:
+    image: aquasec/trivy:0.76.0@sha256:2416d1f74045b57274df1a340eee6b510cacd73c66a6ccb8da092b117eb7d222
+    container_name: condo_cam_trivy
+    profiles: [pipeline]
+    restart: "no"
+    mem_limit: 1536m
+    network_mode: none
+    volumes:
+      - ${ESCANEO_DIR:-.}:/src:ro
+      - trivy_cache:/root/.cache/trivy
+      - ./cache/imagenes:/imagenes:ro
+    healthcheck:
+      disable: true
+
+networks:
+  core:
+    name: condo_cam_core
+    internal: true
+    ipam: {config: [{subnet: 10.78.2.0/24}]}
+  cam:
+    name: condo_cam_cam
+    internal: true
+    ipam: {config: [{subnet: 10.78.3.0/24}]}
+  # Red de enlace: la crea scripts/perfil.sh si falta (no la gestiona Compose). Simulado: condo_dist_enlace (10.80.0.0/24, compartida con la
+  # oficina). Lan: una red propia condo_cam_salida (10.78.9.0/24) solo para tener salida hacia la LAN.
+  enlace:
+    name: ${RED_ENLACE:-condo_dist_enlace}
+    external: true
+
+volumes:
+  mosq_data: {name: condo_cam_mosq_data}
+  conector_data: {name: condo_cam_conector_data}
+  frigate_media: {name: condo_cam_frigate_media}
+  frigate_config: {name: condo_cam_frigate_config}
+  proxy_data: {name: condo_cam_proxy_data}
+  trivy_cache: {name: condo_cam_trivy_cache}
+
+secrets:
+  mqtt_conector_password: {file: ./secrets/mqtt_conector_password}
+  mqtt_frigate_password: {file: ./secrets/mqtt_frigate_password}
+  odoo_bot_api_key: {file: ./secrets/odoo_bot_api_key}
+  token_clip_servicio: {file: ./secrets/token_clip_servicio}

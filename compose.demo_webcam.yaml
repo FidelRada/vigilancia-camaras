@@ -1,0 +1,37 @@
+# DEMO con la webcam del autor (no es una camara del condominio). Override que NO se usa en el arranque normal:
+#   COMPOSE_EXTRA=compose.demo_webcam.yaml scripts/perfil.sh camaras   (lo hace scripts/demo_webcam.sh)
+# La webcam se publica como rtsp://mediamtx:8554/cam2 en la red interna `cam` (sin Internet) y Frigate la lee como cam2.
+# Imagenes reales: se conservan hasta 3 dias en Frigate y segun los plazos de Odoo; nunca entran a git (ver LIMITES.md).
+services:
+  cam-web:
+    image: bluenviron/mediamtx:1.21.2-ffmpeg@sha256:c0feb4acc548d5f410d57d9046f62dfa355e2abc4098f5243de9e86430c77a95
+    container_name: condo_cam_cam_web
+    restart: unless-stopped
+    environment:
+      TZ: America/La_Paz
+    mem_limit: 256m
+    read_only: true
+    devices:
+      - /dev/video0:/dev/video0
+    group_add: ["${VIDEO_GID:-983}"]      # GID de `video` en ESTA maquina (getent group video)
+    # MJPEG 640x480 a 15 fps desde la webcam, recodificado a H.264 (Frigate necesita H.264) y publicado por RTSP.
+    entrypoint: ["ffmpeg", "-nostdin", "-loglevel", "warning", "-f", "v4l2", "-input_format", "mjpeg", "-video_size", "640x480",
+                 "-framerate", "15", "-i", "/dev/video0", "-vf", "format=yuv420p", "-c:v", "libx264", "-preset", "ultrafast",
+                 "-tune", "zerolatency", "-g", "30", "-an", "-f", "rtsp", "-rtsp_transport", "tcp", "rtsp://mediamtx:8554/cam2"]
+    depends_on:
+      mediamtx:
+        condition: service_healthy
+    networks: [cam]
+    healthcheck:
+      test: ["CMD-SHELL", "pidof ffmpeg || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  frigate:
+    volumes:
+      - ./servicios/frigate/config.demo_webcam.yml:/config/config.yml:ro
+    depends_on:
+      cam-web:
+        condition: service_healthy

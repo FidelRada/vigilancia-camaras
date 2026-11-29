@@ -1,0 +1,23 @@
+# Proxy HTTPS de la computadora de camaras, delante de conector:8000. CA interna de Caddy (tls internal); NUNCA una CA publica.
+# Escucha en 8443 DENTRO del contenedor (compose lo publica como IP_CAMARAS:PUERTO_CAMARAS o 127.0.0.1:PUERTO_CAMARAS).
+# Nombres del certificado: cam.condo.local (modo simulado), localhost, 127.0.0.1 y SAN_IP (= IP_CAMARAS en modo lan).
+{
+	local_certs
+	auto_https disable_redirects
+	skip_install_trust
+	default_sni {$SNI_DEFECTO:127.0.0.1}
+}
+https://cam.condo.local:8443, https://localhost:8443, https://127.0.0.1:8443, https://{$SAN_IP:127.0.0.11}:8443 {
+	tls internal
+	# Solo se expone la lectura del clip: GET /clip/<frigate_id>. El estado, la latencia y cualquier otra ruta del conector no salen.
+	@clip {
+		method GET
+		path_regexp ^/clip/[A-Za-z0-9][A-Za-z0-9._-]{0,63}$
+	}
+	handle @clip {
+		reverse_proxy conector:8000
+	}
+	handle {
+		respond "No disponible." 404
+	}
+}
