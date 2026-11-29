@@ -31,4 +31,8 @@ FALSA="$(mktemp -d)"; openssl req -x509 -newkey rsa:2048 -nodes -keyout "$FALSA/
 # El contenedor es de solo lectura (docker cp no escribe en su tmpfs): el certificado falso entra por la entrada estandar.
 r=$(docker exec -i condo_cam_conector python3 -c "$PRUEBA" - < "$FALSA/falsa.crt" 2>&1 | tail -1); rm -rf "$FALSA"
 case "$r" in ERROR\ URLError\ SSL*|ERROR\ SSL*) ok "con una CA falsa el conector rechaza a la oficina ($r)";; *) mal "con CA falsa no se rechazo: $r";; esac
+# 7) D3 (solo simulado, con las dos pilas arriba): en la red de enlace solo estan abiertos los puertos HTTPS de los dos proxies
+if [ "$ENLACE" = simulado ] && docker inspect condo_ofi_proxy >/dev/null 2>&1; then
+  "$RAIZ/pruebas/distribuido/escanea_enlace.sh" >/dev/null 2>&1 && ok "red de enlace: solo 443 (oficina) y 8443 (camaras) abiertos" || mal "red de enlace: hay puertos abiertos ademas de los proxies (pruebas/distribuido/escanea_enlace.sh)"
+fi
 exit $rc

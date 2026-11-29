@@ -123,6 +123,8 @@ services:
     environment:
       TZ: America/La_Paz
       PUERTO: "8000"
+      # D3: el servidor solo escucha en la IP del conector en la red core. En la red de enlace (solo para SALIR) el 8000 queda cerrado.
+      BIND_HOST: 10.78.2.10
       MQTT_HOST: mosquitto
       # HTTPS hacia la oficina. URL_OFICINA la fija scripts/perfil.sh (simulado: https://ofi.condo.local; lan: https://IP_OFICINA:PUERTO_OFICINA).
       ODOO_URL: ${URL_OFICINA:-https://ofi.condo.local}
@@ -140,9 +142,13 @@ services:
     depends_on:
       mosquitto:
         condition: service_healthy
-    networks: [core, enlace]     # enlace: solo para SALIR hacia el proxy de la oficina; el 8000 no se publica
+    networks:
+      core:
+        ipv4_address: 10.78.2.10       # fija: BIND_HOST y el healthcheck dependen de ella; alias unico para que proxy_cam no resuelva la IP del enlace
+        aliases: [conector-core]
+      enlace: {}                       # solo para SALIR hacia el proxy de la oficina: el 8000 NO escucha en esta red (BIND_HOST)
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/',timeout=3)"]
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://10.78.2.10:8000/',timeout=3)"]
       interval: 15s
       timeout: 5s
       retries: 5

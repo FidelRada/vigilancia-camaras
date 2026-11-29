@@ -136,6 +136,20 @@ def verifica_compose(raiz: Path, politica: dict):
         err.append(f"[compose] conector: ODOO_URL='{url}' debe ser https:// (el enlace con la oficina va cifrado) (RNF-18)")
     if not (isinstance(env, dict) and str(env.get("ODOO_CA", "")).startswith("/ca/")):
         err.append("[compose] conector: falta ODOO_CA (CA publica de la oficina montada de solo lectura)")
+    # D3: el conector esta en la red de enlace solo para SALIR; su servidor debe escuchar unicamente en su IP de la red core (no en 0.0.0.0),
+    # para que un contenedor de la red de enlace no alcance el 8000 sin TLS. La IP debe ser fija, de core, y la misma que BIND_HOST.
+    bind = str(env.get("BIND_HOST", "")) if isinstance(env, dict) else ""
+    rcon = (servicios.get("conector") or [("", {})])[0][1].get("networks") or {}
+    ipcore = str(((rcon.get("core") if isinstance(rcon, dict) else None) or {}).get("ipv4_address", ""))
+    subred_core = str((((base.get("networks") or {}).get("core") or {}).get("ipam") or {}).get("config", [{}])[0].get("subnet", ""))
+    try:
+        import ipaddress
+        ok_bind = ipaddress.ip_address(bind) in ipaddress.ip_network(subred_core) and not ipaddress.ip_address(bind).is_unspecified
+    except ValueError:
+        ok_bind = False
+    if not ok_bind or bind != ipcore:
+        err.append(f"[compose] conector: BIND_HOST='{bind}' debe ser la IP fija del conector en la red core ('{ipcore}' en la subred '{subred_core}'): "
+                   "con 0.0.0.0 el 8000 queda visible sin TLS en la red de enlace (D3)")
     # el Dockerfile del conector fija su base por digest
     df = raiz / "servicios" / "conector" / "Dockerfile"
     if df.exists():
@@ -150,8 +164,11 @@ def verifica_compose(raiz: Path, politica: dict):
         txt = "\n".join(l for l in cf.read_text().splitlines() if not l.lstrip().startswith("#"))
         if "tls internal" not in txt or "local_certs" not in txt:
             err.append("[proxy_cam] el Caddyfile debe usar `tls internal` y `local_certs` (CA interna, sin CA publica)")
-        if re.findall(r"reverse_proxy\s+(?!conector:8000)\S+", txt):
-            err.append("[proxy_cam] reverse_proxy solo puede apuntar a conector:8000")
+        if re.findall(r"reverse_proxy\s+(?!conector-core:8000)\S+", txt):
+            err.append("[proxy_cam] reverse_proxy solo puede apuntar a conector-core:8000 (alias del conector en la red core)")
+        if 'contains("//")' not in txt or "orig_uri.path" not in txt:
+            err.append('[proxy_cam] el matcher @clip debe rechazar la ruta cruda con `//` (not expression {http.request.orig_uri.path}.contains("//")): '
+                       "Caddy normaliza las barras al comparar pero reenvia la ruta original (D3)")
         if not re.search(r"/clip/", txt) or not re.search(r"respond\s+\"[^\"]*\"\s+40[34]", txt):
             err.append("[proxy_cam] el Caddyfile debe exponer solo /clip/<id> y responder 404 al resto")
     # enlace.sh: nunca se publica en 0.0.0.0

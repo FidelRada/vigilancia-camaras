@@ -228,7 +228,9 @@ def crea_servidor(svc, puerto, host="0.0.0.0", timeout_socket=TIMEOUT_SOCKET_S, 
 
 
 def servidor_http(svc, puerto):
-    crea_servidor(svc, puerto).serve_forever()
+    # D3: BIND_HOST liga el servidor a la IP de la red interna (en el MVP distribuido el conector tambien esta en la red de enlace, solo para
+    # SALIR hacia la oficina; si escuchara en 0.0.0.0, cualquier contenedor de esa red vería el 8000 sin TLS). Sin BIND_HOST: 0.0.0.0 como antes.
+    crea_servidor(svc, puerto, host=os.environ.get("BIND_HOST", "0.0.0.0")).serve_forever()
 
 
 def main():
