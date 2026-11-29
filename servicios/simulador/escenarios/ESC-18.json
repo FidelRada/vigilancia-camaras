@@ -1,0 +1,166 @@
+{
+ "base": false,
+ "camara": "cam1",
+ "descripcion": "Automovil cruza en 6 s",
+ "esperado": {
+  "accesos": 1,
+  "incidencias": 0,
+  "sentidos": [
+   "entrada"
+  ]
+ },
+ "eventos": [
+  {
+   "camara": "cam1",
+   "entradas": [
+    "acceso_exterior"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1a",
+   "label": "car",
+   "stationary": false,
+   "t": 0,
+   "top_score": 0.731,
+   "type": "new",
+   "zonas": [
+    "acceso_exterior"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1a",
+   "label": "car",
+   "stationary": false,
+   "t": 1,
+   "top_score": 0.71,
+   "type": "update",
+   "zonas": [
+    "acceso_exterior"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1a",
+   "label": "car",
+   "stationary": false,
+   "t": 2,
+   "top_score": 0.746,
+   "type": "update",
+   "zonas": [
+    "acceso_exterior"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1a",
+   "label": "car",
+   "stationary": false,
+   "t": 3,
+   "top_score": 0.679,
+   "type": "end",
+   "zonas": [
+    "acceso_exterior"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [
+    "acceso_interior"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1b",
+   "label": "car",
+   "stationary": false,
+   "t": 5,
+   "top_score": 0.707,
+   "type": "new",
+   "zonas": [
+    "acceso_interior"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1b",
+   "label": "car",
+   "stationary": false,
+   "t": 6,
+   "top_score": 0.822,
+   "type": "update",
+   "zonas": [
+    "acceso_interior"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1b",
+   "label": "car",
+   "stationary": false,
+   "t": 7,
+   "top_score": 0.606,
+   "type": "update",
+   "zonas": [
+    "acceso_interior"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1b",
+   "label": "car",
+   "stationary": false,
+   "t": 8,
+   "top_score": 0.648,
+   "type": "update",
+   "zonas": [
+    "acceso_interior"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1b",
+   "label": "car",
+   "stationary": false,
+   "t": 9,
+   "top_score": 0.865,
+   "type": "end",
+   "zonas": [
+    "acceso_interior"
+   ]
+  }
+ ],
+ "fase": 4,
+ "hora_local": "10:00:00",
+ "id": "ESC-18",
+ "semilla": 42
+}

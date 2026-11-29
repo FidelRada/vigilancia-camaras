@@ -1,0 +1,66 @@
+{
+ "base": false,
+ "camara": "cam1",
+ "descripcion": "Persona 23:00 local, 4 s (menor que 5 s)",
+ "esperado": {
+  "accesos": 0,
+  "incidencias": 0,
+  "suprimidos": 0
+ },
+ "eventos": [
+  {
+   "camara": "cam1",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "p1",
+   "label": "person",
+   "stationary": false,
+   "t": 0,
+   "top_score": 0.851,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "p1",
+   "label": "person",
+   "stationary": false,
+   "t": 2,
+   "top_score": 0.603,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "p1",
+   "label": "person",
+   "stationary": false,
+   "t": 4,
+   "top_score": 0.642,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  }
+ ],
+ "fase": 1,
+ "hora_local": "23:00:00",
+ "id": "ESC-03",
+ "semilla": 42
+}

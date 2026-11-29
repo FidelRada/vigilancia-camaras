@@ -1,0 +1,94 @@
+# Configuracion de Frigate 0.18.2 para la prueba de humo (computadora de camaras). SIN secretos:
+# la contrasena de MQTT viene del secret FRIGATE_MQTT_PASSWORD (compose.yaml) y se sustituye como {FRIGATE_MQTT_PASSWORD}.
+# Lo vigila devsecops/politica/check_policy.py (facial apagado, sin grabacion continua, inercia 3, retencion <= 3 dias, sin secretos).
+mqtt:
+  enabled: true
+  host: mosquitto
+  port: 1883
+  user: frigate
+  password: "{FRIGATE_MQTT_PASSWORD}"
+  client_id: frigate_real
+# Sin grabacion continua ni por movimiento: solo se conserva el video de alertas y detecciones, 3 dias (Q21).
+# (En Frigate 0.18 `record.enabled` es lo que habilita los clips de eventos; la politica exige continuous y motion en 0.)
+record:
+  enabled: true
+  continuous:
+    days: 0
+  motion:
+    days: 0
+  alerts:
+    retain:
+      days: 3
+      mode: active_objects
+  detections:
+    retain:
+      days: 3
+      mode: active_objects
+birdseye:
+  enabled: false
+telemetry:
+  version_check: false
+# Sin reconocimiento facial (RNF-51). Debe ir justo antes de `detectors:` (los casos de caso_politica.sh usan ese rango).
+face_recognition:
+  enabled: false
+  recognition_threshold: 0.9
+  save_attempts: 0
+detectors:
+  ov:
+    type: openvino
+    device: GPU          # iGPU Iris Xe (T5.1); la prueba dinamica confirma si detecta (evidencia/T5.5_dinamico.txt)
+model:
+  width: 300
+  height: 300
+  input_tensor: nhwc
+  input_pixel_format: bgr
+  path: /openvino-model/ssdlite_mobilenet_v2.xml          # modelo por defecto incluido en la imagen (sin exportar YOLO)
+  labelmap_path: /openvino-model/coco_91cl_bkgr.txt
+# Sin lectura de matriculas ni busqueda semantica (RNF-51).
+lpr:
+  enabled: false
+semantic_search:
+  enabled: false
+review:
+  alerts:
+    labels: [person, car, dog, cat]
+cameras:
+  cam1:
+    ffmpeg:
+      inputs:
+        - path: rtsp://mediamtx:8554/cam1
+          roles: [detect, record]
+    detect:
+      enabled: true
+      width: 640           # resolucion del clip de T5.3 (clip_peatonal_h264.mp4, 640x480)
+      height: 480
+      fps: 5
+    # Ajuste para ESTE clip (calle con trafico continuo): con los valores por defecto el detector de movimiento no sale de
+    # la calibracion (exige <5 % de movimiento y <4 contornos) y nunca llama al detector de objetos (evidencia/T5.5_dinamico.txt).
+    motion:
+      threshold: 60
+      contour_area: 400
+    objects:
+      track: [person, car, dog, cat]
+    snapshots:
+      enabled: true
+      retain:
+        default: 3
+    # Zonas PROVISIONALES (poligonos normalizados): se redibujan sobre el clip real en la Fase 2 de la prueba de humo.
+    # `inertia: 3` = cuadros consecutivos antes de dar al objeto por dentro de la zona (Q22).
+    zones:
+      acceso_exterior:
+        coordinates: 0,0,0.5,0,0.5,1,0,1
+        inertia: 3
+      acceso_interior:
+        coordinates: 0.5,0,1,0,1,1,0.5,1
+        inertia: 3
+      no_estacionar:
+        coordinates: 0,0.5,1,0.5,1,1,0,1
+        inertia: 3
+      jardin_sin_mascotas:
+        coordinates: 0,0,1,0,1,0.5,0,0.5
+        inertia: 3
+      piscina:
+        coordinates: 0.75,0.4,0.95,0.4,0.95,0.7,0.75,0.7   # donde esperan los peatones del clip
+        inertia: 3

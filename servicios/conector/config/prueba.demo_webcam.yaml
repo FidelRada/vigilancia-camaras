@@ -1,0 +1,35 @@
+# PLANTILLA de la demo con la webcam (scripts/demo_webcam.sh la copia como prueba.yaml, que git ignora). No se carga sola.
+# - N1 en la zona `piscina` con un horario permitido de madrugada (03:00 a 03:05): a cualquier otra hora, quedarse
+#   mas de 5 s en el recuadro central de cam2 (o donde esperan los peatones en cam1) crea una incidencia con foto.
+# - Accesos: los pares de cam1 (sin cambios) y los de cam2 (izquierda exterior, derecha interior).
+#   Las listas reemplazan a las de reglas.yaml, por eso se repiten las de cam1.
+reglas:
+  - codigo: N1_FUERA_HORARIO
+    zona: piscina
+    etiquetas: [person]
+    inercia: 3
+    permanencia_s: 5
+    horario_permitido_desde: "03:00"
+    horario_permitido_hasta: "03:05"
+accesos:
+  zonas:
+    - camara: cam1
+      nombre: acceso_exterior
+      tipo: exterior
+      limita_con: [acceso_interior]
+      par: acceso_interior
+    - camara: cam1
+      nombre: acceso_interior
+      tipo: interior
+      limita_con: [acceso_exterior]
+      par: acceso_exterior
+    - camara: cam2
+      nombre: acceso_exterior
+      tipo: exterior
+      limita_con: [acceso_interior]
+      par: acceso_interior
+    - camara: cam2
+      nombre: acceso_interior
+      tipo: interior
+      limita_con: [acceso_exterior]
+      par: acceso_exterior

@@ -1,0 +1,6 @@
+# Finalidad declarada por camara (RNF-33). Datos sinteticos.
+camaras:
+  cam1:
+    finalidad: "Vigilancia de la zona de acceso del condominio (prueba sintetica)"
+  cam2:
+    finalidad: "Demostracion con la webcam del autor (compose.demo_webcam.yaml); no es una camara del condominio"

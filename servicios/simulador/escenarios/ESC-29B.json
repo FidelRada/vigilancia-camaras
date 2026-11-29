@@ -1,0 +1,212 @@
+{
+ "base": false,
+ "camara": "cam1",
+ "descripcion": "Sin foto 10 s tras disparar: aviso sin foto y adjunto posterior (A6, H10)",
+ "esperado": {
+  "accesos": 0,
+  "foto": "sin_foto_luego_adjunto",
+  "incidencias": 1,
+  "regla": "N1_FUERA_HORARIO",
+  "suprimidos": 0
+ },
+ "eventos": [
+  {
+   "camara": "cam1",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": false,
+   "id": "p1",
+   "label": "person",
+   "stationary": false,
+   "t": 0,
+   "top_score": 0.851,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": false,
+   "id": "p1",
+   "label": "person",
+   "stationary": false,
+   "t": 2,
+   "top_score": 0.603,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": false,
+   "id": "p1",
+   "label": "person",
+   "stationary": false,
+   "t": 4,
+   "top_score": 0.642,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": false,
+   "id": "p1",
+   "label": "person",
+   "stationary": false,
+   "t": 6,
+   "top_score": 0.892,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": false,
+   "id": "p1",
+   "label": "person",
+   "stationary": false,
+   "t": 8,
+   "top_score": 0.601,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": false,
+   "id": "p1",
+   "label": "person",
+   "stationary": false,
+   "t": 10,
+   "top_score": 0.93,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": false,
+   "id": "p1",
+   "label": "person",
+   "stationary": false,
+   "t": 12,
+   "top_score": 0.792,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": false,
+   "id": "p1",
+   "label": "person",
+   "stationary": false,
+   "t": 14,
+   "top_score": 0.723,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": false,
+   "id": "p1",
+   "label": "person",
+   "stationary": false,
+   "t": 16,
+   "top_score": 0.933,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": false,
+   "id": "p1",
+   "label": "person",
+   "stationary": false,
+   "t": 18,
+   "top_score": 0.71,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "p1",
+   "label": "person",
+   "stationary": false,
+   "t": 20,
+   "top_score": 0.744,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "p1",
+   "label": "person",
+   "stationary": false,
+   "t": 22,
+   "top_score": 0.898,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  }
+ ],
+ "fase": 1,
+ "hora_local": "23:00:00",
+ "id": "ESC-29B",
+ "semilla": 42
+}

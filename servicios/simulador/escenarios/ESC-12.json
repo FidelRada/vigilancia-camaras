@@ -1,0 +1,675 @@
+{
+ "base": false,
+ "camara": "cam1",
+ "descripcion": "Automovil quieto 12 min con 40 update",
+ "esperado": {
+  "accesos": 0,
+  "incidencias": 1,
+  "regla": "N3_ESTACIONAMIENTO",
+  "suprimidos": 0
+ },
+ "eventos": [
+  {
+   "camara": "cam1",
+   "entradas": [
+    "no_estacionar"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": false,
+   "t": 0,
+   "top_score": 0.872,
+   "type": "new",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 18,
+   "top_score": 0.652,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 36,
+   "top_score": 0.629,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 54,
+   "top_score": 0.628,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 72,
+   "top_score": 0.659,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 90,
+   "top_score": 0.838,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 108,
+   "top_score": 0.79,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 126,
+   "top_score": 0.698,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 144,
+   "top_score": 0.758,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 162,
+   "top_score": 0.883,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 180,
+   "top_score": 0.946,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 198,
+   "top_score": 0.649,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 216,
+   "top_score": 0.744,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 234,
+   "top_score": 0.681,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 252,
+   "top_score": 0.662,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 270,
+   "top_score": 0.609,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 288,
+   "top_score": 0.691,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 306,
+   "top_score": 0.661,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 324,
+   "top_score": 0.906,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 342,
+   "top_score": 0.655,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 360,
+   "top_score": 0.629,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 378,
+   "top_score": 0.916,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 396,
+   "top_score": 0.854,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 414,
+   "top_score": 0.704,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 432,
+   "top_score": 0.761,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 450,
+   "top_score": 0.699,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 468,
+   "top_score": 0.945,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 486,
+   "top_score": 0.693,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 504,
+   "top_score": 0.683,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 522,
+   "top_score": 0.717,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 540,
+   "top_score": 0.846,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 558,
+   "top_score": 0.788,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 576,
+   "top_score": 0.677,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 594,
+   "top_score": 0.8,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 612,
+   "top_score": 0.668,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 630,
+   "top_score": 0.601,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 648,
+   "top_score": 0.709,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 666,
+   "top_score": 0.647,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 684,
+   "top_score": 0.653,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 702,
+   "top_score": 0.848,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 720,
+   "top_score": 0.772,
+   "type": "end",
+   "zonas": [
+    "no_estacionar"
+   ]
+  }
+ ],
+ "fase": 1,
+ "hora_local": "10:00:00",
+ "id": "ESC-12",
+ "semilla": 42
+}

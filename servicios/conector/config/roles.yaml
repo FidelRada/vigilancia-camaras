@@ -1,0 +1,6 @@
+# Grupos de seguridad definidos para el modulo (los cuatro roles del documento). Detalle de permisos: Fase 2.
+grupos:
+  - condo_revisor
+  - condo_administrador
+  - condo_consulta
+  - condo_residente

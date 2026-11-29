@@ -1,0 +1,114 @@
+{
+ "base": false,
+ "camara": "cam1",
+ "descripcion": "Objeto toca solo la zona exterior y se va",
+ "esperado": {
+  "accesos": 0,
+  "incidencias": 0,
+  "sentidos": []
+ },
+ "eventos": [
+  {
+   "camara": "cam1",
+   "entradas": [
+    "acceso_exterior"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "p1",
+   "label": "person",
+   "stationary": false,
+   "t": 0,
+   "top_score": 0.851,
+   "type": "new",
+   "zonas": [
+    "acceso_exterior"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "p1",
+   "label": "person",
+   "stationary": false,
+   "t": 1,
+   "top_score": 0.603,
+   "type": "update",
+   "zonas": [
+    "acceso_exterior"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "p1",
+   "label": "person",
+   "stationary": false,
+   "t": 2,
+   "top_score": 0.642,
+   "type": "update",
+   "zonas": [
+    "acceso_exterior"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "p1",
+   "label": "person",
+   "stationary": false,
+   "t": 3,
+   "top_score": 0.892,
+   "type": "update",
+   "zonas": [
+    "acceso_exterior"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "p1",
+   "label": "person",
+   "stationary": false,
+   "t": 4,
+   "top_score": 0.601,
+   "type": "update",
+   "zonas": [
+    "acceso_exterior"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "p1",
+   "label": "person",
+   "stationary": false,
+   "t": 5,
+   "top_score": 0.93,
+   "type": "end",
+   "zonas": [
+    "acceso_exterior"
+   ]
+  }
+ ],
+ "fase": 4,
+ "hora_local": "10:00:00",
+ "id": "ESC-19",
+ "semilla": 42
+}

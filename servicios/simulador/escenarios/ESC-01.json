@@ -1,0 +1,114 @@
+{
+ "base": false,
+ "camara": "cam1",
+ "descripcion": "Persona en zona con horario, 14:00 local, 10 s",
+ "esperado": {
+  "accesos": 0,
+  "incidencias": 0,
+  "suprimidos": 0
+ },
+ "eventos": [
+  {
+   "camara": "cam1",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "p1",
+   "label": "person",
+   "stationary": false,
+   "t": 0,
+   "top_score": 0.851,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "p1",
+   "label": "person",
+   "stationary": false,
+   "t": 2,
+   "top_score": 0.603,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "p1",
+   "label": "person",
+   "stationary": false,
+   "t": 4,
+   "top_score": 0.642,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "p1",
+   "label": "person",
+   "stationary": false,
+   "t": 6,
+   "top_score": 0.892,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "p1",
+   "label": "person",
+   "stationary": false,
+   "t": 8,
+   "top_score": 0.601,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "p1",
+   "label": "person",
+   "stationary": false,
+   "t": 10,
+   "top_score": 0.93,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  }
+ ],
+ "fase": 1,
+ "hora_local": "14:00:00",
+ "id": "ESC-01",
+ "semilla": 42
+}

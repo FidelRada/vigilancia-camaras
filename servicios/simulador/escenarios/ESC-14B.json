@@ -1,0 +1,437 @@
+{
+ "base": false,
+ "camara": "cam1",
+ "descripcion": "Automovil 6 min (avisado), sale y vuelve a los 60 s y se queda 6 min: sin re-aviso",
+ "esperado": {
+  "accesos": 0,
+  "incidencias": 1,
+  "regla": "N3_ESTACIONAMIENTO",
+  "suprimidos": 0
+ },
+ "eventos": [
+  {
+   "camara": "cam1",
+   "entradas": [
+    "no_estacionar"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": false,
+   "t": 0,
+   "top_score": 0.872,
+   "type": "new",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 30,
+   "top_score": 0.652,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 60,
+   "top_score": 0.629,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 90,
+   "top_score": 0.628,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 120,
+   "top_score": 0.659,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 150,
+   "top_score": 0.838,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 180,
+   "top_score": 0.79,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 210,
+   "top_score": 0.698,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 240,
+   "top_score": 0.758,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 270,
+   "top_score": 0.883,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 300,
+   "top_score": 0.946,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 330,
+   "top_score": 0.649,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 360,
+   "top_score": 0.744,
+   "type": "end",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [
+    "no_estacionar"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a2",
+   "label": "car",
+   "stationary": false,
+   "t": 420,
+   "top_score": 0.925,
+   "type": "new",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a2",
+   "label": "car",
+   "stationary": true,
+   "t": 450,
+   "top_score": 0.677,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a2",
+   "label": "car",
+   "stationary": true,
+   "t": 480,
+   "top_score": 0.913,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a2",
+   "label": "car",
+   "stationary": true,
+   "t": 510,
+   "top_score": 0.831,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a2",
+   "label": "car",
+   "stationary": true,
+   "t": 540,
+   "top_score": 0.903,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a2",
+   "label": "car",
+   "stationary": true,
+   "t": 570,
+   "top_score": 0.705,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a2",
+   "label": "car",
+   "stationary": true,
+   "t": 600,
+   "top_score": 0.75,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a2",
+   "label": "car",
+   "stationary": true,
+   "t": 630,
+   "top_score": 0.88,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a2",
+   "label": "car",
+   "stationary": true,
+   "t": 660,
+   "top_score": 0.603,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a2",
+   "label": "car",
+   "stationary": true,
+   "t": 690,
+   "top_score": 0.949,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a2",
+   "label": "car",
+   "stationary": true,
+   "t": 720,
+   "top_score": 0.821,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a2",
+   "label": "car",
+   "stationary": true,
+   "t": 750,
+   "top_score": 0.618,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a2",
+   "label": "car",
+   "stationary": true,
+   "t": 780,
+   "top_score": 0.835,
+   "type": "end",
+   "zonas": [
+    "no_estacionar"
+   ]
+  }
+ ],
+ "fase": 1,
+ "hora_local": "10:00:00",
+ "id": "ESC-14B",
+ "semilla": 42
+}

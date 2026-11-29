@@ -1,0 +1,66 @@
+# Reglas del conector (RF-08, RNF-12): se cambian aqui y se reinicia el servicio, sin reconstruir la imagen.
+# Valores de partida del Anexo A (Tabla 5), a juicio del autor. Huso horario local fijo (RNF-11).
+huso: America/La_Paz
+espera_foto_s: 10          # A6: espera maxima de la foto antes de avisar sin ella
+antirrebote_s: 120         # A6: un aviso por (camara, zona, etiqueta, regla) en esta ventana
+reaparicion_s: 120         # A12: un vehiculo que reaparece pasado este tiempo es un hecho nuevo
+caducidad_objeto_s: 3600   # limpieza de seguridad de objetos que nunca enviaron `end`
+etiquetas_validas: [person, car, dog, cat]   # motorcycle y bus quedan fuera (T1.22, declarado)
+entrega:
+  backoff_base_s: 2
+  backoff_max_s: 30
+  tope_reintentos: 12
+  clip_max_mb: 25
+borrado:
+  sondeo_s: 5
+  backoff_base_s: 2
+  backoff_max_s: 60
+  tope_reintentos: 6
+  alerta_desde: 3
+  timeout_s: 10
+copia:                     # T3.4: copia del clip a Odoo al confirmar (el borrado del original lo hace la orden de Odoo)
+  sondeo_s: 5
+  backoff_base_s: 2
+  backoff_max_s: 60
+  tope_reintentos: 6
+  alerta_desde: 3
+  timeout_s: 60
+  sobre_limite: rechazar   # rechazar (con aviso) o recortar (con aviso y recortado=true); el tope es entrega.clip_max_mb
+reconciliacion_min: 5
+silencio_available_s: 120
+disco_minimo_mb: 200
+accesos:                   # T4.1/T4.2: registro de accesos con sentido (RF-06, RF-07). Valores de partida, a juicio del autor
+  ventana_s: 10            # H4: maximo entre la primera aparicion en la zona de origen y la primera en la de destino
+  etiquetas: [person, car]
+  sub_label: false         # solo perfil core (pruebas); vacio en operacion normal. NO es reconocimiento facial: solo reenvia un nombre ya dado
+  max_tramos: 2000         # R-2: tope del estado de sentido en meta (50 a 20000); se poda lo menos reciente fuera de una cadena abierta
+  visto_reciente_s: 2      # un destino visto hace menos de esto sigue "presente": otro objeto en el origen no lo cancela
+  zonas:
+    - camara: cam1
+      nombre: acceso_exterior
+      tipo: exterior
+      limita_con: [acceso_interior]
+      par: acceso_interior
+    - camara: cam1
+      nombre: acceso_interior
+      tipo: interior
+      limita_con: [acceso_exterior]
+      par: acceso_exterior
+reglas:
+  - codigo: N1_FUERA_HORARIO
+    zona: piscina
+    etiquetas: [person]
+    inercia: 3
+    permanencia_s: 5
+    horario_permitido_desde: "08:00"
+    horario_permitido_hasta: "20:00"
+  - codigo: N2_MASCOTAS
+    zona: jardin_sin_mascotas
+    etiquetas: [dog, cat]
+    inercia: 3
+    permanencia_s: 3
+  - codigo: N3_ESTACIONAMIENTO
+    zona: no_estacionar
+    etiquetas: [car]
+    t_min: 5
+    aviso_unico: true

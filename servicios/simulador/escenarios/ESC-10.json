@@ -1,0 +1,178 @@
+{
+ "base": false,
+ "camara": "cam1",
+ "descripcion": "Automovil que cruza la zona en 90 s",
+ "esperado": {
+  "accesos": 0,
+  "incidencias": 0,
+  "suprimidos": 0
+ },
+ "eventos": [
+  {
+   "camara": "cam1",
+   "entradas": [
+    "no_estacionar"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": false,
+   "t": 0,
+   "top_score": 0.872,
+   "type": "new",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": false,
+   "t": 10,
+   "top_score": 0.652,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": false,
+   "t": 20,
+   "top_score": 0.629,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": false,
+   "t": 30,
+   "top_score": 0.628,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": false,
+   "t": 40,
+   "top_score": 0.659,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": false,
+   "t": 50,
+   "top_score": 0.838,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": false,
+   "t": 60,
+   "top_score": 0.79,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": false,
+   "t": 70,
+   "top_score": 0.698,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": false,
+   "t": 80,
+   "top_score": 0.758,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": false,
+   "t": 90,
+   "top_score": 0.883,
+   "type": "end",
+   "zonas": [
+    "no_estacionar"
+   ]
+  }
+ ],
+ "fase": 1,
+ "hora_local": "10:00:00",
+ "id": "ESC-10",
+ "semilla": 42
+}

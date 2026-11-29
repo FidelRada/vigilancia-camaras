@@ -1,0 +1,33 @@
+{
+ "_nota": "Verdad de terreno de la evaluacion (T6.2 y T6.3), escrita A MANO a partir de la historia que cuenta cada escenario del generador (T1.3), sin mirar la salida del conector. `t` es en segundos desde el primer evento del escenario: para un hecho de regla, el instante en que el objeto empieza a estar en la zona (se compara con `inicio` de la incidencia); para un acceso, la primera aparicion del objeto en la zona de destino (se compara con `fecha_hora`). ESC-24 y ESC-24R: un hecho por objeto (se calcula del escenario; ver reglas_accesos.py). Los escenarios que no figuran aqui no tienen hechos ni accesos (negativos). Origen: simulador; sin anotacion humana.",
+ "hechos": {
+  "ESC-02": [{"regla": "N1_FUERA_HORARIO", "camara": "cam1", "t": 0}],
+  "ESC-04": [{"regla": "N1_FUERA_HORARIO", "camara": "cam1", "t": 0}],
+  "ESC-05": [{"regla": "N2_MASCOTAS", "camara": "cam1", "t": 0}],
+  "ESC-07": [{"regla": "N2_MASCOTAS", "camara": "cam1", "t": 0}],
+  "ESC-08": [{"regla": "N2_MASCOTAS", "camara": "cam1", "t": 0}],
+  "ESC-09": [{"regla": "N3_ESTACIONAMIENTO", "camara": "cam1", "t": 0}],
+  "ESC-12": [{"regla": "N3_ESTACIONAMIENTO", "camara": "cam1", "t": 0}],
+  "ESC-13": [{"regla": "N3_ESTACIONAMIENTO", "camara": "cam1", "t": 0}, {"regla": "N3_ESTACIONAMIENTO", "camara": "cam1", "t": 560}],
+  "ESC-14": [{"regla": "N3_ESTACIONAMIENTO", "camara": "cam1", "t": 0}],
+  "ESC-14B": [{"regla": "N3_ESTACIONAMIENTO", "camara": "cam1", "t": 0}],
+  "ESC-15": [{"regla": "N3_ESTACIONAMIENTO", "camara": "cam1", "t": 0}],
+  "ESC-23": [{"regla": "N1_FUERA_HORARIO", "camara": "cam1", "t": 0}],
+  "ESC-27": [{"regla": "N1_FUERA_HORARIO", "camara": "cam1", "t": 0}],
+  "ESC-28": [{"regla": "N1_FUERA_HORARIO", "camara": "cam1", "t": 0}],
+  "ESC-29": [{"regla": "N1_FUERA_HORARIO", "camara": "cam1", "t": 0}],
+  "ESC-29B": [{"regla": "N1_FUERA_HORARIO", "camara": "cam1", "t": 0}],
+  "ESC-30": [{"regla": "N3_ESTACIONAMIENTO", "camara": "cam1", "t": 0}]
+ },
+ "accesos": {
+  "ESC-16": [{"sentido": "entrada", "t": 3}],
+  "ESC-17": [{"sentido": "salida", "t": 3}],
+  "ESC-18": [{"sentido": "entrada", "t": 5}],
+  "ESC-22": [{"sentido": "entrada", "t": 3}, {"sentido": "salida", "t": 3}],
+  "ESC-22B": [{"sentido": "entrada", "t": 3}, {"sentido": "salida", "t": 3.5}],
+  "ESC-22C": [{"sentido": "entrada", "t": 3}, {"sentido": "salida", "t": 3.5}],
+  "ESC-33": [{"sentido": "entrada", "t": 3}],
+  "ESC-34": [{"sentido": "entrada", "t": 3}, {"sentido": "salida", "t": 33}]
+ },
+ "opuestos_simultaneos": ["ESC-22", "ESC-22B", "ESC-22C"]
+}

@@ -1,0 +1,83 @@
+{
+ "base": true,
+ "camara": "cam1",
+ "descripcion": "Perro 3 s en zona sin mascotas, 14:00",
+ "esperado": {
+  "accesos": 0,
+  "incidencias": 1,
+  "regla": "N2_MASCOTAS",
+  "suprimidos": 0
+ },
+ "eventos": [
+  {
+   "camara": "cam1",
+   "entradas": [
+    "jardin_sin_mascotas"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "d1",
+   "label": "dog",
+   "stationary": false,
+   "t": 0,
+   "top_score": 0.83,
+   "type": "new",
+   "zonas": [
+    "jardin_sin_mascotas"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "d1",
+   "label": "dog",
+   "stationary": false,
+   "t": 1,
+   "top_score": 0.898,
+   "type": "update",
+   "zonas": [
+    "jardin_sin_mascotas"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "d1",
+   "label": "dog",
+   "stationary": false,
+   "t": 2,
+   "top_score": 0.83,
+   "type": "update",
+   "zonas": [
+    "jardin_sin_mascotas"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "d1",
+   "label": "dog",
+   "stationary": false,
+   "t": 3,
+   "top_score": 0.812,
+   "type": "end",
+   "zonas": [
+    "jardin_sin_mascotas"
+   ]
+  }
+ ],
+ "fase": 1,
+ "hora_local": "14:00:00",
+ "id": "ESC-05",
+ "semilla": 42
+}

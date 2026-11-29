@@ -1,0 +1,3318 @@
+{
+ "base": false,
+ "camara": "cam1",
+ "descripcion": "ESC-24 reducido: 50 objetos x 4 mensajes (PT-RF-19)",
+ "esperado": {
+  "accesos": 0,
+  "incidencias": 50,
+  "mensajes": 200,
+  "regla": "N1_FUERA_HORARIO",
+  "suprimidos": 0
+ },
+ "eventos": [
+  {
+   "camara": "cam_r000",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r000",
+   "label": "person",
+   "stationary": false,
+   "t": 0.0,
+   "top_score": 0.604,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r001",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r001",
+   "label": "person",
+   "stationary": false,
+   "t": 0.2,
+   "top_score": 0.747,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r002",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r002",
+   "label": "person",
+   "stationary": false,
+   "t": 0.4,
+   "top_score": 0.869,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r003",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r003",
+   "label": "person",
+   "stationary": false,
+   "t": 0.6,
+   "top_score": 0.633,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r004",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r004",
+   "label": "person",
+   "stationary": false,
+   "t": 0.8,
+   "top_score": 0.64,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r005",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r005",
+   "label": "person",
+   "stationary": false,
+   "t": 1.0,
+   "top_score": 0.852,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r006",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r006",
+   "label": "person",
+   "stationary": false,
+   "t": 1.2,
+   "top_score": 0.688,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r007",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r007",
+   "label": "person",
+   "stationary": false,
+   "t": 1.4,
+   "top_score": 0.832,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r008",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r008",
+   "label": "person",
+   "stationary": false,
+   "t": 1.6,
+   "top_score": 0.612,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r009",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r009",
+   "label": "person",
+   "stationary": false,
+   "t": 1.8,
+   "top_score": 0.899,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r010",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r010",
+   "label": "person",
+   "stationary": false,
+   "t": 2.0,
+   "top_score": 0.716,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r011",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r011",
+   "label": "person",
+   "stationary": false,
+   "t": 2.2,
+   "top_score": 0.908,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r012",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r012",
+   "label": "person",
+   "stationary": false,
+   "t": 2.4,
+   "top_score": 0.918,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r000",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r000",
+   "label": "person",
+   "stationary": false,
+   "t": 2.5,
+   "top_score": 0.761,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r013",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r013",
+   "label": "person",
+   "stationary": false,
+   "t": 2.6,
+   "top_score": 0.791,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r001",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r001",
+   "label": "person",
+   "stationary": false,
+   "t": 2.7,
+   "top_score": 0.877,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r014",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r014",
+   "label": "person",
+   "stationary": false,
+   "t": 2.8,
+   "top_score": 0.658,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r002",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r002",
+   "label": "person",
+   "stationary": false,
+   "t": 2.9,
+   "top_score": 0.611,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r015",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r015",
+   "label": "person",
+   "stationary": false,
+   "t": 3.0,
+   "top_score": 0.796,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r003",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r003",
+   "label": "person",
+   "stationary": false,
+   "t": 3.1,
+   "top_score": 0.697,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r016",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r016",
+   "label": "person",
+   "stationary": false,
+   "t": 3.2,
+   "top_score": 0.711,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r004",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r004",
+   "label": "person",
+   "stationary": false,
+   "t": 3.3,
+   "top_score": 0.822,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r017",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r017",
+   "label": "person",
+   "stationary": false,
+   "t": 3.4,
+   "top_score": 0.619,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r005",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r005",
+   "label": "person",
+   "stationary": false,
+   "t": 3.5,
+   "top_score": 0.872,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r018",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r018",
+   "label": "person",
+   "stationary": false,
+   "t": 3.6,
+   "top_score": 0.799,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r006",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r006",
+   "label": "person",
+   "stationary": false,
+   "t": 3.7,
+   "top_score": 0.829,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r019",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r019",
+   "label": "person",
+   "stationary": false,
+   "t": 3.8,
+   "top_score": 0.868,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r007",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r007",
+   "label": "person",
+   "stationary": false,
+   "t": 3.9,
+   "top_score": 0.743,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r020",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r020",
+   "label": "person",
+   "stationary": false,
+   "t": 4.0,
+   "top_score": 0.837,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r008",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r008",
+   "label": "person",
+   "stationary": false,
+   "t": 4.1,
+   "top_score": 0.636,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r021",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r021",
+   "label": "person",
+   "stationary": false,
+   "t": 4.2,
+   "top_score": 0.714,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r009",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r009",
+   "label": "person",
+   "stationary": false,
+   "t": 4.3,
+   "top_score": 0.835,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r022",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r022",
+   "label": "person",
+   "stationary": false,
+   "t": 4.4,
+   "top_score": 0.904,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r010",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r010",
+   "label": "person",
+   "stationary": false,
+   "t": 4.5,
+   "top_score": 0.94,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r023",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r023",
+   "label": "person",
+   "stationary": false,
+   "t": 4.6,
+   "top_score": 0.943,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r011",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r011",
+   "label": "person",
+   "stationary": false,
+   "t": 4.7,
+   "top_score": 0.64,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r024",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r024",
+   "label": "person",
+   "stationary": false,
+   "t": 4.8,
+   "top_score": 0.823,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r012",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r012",
+   "label": "person",
+   "stationary": false,
+   "t": 4.9,
+   "top_score": 0.881,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r000",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r000",
+   "label": "person",
+   "stationary": false,
+   "t": 5.0,
+   "top_score": 0.698,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r025",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r025",
+   "label": "person",
+   "stationary": false,
+   "t": 5.0,
+   "top_score": 0.699,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r013",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r013",
+   "label": "person",
+   "stationary": false,
+   "t": 5.1,
+   "top_score": 0.883,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r001",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r001",
+   "label": "person",
+   "stationary": false,
+   "t": 5.2,
+   "top_score": 0.858,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r026",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r026",
+   "label": "person",
+   "stationary": false,
+   "t": 5.2,
+   "top_score": 0.852,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r014",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r014",
+   "label": "person",
+   "stationary": false,
+   "t": 5.3,
+   "top_score": 0.9,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r002",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r002",
+   "label": "person",
+   "stationary": false,
+   "t": 5.4,
+   "top_score": 0.735,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r027",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r027",
+   "label": "person",
+   "stationary": false,
+   "t": 5.4,
+   "top_score": 0.823,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r015",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r015",
+   "label": "person",
+   "stationary": false,
+   "t": 5.5,
+   "top_score": 0.851,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r003",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r003",
+   "label": "person",
+   "stationary": false,
+   "t": 5.6,
+   "top_score": 0.84,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r028",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r028",
+   "label": "person",
+   "stationary": false,
+   "t": 5.6,
+   "top_score": 0.897,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r016",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r016",
+   "label": "person",
+   "stationary": false,
+   "t": 5.7,
+   "top_score": 0.715,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r004",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r004",
+   "label": "person",
+   "stationary": false,
+   "t": 5.8,
+   "top_score": 0.793,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r029",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r029",
+   "label": "person",
+   "stationary": false,
+   "t": 5.8,
+   "top_score": 0.658,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r017",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r017",
+   "label": "person",
+   "stationary": false,
+   "t": 5.9,
+   "top_score": 0.772,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r005",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r005",
+   "label": "person",
+   "stationary": false,
+   "t": 6.0,
+   "top_score": 0.925,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r030",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r030",
+   "label": "person",
+   "stationary": false,
+   "t": 6.0,
+   "top_score": 0.671,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r018",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r018",
+   "label": "person",
+   "stationary": false,
+   "t": 6.1,
+   "top_score": 0.88,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r006",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r006",
+   "label": "person",
+   "stationary": false,
+   "t": 6.2,
+   "top_score": 0.719,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r031",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r031",
+   "label": "person",
+   "stationary": false,
+   "t": 6.2,
+   "top_score": 0.849,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r019",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r019",
+   "label": "person",
+   "stationary": false,
+   "t": 6.3,
+   "top_score": 0.944,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r007",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r007",
+   "label": "person",
+   "stationary": false,
+   "t": 6.4,
+   "top_score": 0.908,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r032",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r032",
+   "label": "person",
+   "stationary": false,
+   "t": 6.4,
+   "top_score": 0.926,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r020",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r020",
+   "label": "person",
+   "stationary": false,
+   "t": 6.5,
+   "top_score": 0.663,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r008",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r008",
+   "label": "person",
+   "stationary": false,
+   "t": 6.6,
+   "top_score": 0.887,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r033",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r033",
+   "label": "person",
+   "stationary": false,
+   "t": 6.6,
+   "top_score": 0.8,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r021",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r021",
+   "label": "person",
+   "stationary": false,
+   "t": 6.7,
+   "top_score": 0.602,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r009",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r009",
+   "label": "person",
+   "stationary": false,
+   "t": 6.8,
+   "top_score": 0.859,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r034",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r034",
+   "label": "person",
+   "stationary": false,
+   "t": 6.8,
+   "top_score": 0.679,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r022",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r022",
+   "label": "person",
+   "stationary": false,
+   "t": 6.9,
+   "top_score": 0.802,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r000",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r000",
+   "label": "person",
+   "stationary": false,
+   "t": 7.0,
+   "top_score": 0.729,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r010",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r010",
+   "label": "person",
+   "stationary": false,
+   "t": 7.0,
+   "top_score": 0.776,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r035",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r035",
+   "label": "person",
+   "stationary": false,
+   "t": 7.0,
+   "top_score": 0.651,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r023",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r023",
+   "label": "person",
+   "stationary": false,
+   "t": 7.1,
+   "top_score": 0.812,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r001",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r001",
+   "label": "person",
+   "stationary": false,
+   "t": 7.2,
+   "top_score": 0.834,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r011",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r011",
+   "label": "person",
+   "stationary": false,
+   "t": 7.2,
+   "top_score": 0.896,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r036",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r036",
+   "label": "person",
+   "stationary": false,
+   "t": 7.2,
+   "top_score": 0.928,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r024",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r024",
+   "label": "person",
+   "stationary": false,
+   "t": 7.3,
+   "top_score": 0.878,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r002",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r002",
+   "label": "person",
+   "stationary": false,
+   "t": 7.4,
+   "top_score": 0.666,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r012",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r012",
+   "label": "person",
+   "stationary": false,
+   "t": 7.4,
+   "top_score": 0.68,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r037",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r037",
+   "label": "person",
+   "stationary": false,
+   "t": 7.4,
+   "top_score": 0.664,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r025",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r025",
+   "label": "person",
+   "stationary": false,
+   "t": 7.5,
+   "top_score": 0.922,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r003",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r003",
+   "label": "person",
+   "stationary": false,
+   "t": 7.6,
+   "top_score": 0.717,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r013",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r013",
+   "label": "person",
+   "stationary": false,
+   "t": 7.6,
+   "top_score": 0.634,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r038",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r038",
+   "label": "person",
+   "stationary": false,
+   "t": 7.6,
+   "top_score": 0.604,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r026",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r026",
+   "label": "person",
+   "stationary": false,
+   "t": 7.7,
+   "top_score": 0.625,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r004",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r004",
+   "label": "person",
+   "stationary": false,
+   "t": 7.8,
+   "top_score": 0.656,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r014",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r014",
+   "label": "person",
+   "stationary": false,
+   "t": 7.8,
+   "top_score": 0.715,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r039",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r039",
+   "label": "person",
+   "stationary": false,
+   "t": 7.8,
+   "top_score": 0.778,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r027",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r027",
+   "label": "person",
+   "stationary": false,
+   "t": 7.9,
+   "top_score": 0.711,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r005",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r005",
+   "label": "person",
+   "stationary": false,
+   "t": 8.0,
+   "top_score": 0.666,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r015",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r015",
+   "label": "person",
+   "stationary": false,
+   "t": 8.0,
+   "top_score": 0.919,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r040",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r040",
+   "label": "person",
+   "stationary": false,
+   "t": 8.0,
+   "top_score": 0.645,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r028",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r028",
+   "label": "person",
+   "stationary": false,
+   "t": 8.1,
+   "top_score": 0.622,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r006",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r006",
+   "label": "person",
+   "stationary": false,
+   "t": 8.2,
+   "top_score": 0.776,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r016",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r016",
+   "label": "person",
+   "stationary": false,
+   "t": 8.2,
+   "top_score": 0.76,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r041",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r041",
+   "label": "person",
+   "stationary": false,
+   "t": 8.2,
+   "top_score": 0.75,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r029",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r029",
+   "label": "person",
+   "stationary": false,
+   "t": 8.3,
+   "top_score": 0.719,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r007",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r007",
+   "label": "person",
+   "stationary": false,
+   "t": 8.4,
+   "top_score": 0.768,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r017",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r017",
+   "label": "person",
+   "stationary": false,
+   "t": 8.4,
+   "top_score": 0.644,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r042",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r042",
+   "label": "person",
+   "stationary": false,
+   "t": 8.4,
+   "top_score": 0.864,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r030",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r030",
+   "label": "person",
+   "stationary": false,
+   "t": 8.5,
+   "top_score": 0.661,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r008",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r008",
+   "label": "person",
+   "stationary": false,
+   "t": 8.6,
+   "top_score": 0.86,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r018",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r018",
+   "label": "person",
+   "stationary": false,
+   "t": 8.6,
+   "top_score": 0.731,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r043",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r043",
+   "label": "person",
+   "stationary": false,
+   "t": 8.6,
+   "top_score": 0.937,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r031",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r031",
+   "label": "person",
+   "stationary": false,
+   "t": 8.7,
+   "top_score": 0.613,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r009",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r009",
+   "label": "person",
+   "stationary": false,
+   "t": 8.8,
+   "top_score": 0.945,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r019",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r019",
+   "label": "person",
+   "stationary": false,
+   "t": 8.8,
+   "top_score": 0.693,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r044",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r044",
+   "label": "person",
+   "stationary": false,
+   "t": 8.8,
+   "top_score": 0.656,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r032",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r032",
+   "label": "person",
+   "stationary": false,
+   "t": 8.9,
+   "top_score": 0.724,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r010",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r010",
+   "label": "person",
+   "stationary": false,
+   "t": 9.0,
+   "top_score": 0.684,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r020",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r020",
+   "label": "person",
+   "stationary": false,
+   "t": 9.0,
+   "top_score": 0.71,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r045",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r045",
+   "label": "person",
+   "stationary": false,
+   "t": 9.0,
+   "top_score": 0.94,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r033",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r033",
+   "label": "person",
+   "stationary": false,
+   "t": 9.1,
+   "top_score": 0.864,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r011",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r011",
+   "label": "person",
+   "stationary": false,
+   "t": 9.2,
+   "top_score": 0.794,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r021",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r021",
+   "label": "person",
+   "stationary": false,
+   "t": 9.2,
+   "top_score": 0.639,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r046",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r046",
+   "label": "person",
+   "stationary": false,
+   "t": 9.2,
+   "top_score": 0.627,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r034",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r034",
+   "label": "person",
+   "stationary": false,
+   "t": 9.3,
+   "top_score": 0.686,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r012",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r012",
+   "label": "person",
+   "stationary": false,
+   "t": 9.4,
+   "top_score": 0.826,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r022",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r022",
+   "label": "person",
+   "stationary": false,
+   "t": 9.4,
+   "top_score": 0.927,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r047",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r047",
+   "label": "person",
+   "stationary": false,
+   "t": 9.4,
+   "top_score": 0.791,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r035",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r035",
+   "label": "person",
+   "stationary": false,
+   "t": 9.5,
+   "top_score": 0.611,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r013",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r013",
+   "label": "person",
+   "stationary": false,
+   "t": 9.6,
+   "top_score": 0.728,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r023",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r023",
+   "label": "person",
+   "stationary": false,
+   "t": 9.6,
+   "top_score": 0.877,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r048",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r048",
+   "label": "person",
+   "stationary": false,
+   "t": 9.6,
+   "top_score": 0.762,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r036",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r036",
+   "label": "person",
+   "stationary": false,
+   "t": 9.7,
+   "top_score": 0.821,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r014",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r014",
+   "label": "person",
+   "stationary": false,
+   "t": 9.8,
+   "top_score": 0.911,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r024",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r024",
+   "label": "person",
+   "stationary": false,
+   "t": 9.8,
+   "top_score": 0.73,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r049",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r049",
+   "label": "person",
+   "stationary": false,
+   "t": 9.8,
+   "top_score": 0.827,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r037",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r037",
+   "label": "person",
+   "stationary": false,
+   "t": 9.9,
+   "top_score": 0.935,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r015",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r015",
+   "label": "person",
+   "stationary": false,
+   "t": 10.0,
+   "top_score": 0.76,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r025",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r025",
+   "label": "person",
+   "stationary": false,
+   "t": 10.0,
+   "top_score": 0.734,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r038",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r038",
+   "label": "person",
+   "stationary": false,
+   "t": 10.1,
+   "top_score": 0.849,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r016",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r016",
+   "label": "person",
+   "stationary": false,
+   "t": 10.2,
+   "top_score": 0.689,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r026",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r026",
+   "label": "person",
+   "stationary": false,
+   "t": 10.2,
+   "top_score": 0.846,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r039",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r039",
+   "label": "person",
+   "stationary": false,
+   "t": 10.3,
+   "top_score": 0.718,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r017",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r017",
+   "label": "person",
+   "stationary": false,
+   "t": 10.4,
+   "top_score": 0.817,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r027",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r027",
+   "label": "person",
+   "stationary": false,
+   "t": 10.4,
+   "top_score": 0.939,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r040",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r040",
+   "label": "person",
+   "stationary": false,
+   "t": 10.5,
+   "top_score": 0.657,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r018",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r018",
+   "label": "person",
+   "stationary": false,
+   "t": 10.6,
+   "top_score": 0.776,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r028",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r028",
+   "label": "person",
+   "stationary": false,
+   "t": 10.6,
+   "top_score": 0.731,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r041",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r041",
+   "label": "person",
+   "stationary": false,
+   "t": 10.7,
+   "top_score": 0.794,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r019",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r019",
+   "label": "person",
+   "stationary": false,
+   "t": 10.8,
+   "top_score": 0.844,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r029",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r029",
+   "label": "person",
+   "stationary": false,
+   "t": 10.8,
+   "top_score": 0.867,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r042",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r042",
+   "label": "person",
+   "stationary": false,
+   "t": 10.9,
+   "top_score": 0.832,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r020",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r020",
+   "label": "person",
+   "stationary": false,
+   "t": 11.0,
+   "top_score": 0.88,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r030",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r030",
+   "label": "person",
+   "stationary": false,
+   "t": 11.0,
+   "top_score": 0.672,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r043",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r043",
+   "label": "person",
+   "stationary": false,
+   "t": 11.1,
+   "top_score": 0.636,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r021",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r021",
+   "label": "person",
+   "stationary": false,
+   "t": 11.2,
+   "top_score": 0.731,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r031",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r031",
+   "label": "person",
+   "stationary": false,
+   "t": 11.2,
+   "top_score": 0.667,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r044",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r044",
+   "label": "person",
+   "stationary": false,
+   "t": 11.3,
+   "top_score": 0.66,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r022",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r022",
+   "label": "person",
+   "stationary": false,
+   "t": 11.4,
+   "top_score": 0.818,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r032",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r032",
+   "label": "person",
+   "stationary": false,
+   "t": 11.4,
+   "top_score": 0.813,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r045",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r045",
+   "label": "person",
+   "stationary": false,
+   "t": 11.5,
+   "top_score": 0.79,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r023",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r023",
+   "label": "person",
+   "stationary": false,
+   "t": 11.6,
+   "top_score": 0.938,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r033",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r033",
+   "label": "person",
+   "stationary": false,
+   "t": 11.6,
+   "top_score": 0.828,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r046",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r046",
+   "label": "person",
+   "stationary": false,
+   "t": 11.7,
+   "top_score": 0.819,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r024",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r024",
+   "label": "person",
+   "stationary": false,
+   "t": 11.8,
+   "top_score": 0.617,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r034",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r034",
+   "label": "person",
+   "stationary": false,
+   "t": 11.8,
+   "top_score": 0.742,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r047",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r047",
+   "label": "person",
+   "stationary": false,
+   "t": 11.9,
+   "top_score": 0.817,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r025",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r025",
+   "label": "person",
+   "stationary": false,
+   "t": 12.0,
+   "top_score": 0.843,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r035",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r035",
+   "label": "person",
+   "stationary": false,
+   "t": 12.0,
+   "top_score": 0.795,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r048",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r048",
+   "label": "person",
+   "stationary": false,
+   "t": 12.1,
+   "top_score": 0.949,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r026",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r026",
+   "label": "person",
+   "stationary": false,
+   "t": 12.2,
+   "top_score": 0.712,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r036",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r036",
+   "label": "person",
+   "stationary": false,
+   "t": 12.2,
+   "top_score": 0.852,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r049",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r049",
+   "label": "person",
+   "stationary": false,
+   "t": 12.3,
+   "top_score": 0.882,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r027",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r027",
+   "label": "person",
+   "stationary": false,
+   "t": 12.4,
+   "top_score": 0.745,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r037",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r037",
+   "label": "person",
+   "stationary": false,
+   "t": 12.4,
+   "top_score": 0.628,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r028",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r028",
+   "label": "person",
+   "stationary": false,
+   "t": 12.6,
+   "top_score": 0.69,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r038",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r038",
+   "label": "person",
+   "stationary": false,
+   "t": 12.6,
+   "top_score": 0.603,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r029",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r029",
+   "label": "person",
+   "stationary": false,
+   "t": 12.8,
+   "top_score": 0.754,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r039",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r039",
+   "label": "person",
+   "stationary": false,
+   "t": 12.8,
+   "top_score": 0.689,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r030",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r030",
+   "label": "person",
+   "stationary": false,
+   "t": 13.0,
+   "top_score": 0.855,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r040",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r040",
+   "label": "person",
+   "stationary": false,
+   "t": 13.0,
+   "top_score": 0.928,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r031",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r031",
+   "label": "person",
+   "stationary": false,
+   "t": 13.2,
+   "top_score": 0.742,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r041",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r041",
+   "label": "person",
+   "stationary": false,
+   "t": 13.2,
+   "top_score": 0.638,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r032",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r032",
+   "label": "person",
+   "stationary": false,
+   "t": 13.4,
+   "top_score": 0.827,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r042",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r042",
+   "label": "person",
+   "stationary": false,
+   "t": 13.4,
+   "top_score": 0.813,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r033",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r033",
+   "label": "person",
+   "stationary": false,
+   "t": 13.6,
+   "top_score": 0.921,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r043",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r043",
+   "label": "person",
+   "stationary": false,
+   "t": 13.6,
+   "top_score": 0.849,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r034",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r034",
+   "label": "person",
+   "stationary": false,
+   "t": 13.8,
+   "top_score": 0.763,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r044",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r044",
+   "label": "person",
+   "stationary": false,
+   "t": 13.8,
+   "top_score": 0.695,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r035",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r035",
+   "label": "person",
+   "stationary": false,
+   "t": 14.0,
+   "top_score": 0.686,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r045",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r045",
+   "label": "person",
+   "stationary": false,
+   "t": 14.0,
+   "top_score": 0.884,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r036",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r036",
+   "label": "person",
+   "stationary": false,
+   "t": 14.2,
+   "top_score": 0.942,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r046",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r046",
+   "label": "person",
+   "stationary": false,
+   "t": 14.2,
+   "top_score": 0.738,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r037",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r037",
+   "label": "person",
+   "stationary": false,
+   "t": 14.4,
+   "top_score": 0.785,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r047",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r047",
+   "label": "person",
+   "stationary": false,
+   "t": 14.4,
+   "top_score": 0.914,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r038",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r038",
+   "label": "person",
+   "stationary": false,
+   "t": 14.6,
+   "top_score": 0.763,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r048",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r048",
+   "label": "person",
+   "stationary": false,
+   "t": 14.6,
+   "top_score": 0.795,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r039",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r039",
+   "label": "person",
+   "stationary": false,
+   "t": 14.8,
+   "top_score": 0.603,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r049",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r049",
+   "label": "person",
+   "stationary": false,
+   "t": 14.8,
+   "top_score": 0.636,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r040",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r040",
+   "label": "person",
+   "stationary": false,
+   "t": 15.0,
+   "top_score": 0.687,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r041",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r041",
+   "label": "person",
+   "stationary": false,
+   "t": 15.2,
+   "top_score": 0.674,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r042",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r042",
+   "label": "person",
+   "stationary": false,
+   "t": 15.4,
+   "top_score": 0.707,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r043",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r043",
+   "label": "person",
+   "stationary": false,
+   "t": 15.6,
+   "top_score": 0.646,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r044",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r044",
+   "label": "person",
+   "stationary": false,
+   "t": 15.8,
+   "top_score": 0.853,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r045",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r045",
+   "label": "person",
+   "stationary": false,
+   "t": 16.0,
+   "top_score": 0.725,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r046",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r046",
+   "label": "person",
+   "stationary": false,
+   "t": 16.2,
+   "top_score": 0.875,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r047",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r047",
+   "label": "person",
+   "stationary": false,
+   "t": 16.4,
+   "top_score": 0.623,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r048",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r048",
+   "label": "person",
+   "stationary": false,
+   "t": 16.6,
+   "top_score": 0.818,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam_r049",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "r049",
+   "label": "person",
+   "stationary": false,
+   "t": 16.8,
+   "top_score": 0.795,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  }
+ ],
+ "fase": 1,
+ "hora_local": "23:00:00",
+ "id": "ESC-24R",
+ "semilla": 42
+}

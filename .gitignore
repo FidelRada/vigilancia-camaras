@@ -1,0 +1,9 @@
+.env
+secrets/
+*.pyc
+__pycache__/
+.venv/
+cache/
+servicios/conector/config/prueba.yaml
+.pila.lock
+backups/

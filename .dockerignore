@@ -1,0 +1,5 @@
+# El contexto de construccion es la raiz del repo: solo entra lo que el Dockerfile copia.
+*
+!comun/
+!servicios/conector/conector_condo/
+**/__pycache__

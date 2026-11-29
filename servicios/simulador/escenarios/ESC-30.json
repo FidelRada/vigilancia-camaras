@@ -1,0 +1,68 @@
+{
+ "base": false,
+ "camara": "cam1",
+ "descripcion": "Automovil quieto 6 min, sin mensajes tras el update inicial: 1 incidencia a los 5 min (reloj interno)",
+ "esperado": {
+  "accesos": 0,
+  "aviso_t": 300,
+  "incidencias": 1,
+  "regla": "N3_ESTACIONAMIENTO",
+  "suprimidos": 0
+ },
+ "eventos": [
+  {
+   "camara": "cam1",
+   "entradas": [
+    "no_estacionar"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 0,
+   "top_score": 0.872,
+   "type": "new",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 5.0,
+   "top_score": 0.872,
+   "type": "update",
+   "zonas": [
+    "no_estacionar"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "a1",
+   "label": "car",
+   "stationary": true,
+   "t": 360.0,
+   "top_score": 0.872,
+   "type": "end",
+   "zonas": [
+    "no_estacionar"
+   ]
+  }
+ ],
+ "fase": 1,
+ "hora_local": "10:00:00",
+ "id": "ESC-30",
+ "semilla": 42
+}

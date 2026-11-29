@@ -1,0 +1,66 @@
+{
+ "base": false,
+ "camara": "cam1",
+ "descripcion": "Perro 2 s",
+ "esperado": {
+  "accesos": 0,
+  "incidencias": 0,
+  "suprimidos": 0
+ },
+ "eventos": [
+  {
+   "camara": "cam1",
+   "entradas": [
+    "jardin_sin_mascotas"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "d1",
+   "label": "dog",
+   "stationary": false,
+   "t": 0,
+   "top_score": 0.83,
+   "type": "new",
+   "zonas": [
+    "jardin_sin_mascotas"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "d1",
+   "label": "dog",
+   "stationary": false,
+   "t": 1,
+   "top_score": 0.898,
+   "type": "update",
+   "zonas": [
+    "jardin_sin_mascotas"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "d1",
+   "label": "dog",
+   "stationary": false,
+   "t": 2,
+   "top_score": 0.83,
+   "type": "end",
+   "zonas": [
+    "jardin_sin_mascotas"
+   ]
+  }
+ ],
+ "fase": 1,
+ "hora_local": "14:00:00",
+ "id": "ESC-06",
+ "semilla": 42
+}

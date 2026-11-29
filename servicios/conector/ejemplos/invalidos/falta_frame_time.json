@@ -1,0 +1,22 @@
+{
+ "type": "new",
+ "before": {},
+ "after": {
+  "id": "1700000000.123456-abc123",
+  "camera": "cam1",
+  "label": "person",
+  "top_score": 0.82,
+  "start_time": 1700000000.1,
+  "end_time": null,
+  "current_zones": [
+   "piscina"
+  ],
+  "entered_zones": [
+   "piscina"
+  ],
+  "has_snapshot": true,
+  "has_clip": true,
+  "stationary": false,
+  "false_positive": false
+ }
+}

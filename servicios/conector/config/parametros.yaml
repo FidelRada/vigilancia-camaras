@@ -1,0 +1,6 @@
+# Parametros del sistema (plazos y copias). Los lee check_policy.py y, mas adelante, el cron de Odoo.
+plazos:
+  foto_sin_confirmar_dias: 3
+  infraccion_dias: 90
+  accesos_dias: 30
+copias_dias: 90

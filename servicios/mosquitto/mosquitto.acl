@@ -1,0 +1,10 @@
+# ACL de Mosquitto (F5C R-2): lo que cada usuario puede hacer. Un usuario sin regla aqui no puede nada.
+# Frigate real (usuario propio): solo ESCRIBE en frigate/#. Si la clave sale por /api/config, no permite leer lo que circula por el broker.
+# Limite: con esa clave aun se pueden PUBLICAR eventos falsos en frigate/# (la ACL no impide la suplantacion). Frigate no recibe sus
+# temas de comando (frigate/+/set): no se usan en el MVP.
+user frigate
+topic write frigate/#
+
+# Conector: solo lee lo que Frigate publica (frigate/events, frigate/available, frigate/+/status/+).
+user conector
+topic read frigate/#

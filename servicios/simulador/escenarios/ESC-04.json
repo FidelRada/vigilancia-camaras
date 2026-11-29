@@ -1,0 +1,148 @@
+{
+ "base": false,
+ "camara": "cam1",
+ "descripcion": "Persona entra a las 19:59:58 y sigue presente al cierre: incidencia 5 s despues de las 20:00:00",
+ "esperado": {
+  "accesos": 0,
+  "aviso_local": "20:00:05",
+  "incidencias": 1,
+  "regla": "N1_FUERA_HORARIO",
+  "suprimidos": 0
+ },
+ "eventos": [
+  {
+   "camara": "cam1",
+   "entradas": [
+    "piscina"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "p1",
+   "label": "person",
+   "stationary": false,
+   "t": 0,
+   "top_score": 0.851,
+   "type": "new",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "p1",
+   "label": "person",
+   "stationary": false,
+   "t": 2,
+   "top_score": 0.603,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "p1",
+   "label": "person",
+   "stationary": false,
+   "t": 4,
+   "top_score": 0.642,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "p1",
+   "label": "person",
+   "stationary": false,
+   "t": 6,
+   "top_score": 0.892,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "p1",
+   "label": "person",
+   "stationary": false,
+   "t": 8,
+   "top_score": 0.601,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "p1",
+   "label": "person",
+   "stationary": false,
+   "t": 10,
+   "top_score": 0.93,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "p1",
+   "label": "person",
+   "stationary": false,
+   "t": 12,
+   "top_score": 0.792,
+   "type": "update",
+   "zonas": [
+    "piscina"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "p1",
+   "label": "person",
+   "stationary": false,
+   "t": 14,
+   "top_score": 0.723,
+   "type": "end",
+   "zonas": [
+    "piscina"
+   ]
+  }
+ ],
+ "fase": 1,
+ "hora_local": "19:59:58",
+ "id": "ESC-04",
+ "semilla": 42
+}

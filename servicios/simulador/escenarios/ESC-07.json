@@ -1,0 +1,99 @@
+{
+ "base": false,
+ "camara": "cam1",
+ "descripcion": "Gato 4 s a las 03:00",
+ "esperado": {
+  "accesos": 0,
+  "incidencias": 1,
+  "regla": "N2_MASCOTAS",
+  "suprimidos": 0
+ },
+ "eventos": [
+  {
+   "camara": "cam1",
+   "entradas": [
+    "jardin_sin_mascotas"
+   ],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "c1",
+   "label": "cat",
+   "stationary": false,
+   "t": 0,
+   "top_score": 0.822,
+   "type": "new",
+   "zonas": [
+    "jardin_sin_mascotas"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "c1",
+   "label": "cat",
+   "stationary": false,
+   "t": 1,
+   "top_score": 0.614,
+   "type": "update",
+   "zonas": [
+    "jardin_sin_mascotas"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "c1",
+   "label": "cat",
+   "stationary": false,
+   "t": 2,
+   "top_score": 0.853,
+   "type": "update",
+   "zonas": [
+    "jardin_sin_mascotas"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "c1",
+   "label": "cat",
+   "stationary": false,
+   "t": 3,
+   "top_score": 0.941,
+   "type": "update",
+   "zonas": [
+    "jardin_sin_mascotas"
+   ]
+  },
+  {
+   "camara": "cam1",
+   "entradas": [],
+   "false_positive": false,
+   "has_clip": true,
+   "has_snapshot": true,
+   "id": "c1",
+   "label": "cat",
+   "stationary": false,
+   "t": 4,
+   "top_score": 0.775,
+   "type": "end",
+   "zonas": [
+    "jardin_sin_mascotas"
+   ]
+  }
+ ],
+ "fase": 1,
+ "hora_local": "03:00:00",
+ "id": "ESC-07",
+ "semilla": 42
+}
