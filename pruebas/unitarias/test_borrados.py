@@ -115,7 +115,7 @@ class TestBorrados(unittest.TestCase):
 
     def test_rechazo_persistente_llega_a_fallida_una_sola_vez_con_alerta(self):
         b, db, al, odoo, origen = montaje([orden(1, "e1")], {"e1"}, tope=3)
-        origen.rechazos = -1
+        origen.rechazos, origen.codigo = -1, 403                     # rechazo explicito (D3: los 5xx y la red ya no agotan el tope)
         hasta_cerrar(b)
         self.assertEqual(odoo.marcas, [(1, "fallida")])
         self.assertEqual(len(origen.llamadas), 3)
@@ -123,6 +123,32 @@ class TestBorrados(unittest.TestCase):
         self.assertIn("borrado_fallido_1", al.activas())
         self.assertEqual([r["resultado"] for r in db.libro()], ["fallida"])
         self.assertEqual(db.libro(reaplicables=True), [])            # una fallida no se reaplica al restaurar
+
+    def test_frigate_inaccesible_no_agota_el_tope_y_se_ejecuta_al_volver(self):
+        """D3: error de red hacia Frigate (codigo 0): la orden espera aunque supere el tope y se ejecuta cuando Frigate vuelve."""
+        b, db, al, odoo, origen = montaje([orden(1, "e1")], {"e1"}, tope=3)
+        origen.rechazos, origen.codigo = -1, 0
+        hasta_cerrar(b, pasos=40)
+        self.assertGreater(len(origen.llamadas), 3)                  # mas intentos que el tope
+        self.assertEqual(odoo.marcas, [])                            # sigue pendiente: no se marco fallida
+        self.assertNotIn("borrado_fallido_1", al.activas())
+        self.assertIn("borrado_reintentando_1", al.activas())
+        self.assertIn("borrado_atascado_1", al.activas())            # superado el tope: alerta critica, pero sigue pendiente
+        origen.rechazos = 0                                          # Frigate vuelve
+        hasta_cerrar(b, t0=5000.0, pasos=10)
+        self.assertEqual(odoo.marcas, [(1, "ejecutada")])
+        self.assertEqual(origen.existentes, set())
+
+    def test_frigate_arrancando_5xx_no_agota_el_tope(self):
+        """D3: un reinicio de Frigate devuelve 500/503 durante ~90 s: la orden espera y se ejecuta (antes quedaba `fallida` por el tope)."""
+        for cod in (500, 503):
+            b, db, al, odoo, origen = montaje([orden(1, "e1")], {"e1"}, tope=3)
+            origen.rechazos, origen.codigo = -1, cod
+            hasta_cerrar(b, pasos=40)
+            self.assertEqual(odoo.marcas, [], cod)
+            origen.rechazos = 0
+            hasta_cerrar(b, t0=5000.0, pasos=10)
+            self.assertEqual(odoo.marcas, [(1, "ejecutada")], cod)
 
     def test_odoo_caido_al_marcar_no_repite_delete_ni_duplica_marcado(self):
         b, db, al, odoo, origen = montaje([orden(1, "e1")], {"e1"})

@@ -1,6 +1,7 @@
 """T1.13 y T1.15: entrega a Odoo (JSON-2). Cola SQLite FIFO: un registro se borra solo tras un 2xx.
 
 * red o 5xx: reintento con retroceso exponencial y tope; superado el tope pasa a `fallidos` y alerta.
+  Excepcion (D3): la red caida, el timeout y los 502/504 del proxy (oficina inaccesible) no agotan el tope: el evento espera en la cola.
 * 4xx de negocio: a `fallidos` sin reintento y con alerta. 401/403: se DETIENE la cola sin consumirla y se alerta.
 * 409 'clave_idempotencia_unica' (violacion de la unicidad (frigate_id, regla), p. ej. tras un 5xx con commit): se trata como
   exito y se reenvia como actualizacion (H2).
@@ -129,10 +130,14 @@ class Entregador(threading.Thread):
 
     def _reintento(self, fila, motivo):
         n = fila["intentos"] + 1
-        if n >= self.tope:
+        # D3: la oficina inaccesible (red caida, proxy sin respuesta, 502/504 del proxy porque Odoo esta caido) NO es un fallo del mensaje: no se
+        # agota el tope y el evento sigue en cola (retroceso acotado a `backoff_max_s`) hasta que la oficina vuelva. Un 5xx del propio Odoo
+        # (500/503...) sigue contando: es el caso del mensaje que Odoo no logra procesar (T1.13).
+        infraestructura = motivo.startswith("red") or motivo in ("http_502", "http_504")
+        if n >= self.tope and not infraestructura:
             self._a_fallidos(fila, "tope_reintentos(%s)" % motivo, 0, n)
             return
-        if motivo.startswith("red") and n >= 3:
+        if infraestructura and n >= 3:
             self.alertas.emitir("odoo_inaccesible", "Odoo no responde (%s) tras %d intentos; %d en cola" % (motivo, n, self.db.tam_cola()))
         pausa = min(self.base * 2 ** (n - 1), self.maximo)
         self.db.con.execute("UPDATE cola SET intentos=?, proximo=? WHERE seq=?", (n, time.time() + pausa, fila["seq"]))

@@ -138,6 +138,41 @@ class TestEntrega(unittest.TestCase):
         ent.parar()
         f.para()
 
+    def test_oficina_inaccesible_no_agota_el_tope_y_entrega_al_volver(self):
+        """D3: con la oficina caida (puerto cerrado) los reintentos superan el tope y el evento NO pasa a fallidos; al volver se entrega."""
+        db, al, ent, puerto, _ = montaje(tope=3)
+        encola(db, 2)
+        ent.start()
+        self.assertTrue(espera(lambda: db.contador("reintentos") >= 8, 20))      # muy por encima del tope (3)
+        self.assertEqual((db.tam_cola(), db.tam_fallidos()), (2, 0))
+        self.assertIn("odoo_inaccesible", al.activas())
+        f = Falso()
+        f.codigos = [200]
+        f.arranca(puerto)
+        self.assertTrue(espera(lambda: db.tam_cola() == 0, 15))
+        self.assertEqual(db.tam_fallidos(), 0)
+        ent.parar()
+        f.para()
+
+    def test_502_del_proxy_no_agota_el_tope_pero_500_si(self):
+        """D3: 502/504 (el proxy no alcanza a Odoo) esperan en la cola; un 500 permanente sigue yendo a fallidos tras el tope."""
+        for cod, a_fallidos in ((502, False), (504, False), (500, True)):
+            db, al, ent, puerto, _ = montaje(tope=3)
+            f = Falso()
+            f.codigos = [cod]
+            f.arranca(puerto)
+            encola(db, 1)
+            ent.start()
+            if a_fallidos:
+                self.assertTrue(espera(lambda: db.tam_fallidos() == 1, 15), cod)
+            else:
+                self.assertTrue(espera(lambda: db.contador("reintentos") >= 8, 20), cod)
+                self.assertEqual((db.tam_cola(), db.tam_fallidos()), (1, 0), cod)
+                f.codigos = [200]
+                self.assertTrue(espera(lambda: db.tam_cola() == 0, 15), cod)
+            ent.parar()
+            f.para()
+
     def test_401_detiene_la_cola_sin_consumirla_y_alerta(self):
         db, al, ent, puerto, _ = montaje()
         f = Falso()

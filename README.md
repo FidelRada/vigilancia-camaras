@@ -47,7 +47,7 @@ scripts/demo_webcam.sh iniciar|parar|estado   # opcional: la webcam como cam2
 
 ## Pruebas y políticas
 ```bash
-PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s pruebas/unitarias     # 170 pruebas del conector (sin Docker)
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s pruebas/unitarias     # 174 pruebas del conector (sin Docker)
 python3 devsecops/politica/check_policy.py                                       # 0 incumplimientos
 bash pruebas/pipeline/caso_politica.sh                                           # casos negativos sobre copias descartables
 devsecops/pipeline.sh paso1                                                      # gitleaks, semgrep, trivy (efimeros, sin red) y politica

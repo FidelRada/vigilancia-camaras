@@ -186,7 +186,14 @@ class Borrador(threading.Thread):
 
     def _falla(self, f, motivo, t):
         oid, n = f["orden_id"], f["intentos"] + 1
-        if n >= self.tope:
+        # D3: con Frigate inaccesible o arrancando (error de red, 500/502/503/504: un reinicio de Frigate tarda ~90 s) la orden NO se da por
+        # fallida: sigue pendiente con el retroceso acotado y se ejecuta al volver. Pasado el tope se alerta como CRITICA (`borrado_atascado_N`)
+        # pero no se abandona. Un rechazo explicito de Frigate (4xx distinto de 404) si agota el tope y queda `fallida` como antes.
+        infraestructura = motivo in ("delete_red", "delete_500", "delete_502", "delete_503", "delete_504")
+        if n >= self.tope and infraestructura:
+            self.alertas.emitir("borrado_atascado_%d" % oid, "la orden de borrado %d lleva %d intentos sin que Frigate responda (%s): sigue "
+                                "pendiente y se reintenta; revisar Frigate" % (oid, n, motivo), "critica")
+        if n >= self.tope and not infraestructura:
             ts = {r: "fallida" for r in json.loads(f["refs"]) if r not in json.loads(f["hechos"])}
             for r in ts:
                 self.db.libro_anota(oid, f["incidencia_id"], r, f["motivo"], f["estado_final"], "fallida", motivo)
