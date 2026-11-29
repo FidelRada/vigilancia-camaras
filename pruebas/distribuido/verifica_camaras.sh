@@ -12,7 +12,7 @@ for c in mosquitto frigate mediamtx cam_sim conector proxy; do
 done
 pub=$(docker ps --filter name=condo_cam_ --format '{{.Names}} {{.Ports}}' | grep -E '0\.0\.0\.0:|127\.|[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+:[0-9]+->' | cut -d' ' -f1 | sort -u)
 [ "$pub" = condo_cam_proxy ] && ok "solo condo_cam_proxy publica puertos" || mal "publican puertos: ${pub:-nadie}"
-docker ps --filter name=condo_cam_proxy --format '{{.Ports}}' | grep -q "^${BIND_CAMARAS}:${PUERTO_CAMARAS}->8443" && ok "proxy en ${BIND_CAMARAS}:${PUERTO_CAMARAS}" || mal "el proxy no esta en ${BIND_CAMARAS}:${PUERTO_CAMARAS}"
+docker ps --filter name=condo_cam_proxy --format '{{.Ports}}' | grep -qE "(^|, )${BIND_CAMARAS}:${PUERTO_CAMARAS}->8443" && ok "proxy en ${BIND_CAMARAS}:${PUERTO_CAMARAS}" || mal "el proxy no esta en ${BIND_CAMARAS}:${PUERTO_CAMARAS}"
 [ "$(curl -sk -o /dev/null -w '%{http_code}' "https://127.0.0.1:${PUERTO_CAMARAS}/")" = 404 ] 2>/dev/null && ok "/ da 404" || { [ "$ENLACE" = lan ] && [ "$(curl -sk -o /dev/null -w '%{http_code}' "https://${IP_CAMARAS}:${PUERTO_CAMARAS}/")" = 404 ] && ok "/ da 404 (lan)" || mal "/ no da 404"; }
 for pt in 5000 1883 8000 8971 8554; do
   ss -ltn | awk '{print $4}' | grep -qE "[:.]$pt$" && mal "el puerto $pt escucha en el anfitrion" || ok "puerto $pt no escucha en el anfitrion"
@@ -22,12 +22,13 @@ PRUEBA='import os,ssl,sys,urllib.request
 u=os.environ["ODOO_URL"]+"/web/health"
 ca=sys.argv[1]
 try:
-    c=ssl.create_default_context(cafile=ca); r=urllib.request.urlopen(u,timeout=8,context=c); print("HTTP",r.status)
-except Exception as e: print("ERROR",type(e).__name__)'
+    c=ssl.create_default_context(cadata=sys.stdin.read()) if ca=="-" else ssl.create_default_context(cafile=ca)
+    r=urllib.request.urlopen(u,timeout=8,context=c); print("HTTP",r.status)
+except Exception as e: print("ERROR",type(e).__name__,type(getattr(e,"reason",e)).__name__)'
 r=$(docker exec condo_cam_conector python3 -c "$PRUEBA" /ca/oficina_root.crt 2>&1 | tail -1)
 [ "$r" = "HTTP 200" ] && ok "el conector verifica a la oficina con su CA" || mal "conector->oficina con la CA correcta: $r"
 FALSA="$(mktemp -d)"; openssl req -x509 -newkey rsa:2048 -nodes -keyout "$FALSA/k" -out "$FALSA/falsa.crt" -subj "/CN=CA falsa" -days 1 >/dev/null 2>&1
-docker cp "$FALSA/falsa.crt" condo_cam_conector:/tmp/falsa.crt >/dev/null 2>&1
-r=$(docker exec condo_cam_conector python3 -c "$PRUEBA" /tmp/falsa.crt 2>&1 | tail -1); rm -rf "$FALSA"
-case "$r" in ERROR*) ok "con una CA falsa el conector rechaza a la oficina ($r)";; *) mal "con CA falsa no se rechazo: $r";; esac
+# El contenedor es de solo lectura (docker cp no escribe en su tmpfs): el certificado falso entra por la entrada estandar.
+r=$(docker exec -i condo_cam_conector python3 -c "$PRUEBA" - < "$FALSA/falsa.crt" 2>&1 | tail -1); rm -rf "$FALSA"
+case "$r" in ERROR\ URLError\ SSL*|ERROR\ SSL*) ok "con una CA falsa el conector rechaza a la oficina ($r)";; *) mal "con CA falsa no se rechazo: $r";; esac
 exit $rc
