@@ -7,3 +7,5 @@ Semgrep, 2026-11-28, sobre el arbol copiado de mvp2 (c0b117f). El resultado es e
 Hallazgos de la corrida (se acumulan abajo):
 - [2026-11-28] Semgrep MEDIA devsecops.politica.semgrep.condo.secreto-en-codigo /src/pruebas/unitarias/test_clip_api.py:18: Posible secreto literal asignado en el codigo; leerlo de un archivo secreto. (pendiente de revision humana)
 - [2026-11-28] Semgrep MEDIA devsecops.politica.semgrep.condo.secreto-en-codigo /src/pruebas/unitarias/test_correccion_b.py:18: Posible secreto literal asignado en el codigo; leerlo de un archivo secreto. (pendiente de revision humana)
+- [2026-12-04] Semgrep MEDIA devsecops.politica.semgrep.condo.secreto-en-codigo /src/pruebas/unitarias/test_clip_api.py:18: Posible secreto literal asignado en el codigo; leerlo de un archivo secreto. (pendiente de revision humana)
+- [2026-12-04] Semgrep MEDIA devsecops.politica.semgrep.condo.secreto-en-codigo /src/pruebas/unitarias/test_correccion_b.py:18: Posible secreto literal asignado en el codigo; leerlo de un archivo secreto. (pendiente de revision humana)

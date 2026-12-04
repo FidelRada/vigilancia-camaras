@@ -56,10 +56,11 @@ class Almacen:
         return c.rowcount > 0
 
     def libro(self, reaplicables=False):
-        sql = "SELECT * FROM libro_borrados_v2"
         if reaplicables:
-            sql += " WHERE resultado IN ('ejecutada','ya_inexistente','migrado')"
-        return [dict(r) for r in self.con.execute(sql + " ORDER BY id")]
+            sql = "SELECT * FROM libro_borrados_v2 WHERE resultado IN ('ejecutada','ya_inexistente','migrado') ORDER BY id"
+        else:
+            sql = "SELECT * FROM libro_borrados_v2 ORDER BY id"
+        return [dict(r) for r in self.con.execute(sql)]
 
     @property
     def con(self):
