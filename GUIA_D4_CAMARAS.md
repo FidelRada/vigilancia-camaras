@@ -36,9 +36,11 @@ Comprobar, ya sin sudo: `docker run --rm hello-world`, `docker compose version` 
 Memoria libre mínima: **2 GiB** (`free -m`; `perfil.sh` se niega a arrancar con menos). Frigate limita su contenedor a 2,5 GiB: conviene una VM de 4 GiB o más.
 Esta computadora necesita salida a Internet la primera vez: se descargan las imágenes (fijadas por digest) y se construye la del conector.
 
-**Límites de una VM (leer antes de seguir).** `compose.yaml` pasa a Frigate `/dev/dri/renderD128` y su `servicios/frigate/config.yml` usa el detector OpenVINO sobre `device: GPU`. Comprobar `ls -l /dev/dri/renderD128` y `getent group render video`.
+**Límites de una VM (leer antes de seguir).** `compose.yaml` pasa a Frigate `/dev/dri/renderD128` y su `servicios/frigate/config.yml` usa el detector OpenVINO sobre `device: GPU` con el modelo YOLOv9 ONNX (`/modelos/detector.onnx`). Comprobar `ls -l /dev/dri/renderD128` y `getent group render video`.
 - Con iGPU visible (laptop, o VM con paso de GPU): anota los GID de `render` y `video` para el `.env` (paso 2).
-- Sin `/dev/dri` (VM típica): `docker compose` fallará al crear Frigate y la detección con GPU no es posible. Es un hueco conocido de la guía: hay que decidir con el usuario si se usa un detector en CPU (cambio en `config.yml`/`compose.yaml`, que es una **corrección versionada** y se anota en la evidencia) o si esa máquina debe ser física. No inventes el cambio sin avisar.
+- Sin `/dev/dri` (VM típica): `docker compose` fallará al crear Frigate y la detección con GPU no es posible. El detector viable es `openvino` con `device: CPU`; **no** `type: cpu`, que es TFLite y no carga el ONNX. Ese cambio en `config.yml` es una **corrección versionada** que se anota en la evidencia; no lo inventes sin avisar al usuario (o decidir que esa máquina sea física).
+- **No quites `/dev/dri` con `!reset` en un override**: rompe `check_policy`, porque PyYAML no reconoce esa etiqueta. Es una decisión del autor y requiere una corrección versionada, no un parche local.
+- **La VM no recibe `cache/`** (ni el modelo). Copia `cache/modelos/*.onnx` desde la otra computadora por `scp` o USB, colócalos en `cache/modelos/` y verifica: `sha256sum cache/modelos/*.onnx` debe coincidir con `devsecops/entorno/modelos.lock` (`perfil.sh camaras` también lo exige). Alternativa: volver a exportar con `scripts/exporta_yolo.sh <tamaño>`, sabiendo que la nueva exportación puede no dar el mismo hash y entonces hay que registrar el nuevo (decisión del autor).
 
 ## Paso 2. Copiar el repo y fijar las direcciones
 Traer el repo `camaras` (por `git clone` del remoto del usuario, o por USB/`scp` de la carpeta completa **sin** `secrets/`, `cache/` ni `.env`):

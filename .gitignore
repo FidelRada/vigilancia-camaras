@@ -7,3 +7,8 @@ cache/
 servicios/conector/config/prueba.yaml
 .pila.lock
 backups/
+
+# Fine-tuning de YOLO: datos, corridas y pesos fuera de git (docs/FINE_TUNING_YOLO.md)
+datasets/
+runs/
+*.pt

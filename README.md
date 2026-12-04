@@ -35,6 +35,26 @@ scripts/demo_webcam.sh iniciar|parar|estado   # opcional: la webcam como cam2
 ```
 `scripts/perfil.sh --seco camaras` solo valida la configuración. `scripts/perfil.sh pipeline` apaga la pila (sin `-v`). Exige >= 2 GiB libres y toma el cerrojo `.pila.lock` (flock).
 
+## Detector (YOLOv9)
+Esta rama usa YOLOv9 en ONNX 320x320 (Frigate `yolo-generic`, OpenVINO en la iGPU). `mvp2` conserva SSDLite (congelado). Los modelos quedan en `cache/modelos/` (fuera de git).
+```bash
+scripts/exporta_yolo.sh t                 # exporta yolov9-t-320 a cache/modelos/ (tamaños: t, s, m, c, e)
+# en .env: MODELO_YOLO=yolov9-t-320       # por defecto; el formato es yolov9-<t|s|m|c|e>-320
+# registrar el sha256 del .onnx en devsecops/entorno/modelos.lock (confianza en el primer uso)
+scripts/perfil.sh camaras                 # verifica el hash contra modelos.lock y arranca
+```
+Para cambiar de tamaño: exportar el nuevo (`scripts/exporta_yolo.sh s`), cambiar `MODELO_YOLO`, registrar su hash y volver a ejecutar `perfil.sh camaras`. Límites y licencia (GPL-3.0): `LIMITES.md`.
+
+```mermaid
+flowchart LR
+  A[exporta_yolo.sh] --> B[cache/modelos/*.onnx]
+  B --> C[modelos.lock]
+  C --> D[perfil.sh verifica sha256]
+  D --> E[Frigate /modelos/detector.onnx]
+  E --> F[eventos MQTT]
+  F --> G[conector]
+```
+
 ## Secretos (en `secrets/`, ignorado por git; nada de esto va a git ni a informes)
 | Archivo | Origen |
 |---|---|

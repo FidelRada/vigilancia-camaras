@@ -134,5 +134,14 @@ caso "D3-e conector sin IP fija en core (falla: 1)"                  "sed -i '/i
 caso "D3-f proxy_cam apunta a conector:8000 (resuelve el enlace) (falla: 1)" "sed -i 's#reverse_proxy conector-core:8000#reverse_proxy conector:8000#' servicios/proxy_cam/Caddyfile"
 caso "D3-g un servicio ajeno (frigate) entra a la red de enlace (falla: 1)" "sed -i 's#^    networks: \\[core, cam\\]#    networks: [core, cam, enlace]#' compose.yaml"
 caso "D3-h proxy_cam sin el rechazo de // en la ruta cruda (falla: 1)" "sed -i '/orig_uri.path/d' servicios/proxy_cam/Caddyfile"
+# --- YOLOv9: bloque model exacto, montaje read_only, MODELO_YOLO y modelos.lock (la politica no lee el .onnx)
+caso "YOLO-a model_type ssd en config.yml (falla: 1)"               "sed -i 's/model_type: yolo-generic/model_type: ssd/' $FRI"
+caso "YOLO-b model_type ssd solo en la demo webcam (falla: 1)"      "sed -i 's/model_type: yolo-generic/model_type: ssd/' servicios/frigate/config.demo_webcam.yml"
+caso "YOLO-c entrada de modelos.lock borrada (falla: 1)"            "sed -i '/^yolov9-t-320 /d' devsecops/entorno/modelos.lock"
+caso "YOLO-d montaje del modelo sin read_only (falla: 1)"           "sed -i '/target: \\/modelos\\/detector.onnx/{n;d}' $CMP"
+caso "YOLO-e MODELO_YOLO invalido en .env.ejemplo (falla: 1)"       "sed -i 's/^MODELO_YOLO=.*/MODELO_YOLO=yolov8-x-640/' .env.ejemplo"
+caso "YOLO-f hash onnx con formato incorrecto (falla: 1)"           "sed -i '/^yolov9-t-320 /s/onnx_sha256=[^ ]*/onnx_sha256=abc/' devsecops/entorno/modelos.lock"
+caso "YOLO-g Dockerfile de exporta_yolo sin digest (falla: 1)"      "mkdir -p scripts/exporta_yolo; echo 'FROM python:3.12' > scripts/exporta_yolo/Dockerfile"
+caso "YOLO-h hash onnx de 64 hex valido (valido: 0)"                "sed -i '/^yolov9-t-320 /s/onnx_sha256=[^ ]*/onnx_sha256=$(printf 'a%.0s' $(seq 64))/' devsecops/entorno/modelos.lock"
 echo "TOTAL: $N casos, $MAL incorrectos"
 [ "$MAL" = 0 ]

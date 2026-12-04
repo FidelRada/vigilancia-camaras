@@ -38,13 +38,14 @@ detectors:
   ov:
     type: openvino
     device: GPU          # iGPU Iris Xe (T5.1); la prueba dinamica confirma si detecta (evidencia/T5.5_dinamico.txt)
-model:
-  width: 300
-  height: 300
-  input_tensor: nhwc
-  input_pixel_format: bgr
-  path: /openvino-model/ssdlite_mobilenet_v2.xml          # modelo por defecto incluido en la imagen (sin exportar YOLO)
-  labelmap_path: /openvino-model/coco_91cl_bkgr.txt
+model:                       # YOLOv9 en ONNX; el tamano (t/s/m/c/e) lo elige MODELO_YOLO en .env (scripts/exporta_yolo.sh lo genera)
+  model_type: yolo-generic
+  width: 320
+  height: 320
+  input_tensor: nchw
+  input_dtype: float
+  path: /modelos/detector.onnx
+  labelmap_path: /labelmap/coco-80.txt
 # Sin lectura de matriculas ni busqueda semantica (RNF-51).
 lpr:
   enabled: false

@@ -49,6 +49,12 @@ services:
     volumes:
       - frigate_config:/config
       - ./servicios/frigate/config.yml:/config/config.yml:ro
+      # Modelo YOLOv9 ONNX elegido con MODELO_YOLO; sintaxis larga para que Compose NO cree la ruta si falta (perfil.sh lo valida antes)
+      - type: bind
+        source: ./cache/modelos/${MODELO_YOLO:-yolov9-t-320}.onnx
+        target: /modelos/detector.onnx
+        read_only: true
+        bind: {create_host_path: false}
       - frigate_media:/media/frigate
     depends_on:
       mosquitto:
