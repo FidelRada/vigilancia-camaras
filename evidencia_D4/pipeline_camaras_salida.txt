@@ -1,0 +1,78 @@
+# 2026-12-04T07:07:16-04:00 commit 2ffa807
+## perfil pipeline
+perfil pipeline (ENLACE=simulado): configuracion valida
+rc=0
+## gitleaks
+>>> Gitleaks (arbol e historial) sobre <raiz>/camaras
+ Container condo_cam-gitleaks-run-c058e24768ee Creating 
+ Container condo_cam-gitleaks-run-c058e24768ee Created 
+[90m11:07AM[0m [32mINF[0m [1mscanned ~5221724 bytes (5.22 MB) in 938ms[0m
+[90m11:07AM[0m [32mINF[0m [1mno leaks found[0m
+ Container condo_cam-gitleaks-run-9dff0bb2001c Creating 
+ Container condo_cam-gitleaks-run-9dff0bb2001c Created 
+[90m11:07AM[0m [32mINF[0m [1m11 commits scanned.[0m
+[90m11:07AM[0m [32mINF[0m [1mscanned ~969620 bytes (969.62 KB) in 134ms[0m
+[90m11:07AM[0m [32mINF[0m [1mno leaks found[0m
+rc_gitleaks=0
+## semgrep
+>>> Semgrep (reglas locales, --metrics=off) sobre <raiz>/camaras
+ALTA  devsecops.politica.semgrep.condo.sql-por-concatenacion /src/servicios/conector/conector_condo/almacen.py:62 Consulta SQL armada por concatenacion o formato; usar parametros.
+MEDIA devsecops.politica.semgrep.condo.secreto-en-codigo /src/pruebas/unitarias/test_clip_api.py:18 -> revision_humana.md
+MEDIA devsecops.politica.semgrep.condo.secreto-en-codigo /src/pruebas/unitarias/test_correccion_b.py:18 -> revision_humana.md
+semgrep: altas=1 medias=2 errores_de_ejecucion=0
+rc_semgrep=
+
+=== SEGUNDA CORRIDA (tras corrección) 2026-12-04T09:53:11-04:00 ===
+>>> construccion de imagenes propias (sin arrancar contenedores)
+>>> Gitleaks (arbol e historial) sobre <raiz>/camaras
+ Container condo_cam-gitleaks-run-57dc3c05debf Creating 
+ Container condo_cam-gitleaks-run-57dc3c05debf Created 
+1:53PM INF scanned ~5246223 bytes (5.25 MB) in 954ms
+1:53PM INF no leaks found
+ Container condo_cam-gitleaks-run-273158912317 Creating 
+ Container condo_cam-gitleaks-run-273158912317 Created 
+1:53PM INF 11 commits scanned.
+1:53PM INF scanned ~969620 bytes (969.62 KB) in 126ms
+1:53PM INF no leaks found
+>>> Semgrep (reglas locales, --metrics=off) sobre <raiz>/camaras
+semgrep: altas=0 medias=2 errores_de_ejecucion=0
+>>> Trivy fs sobre <raiz>/camaras (sin red, base ya descargada)
+base de vulnerabilidades de Trivy: UpdatedAt=2026-12-04T07:08:40.772872489Z DownloadedAt=2026-12-04T11:14:09.104355267Z
+time="2026-12-04T09:53:16-04:00" level=warning msg="volume \"condo_cam_trivy_cache\" already exists but was not created by Docker Compose. Use `external: true` to use an existing volume"
+ Container condo_cam-trivy-run-1b98a5fa572c Creating 
+ Container condo_cam-trivy-run-1b98a5fa572c Created 
+
+Report Summary
+
+┌────────┬──────┬─────────────────┐
+│ Target │ Type │ Vulnerabilities │
+├────────┼──────┼─────────────────┤
+│   -    │  -   │        -        │
+└────────┴──────┴─────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+>>> Trivy imagen condo_cam_conector:0.3.0 (propia)
+base de vulnerabilidades de Trivy: UpdatedAt=2026-12-04T07:08:40.772872489Z DownloadedAt=2026-12-04T11:14:09.104355267Z
+time="2026-12-04T09:53:17-04:00" level=warning msg="volume \"condo_cam_trivy_cache\" already exists but was not created by Docker Compose. Use `external: true` to use an existing volume"
+ Container condo_cam-trivy-run-821be2f2ff2e Creating 
+ Container condo_cam-trivy-run-821be2f2ff2e Created 
+
+Report Summary
+
+┌──────────────────────────────────────────────────────────────────────┬────────────┬─────────────────┐
+│                                Target                                │    Type    │ Vulnerabilities │
+├──────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ /imagenes/condo_cam_conector_0.3.0.tar (debian 12.15)                │   debian   │        0        │
+├──────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ usr/local/lib/python3.12/site-packages/pip-25.0.1.dist-info/METADATA │ python-pkg │        0        │
+└──────────────────────────────────────────────────────────────────────┴────────────┴─────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+>>> check_policy sobre <raiz>/camaras
+check_policy: 0 incumplimiento(s)
+PASO 1 OK (escaneres apagados: son efimeros, --rm)
+rc= duracion=7s
