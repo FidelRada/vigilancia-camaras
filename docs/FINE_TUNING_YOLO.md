@@ -2,7 +2,7 @@
 
 Estado: **guía de diseño**. Nada de lo que sigue se ha ejecutado en este repo. Los comandos son *ilustrativos, por verificar*. Las cifras de datos son órdenes de magnitud con cautela, no resultados.
 
-Contexto: el MVP pasa de SSDLite a **YOLOv9-t 320 exportado a ONNX**, servido por Frigate 0.18.2 con OpenVINO en una iGPU Intel (sin CUDA). `scripts/exporta_yolo.sh <tamaño>` (escrito en paralelo; por verificar que exista en la rama) hace la exportación en una imagen Docker con el repo `WongKinYiu/yolov9` en un commit fijo. `MODELO_YOLO=yolov9-<t|s|m|c|e>-320` elige el modelo y su hash va en `devsecops/entorno/modelos.lock`. Las normas del conector (`servicios/conector/config/reglas.yaml`) usan solo `person`, `car`, `dog` y `cat` (`etiquetas_validas`), con el labelmap COCO-80 de Frigate (`/labelmap/coco-80.txt`, que además mapea `bus` y `truck` a `car`).
+Contexto: el MVP pasa de SSDLite a **YOLOv9-t 320 exportado a ONNX**, servido por Frigate 0.18.2 con OpenVINO en una iGPU Intel (sin CUDA). `scripts/exporta_yolo.sh <tamaño>` (existe en la rama; su exportación ya se ejecutó, el fine-tuning no) hace la exportación en una imagen Docker con el repo `WongKinYiu/yolov9` en un commit fijo. `MODELO_YOLO=yolov9-<t|s|m|c|e>-320` elige el modelo y su hash va en `devsecops/entorno/modelos.lock`. Las normas del conector (`servicios/conector/config/reglas.yaml`) usan solo `person`, `car`, `dog` y `cat` (`etiquetas_validas`), con el labelmap COCO-80 de Frigate (`/labelmap/coco-80.txt`, que además mapea `bus` y `truck` a `car`).
 
 ## 1. Por qué ajustar
 

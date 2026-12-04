@@ -1,0 +1,20 @@
+# Salida cruda recortada (2026-12-04, commit camaras 822cf39, MODELO_YOLO=yolov9-t-320)
+## /api/config -> model (recortado)
+model_type: yolo-generic   path: /modelos/detector.onnx   width: 320   height: 320   labelmap_path: /labelmap/coco-80.txt
+input_tensor: nchw   input_pixel_format: rgb   input_dtype: float   | detectors.ov: type openvino, device GPU
+## sha256sum /modelos/detector.onnx (dentro del contenedor)
+ef9bf7427ad578126bf10e2b18adbf64de2545576de0649edb02eaf2723af374
+## modelos.lock (yolov9-t-320)
+onnx_sha256=ef9bf7427ad578126bf10e2b18adbf64de2545576de0649edb02eaf2723af374
+## /api/stats (1.er arranque, +10 s)
+detectors: {'ov': {'inference_speed': 10.07, ...}}  cam1: camera_fps 4.43, detection_fps 18.6, process_fps 3.57
+## /api/stats (tras ~4 min)
+detectors: {'ov': {'inference_speed': 9.81}}  cam1: camera_fps 5.0, process_fps 5.1, detection_fps 17.2, skipped_fps 0.0, stalls 0, reconnects 0
+## logs de Frigate (filtrados)
+frigate.detectors.plugins.openvino INFO : Loading OpenVINO model /modelos/detector.onnx on device GPU
+frigate.util.config ERROR : Config file is read-only, unable to migrate config file.   (inocuo: config.yml montado :ro)
+Tracebacks: 0
+## Eventos de Frigate tras ~4 min (limit 100): car 62, person 38; zonas p. ej. ['acceso_interior','no_estacionar','piscina'], top_score 0.70-0.92
+## Conector (log): acceso (entrada), acceso_cancelado (regreso_mismo_objeto / regreso_otro_id), suprimido_antirrebote N3_ESTACIONAMIENTO; cola 0, fallidos 0
+## Odoo (condo_dist), desde el arranque: incidencia 588 cam1/car/zona no_estacionar/regla 3 estado nueva (puntaje 0.88); registros de acceso +30 (27 entrada, 3 salida)
+## verifica_camaras.sh: 17/17 OK (sanos, solo condo_cam_proxy publica, / da 404, 5000/1883/8000/8971/8554 no escuchan, CA correcta OK, CA falsa rechazada, red de enlace solo 443/8443)
