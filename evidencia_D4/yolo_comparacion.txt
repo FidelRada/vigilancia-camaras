@@ -1,0 +1,57 @@
+fecha: 2026-12-04T14:47:54-04:00  commit: 822cf39  duracion_por_modelo: 120s (+25s de calentamiento)
+### yolov9-t-320 (1)
+model: {'model_type': 'yolo-generic', 'path': '/modelos/detector.onnx', 'width': 320, 'labelmap_path': '/labelmap/coco-80.txt', 'input_tensor': 'nchw', 'input_pixel_format': 'rgb'}
+255992fd0a798ca1961d29355e277fbd9350fa103bec016215f26a59d3b22997 /openvino-model/ssdlite_mobilenet_v2.xml
+ef9bf7427ad578126bf10e2b18adbf64de2545576de0649edb02eaf2723af374 /modelos/detector.onnx
+2026-12-04 18:48:21.174278662  [2026-12-04 14:48:21] frigate.detectors.plugins.openvino INFO    : Loading OpenVINO model /modelos/detector.onnx on device GPU
+inference_speed_ms: media=9.37 min=8.26 max=10.46 muestras=12
+camera_fps: media=5.02 min=5.00 max=5.10 muestras=12
+detection_fps: media=17.03 min=16.10 max=19.60 muestras=12
+process_fps: media=5.06 min=5.00 max=5.10 muestras=12
+docker stats frigate: CPU=19.18% RAM=1.333GiB / 2.5GiB
+eventos: 62
+  car: n=41 top_score max=0.93 mediana=0.87
+  person: n=21 top_score max=0.84 mediana=0.82
+  zonas: {'acceso_interior': 56, 'no_estacionar': 62, 'piscina': 44, 'acceso_exterior': 35}
+### yolov9-s-320
+model: {'model_type': 'yolo-generic', 'path': '/modelos/detector.onnx', 'width': 320, 'labelmap_path': '/labelmap/coco-80.txt', 'input_tensor': 'nchw', 'input_pixel_format': 'rgb'}
+255992fd0a798ca1961d29355e277fbd9350fa103bec016215f26a59d3b22997 /openvino-model/ssdlite_mobilenet_v2.xml
+3fa3c072afc1225b91208c03de0eadbcf2e09c5c0fca82a57840cd164658cb4b /modelos/detector.onnx
+2026-12-04 18:51:16.516562003  [2026-12-04 14:51:16] frigate.detectors.plugins.openvino INFO    : Loading OpenVINO model /modelos/detector.onnx on device GPU
+inference_speed_ms: media=12.47 min=11.95 max=13.45 muestras=12
+camera_fps: media=5.01 min=5.00 max=5.10 muestras=12
+detection_fps: media=17.58 min=16.80 max=19.20 muestras=12
+process_fps: media=5.05 min=5.00 max=5.10 muestras=12
+docker stats frigate: CPU=22.48% RAM=1.391GiB / 2.5GiB
+eventos: 98
+  car: n=52 top_score max=0.94 mediana=0.91
+  person: n=46 top_score max=0.86 mediana=0.84
+  zonas: {'acceso_exterior': 61, 'no_estacionar': 98, 'acceso_interior': 72, 'piscina': 56}
+### SSDLite (imagen)
+model: {'model_type': 'ssd', 'path': '/openvino-model/ssdlite_mobilenet_v2.xml', 'width': 300, 'labelmap_path': '/openvino-model/coco_91cl_bkgr.txt', 'input_tensor': 'nhwc', 'input_pixel_format': 'bgr'}
+255992fd0a798ca1961d29355e277fbd9350fa103bec016215f26a59d3b22997 /openvino-model/ssdlite_mobilenet_v2.xml
+ef9bf7427ad578126bf10e2b18adbf64de2545576de0649edb02eaf2723af374 /modelos/detector.onnx
+2026-12-04 18:54:11.716579885  [2026-12-04 14:54:11] frigate.detectors.plugins.openvino INFO    : Loading OpenVINO model /openvino-model/ssdlite_mobilenet_v2.xml on device GPU
+inference_speed_ms: media=7.10 min=5.92 max=8.26 muestras=12
+camera_fps: media=5.03 min=5.00 max=5.10 muestras=12
+detection_fps: media=16.69 min=15.50 max=18.40 muestras=12
+process_fps: media=5.07 min=5.00 max=5.10 muestras=12
+docker stats frigate: CPU=16.15% RAM=1.301GiB / 2.5GiB
+eventos: 96
+  car: n=69 top_score max=0.95 mediana=0.90
+  person: n=27 top_score max=0.95 mediana=0.90
+  zonas: {'acceso_exterior': 69, 'no_estacionar': 96, 'acceso_interior': 68, 'piscina': 48}
+### yolov9-t-320 (2)
+model: {'model_type': 'yolo-generic', 'path': '/modelos/detector.onnx', 'width': 320, 'labelmap_path': '/labelmap/coco-80.txt', 'input_tensor': 'nchw', 'input_pixel_format': 'rgb'}
+255992fd0a798ca1961d29355e277fbd9350fa103bec016215f26a59d3b22997 /openvino-model/ssdlite_mobilenet_v2.xml
+ef9bf7427ad578126bf10e2b18adbf64de2545576de0649edb02eaf2723af374 /modelos/detector.onnx
+2026-12-04 18:57:07.066454416  [2026-12-04 14:57:07] frigate.detectors.plugins.openvino INFO    : Loading OpenVINO model /modelos/detector.onnx on device GPU
+inference_speed_ms: media=9.43 min=8.82 max=10.12 muestras=12
+camera_fps: media=5.04 min=5.00 max=5.10 muestras=12
+detection_fps: media=16.82 min=16.00 max=17.70 muestras=12
+process_fps: media=5.10 min=5.10 max=5.10 muestras=12
+docker stats frigate: CPU=18.99% RAM=1.346GiB / 2.5GiB
+eventos: 75
+  car: n=52 top_score max=0.93 mediana=0.87
+  person: n=23 top_score max=0.85 mediana=0.82
+  zonas: {'no_estacionar': 75, 'acceso_exterior': 45, 'acceso_interior': 63, 'piscina': 51}

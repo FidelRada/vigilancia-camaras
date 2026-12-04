@@ -21,3 +21,15 @@ distribuido:
   sin_puertos: [frigate, mosquitto, conector, mediamtx, cam-sim, cam-web]   # estos servicios no llevan `ports`
   unico_publicador: proxy_cam                                                # el unico servicio que publica un puerto
   en_enlace: [conector, proxy_cam]                                           # los unicos servicios en la red de enlace
+# Modelo de deteccion (YOLOv9 ONNX): bloque `model:` exacto e identico en config.yml y config.demo*.yml; el .onnx NO se lee (no existe en CI)
+modelo:
+  patron_nombre: '^yolov9-[tsmce]-320$'
+  model:
+    model_type: yolo-generic
+    width: 320
+    height: 320
+    input_tensor: nchw
+    input_dtype: float
+    path: /modelos/detector.onnx
+    labelmap_path: /labelmap/coco-80.txt
+  montaje_destino: /modelos/detector.onnx

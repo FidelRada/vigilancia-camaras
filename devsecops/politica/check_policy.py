@@ -150,12 +150,19 @@ def verifica_compose(raiz: Path, politica: dict):
     if not ok_bind or bind != ipcore:
         err.append(f"[compose] conector: BIND_HOST='{bind}' debe ser la IP fija del conector en la red core ('{ipcore}' en la subred '{subred_core}'): "
                    "con 0.0.0.0 el 8000 queda visible sin TLS en la red de enlace (D3)")
-    # el Dockerfile del conector fija su base por digest
-    df = raiz / "servicios" / "conector" / "Dockerfile"
-    if df.exists():
+    # todo Dockerfile del repo (conector, scripts/exporta_yolo, ...) fija su base por digest; las etapas `FROM etapa` se aceptan
+    dockerfiles = sorted(p for p in raiz.rglob("Dockerfile*") if p.is_file()
+                         and not {"cache", ".git", "node_modules", ".venv", "secrets"} & set(p.relative_to(raiz).parts))
+    for df in dockerfiles:
+        etapas = set()
         for l in df.read_text().splitlines():
-            if l.startswith("FROM ") and "@sha256:" not in l:
-                err.append(f"[Dockerfile] conector: '{l}' sin digest sha256 (RNF-27)")
+            m = re.match(r"\s*FROM\s+(?:--\S+\s+)?(\S+)(?:\s+AS\s+(\S+))?", l, re.I)
+            if not m:
+                continue
+            if m.group(1) not in etapas and m.group(1).lower() != "scratch" and "@sha256:" not in m.group(1):
+                err.append(f"[Dockerfile] {df.relative_to(raiz)}: '{l.strip()}' sin digest sha256 (RNF-27)")
+            if m.group(2):
+                etapas.add(m.group(2))
     # proxy_cam: TLS interno (nunca una CA publica), solo GET /clip/ y respuesta 404 por defecto
     cf = raiz / "servicios" / "proxy_cam" / "Caddyfile"
     if not cf.exists():
@@ -175,9 +182,63 @@ def verifica_compose(raiz: Path, politica: dict):
     es = raiz / "scripts" / "enlace.sh"
     if not es.exists() or "0.0.0.0" not in es.read_text() or "ipv4()" not in es.read_text():
         err.append("[enlace] scripts/enlace.sh debe validar IP_CAMARAS rechazando 0.0.0.0 (nada se publica en todas las interfaces)")
+    err += verifica_modelo(raiz, politica, servicios)
     ej = raiz / ".env.ejemplo"
     if not ej.exists() or not re.search(r"^ENLACE=(simulado|lan)\s*$", ej.read_text(), re.M):
         err.append("[enlace] .env.ejemplo debe declarar ENLACE=simulado|lan")
+    return err
+
+
+ADVERTENCIAS = []   # avisos que no son incumplimientos (se imprimen al final)
+HEX64 = re.compile(r"[0-9a-f]{64}")
+HEX40 = re.compile(r"[0-9a-f]{40}")
+
+
+def verifica_modelo(raiz: Path, politica: dict, servicios: dict):
+    """Modelo YOLOv9: montaje read_only en frigate, MODELO_YOLO valido en .env.ejemplo y entrada en modelos.lock. No lee el .onnx (no existe en CI).
+    Los valores PENDIENTE del lock se aceptan, con una advertencia (no es un incumplimiento)."""
+    err = []
+    pm = politica["modelo"]
+    destino = pm["montaje_destino"]
+    # montaje del modelo en el servicio frigate: bind de solo lectura hacia /modelos/detector.onnx
+    montajes = [v for _, s in (servicios.get("frigate") or []) for v in (s.get("volumes") or [])]
+    ok = [v for v in montajes if isinstance(v, dict) and v.get("target") == destino and v.get("type") == "bind" and v.get("read_only") is True]
+    if not ok:
+        err.append(f"[modelo] frigate debe montar el modelo con type: bind, read_only: true y target {destino} (RNF-27)")
+    elif not str(ok[0].get("source", "")).startswith("./cache/modelos/"):
+        err.append(f"[modelo] el origen del montaje del modelo debe estar en ./cache/modelos/ (hay '{ok[0].get('source')}')")
+    # .env.ejemplo declara MODELO_YOLO valido
+    ej = raiz / ".env.ejemplo"
+    nombre = None
+    if ej.exists():
+        m = re.search(r"^MODELO_YOLO=(\S*)\s*$", ej.read_text(), re.M)
+        nombre = m.group(1) if m else None
+    if not nombre or not re.fullmatch(pm["patron_nombre"], nombre):
+        err.append(f"[modelo] .env.ejemplo debe declarar MODELO_YOLO con el patron {pm['patron_nombre']} (hay {nombre!r})")
+        return err
+    # modelos.lock: una entrada con ese nombre y el formato <nombre> onnx_sha256=.. pt_sha256=.. origen=.. commit_yolov9=..
+    lock = raiz / "devsecops" / "entorno" / "modelos.lock"
+    if not lock.exists():
+        return err + ["[modelo] falta devsecops/entorno/modelos.lock"]
+    entradas = [l.split() for l in lock.read_text().splitlines() if l.strip() and not l.lstrip().startswith("#")]
+    mias = [e for e in entradas if e[0] == nombre]
+    if len(mias) != 1:
+        return err + [f"[modelo] modelos.lock debe tener exactamente una entrada para {nombre} (hay {len(mias)})"]
+    campos = dict(c.split("=", 1) for c in mias[0][1:] if "=" in c)
+    if set(campos) != {"onnx_sha256", "pt_sha256", "origen", "commit_yolov9"} or len(mias[0]) != 5:
+        return err + [f"[modelo] la entrada de {nombre} en modelos.lock debe tener exactamente onnx_sha256, pt_sha256, origen y commit_yolov9"]
+    pendientes = []
+    for k, rx in (("onnx_sha256", HEX64), ("pt_sha256", HEX64), ("commit_yolov9", HEX40)):
+        if campos[k] == "PENDIENTE":
+            pendientes.append(k)
+        elif not rx.fullmatch(campos[k]):
+            err.append(f"[modelo] modelos.lock: {nombre}.{k}='{campos[k]}' no tiene el formato esperado")
+    if campos["origen"] == "PENDIENTE":
+        pendientes.append("origen")
+    elif not campos["origen"].startswith("https://"):
+        err.append(f"[modelo] modelos.lock: {nombre}.origen debe ser una URL https://")
+    if pendientes:
+        ADVERTENCIAS.append(f"modelos.lock: {nombre} tiene {', '.join(pendientes)} en PENDIENTE (perfil.sh no arrancara hasta rellenarlos)")
     return err
 
 
@@ -256,6 +317,8 @@ def verifica(raiz: Path, politica: dict):
     for fc in [r for r in rutas_fc if r.exists()]:
         _n0 = len(err)
         cfg = cargar(fc) or {}
+        if cfg.get("model") != politica["modelo"]["model"]:
+            err.append(f"[frigate] el bloque model debe ser exactamente {politica['modelo']['model']} (YOLOv9 ONNX); hay {cfg.get('model')!r}")
         fr = cfg.get("face_recognition")
         if not isinstance(fr, dict):
             err.append("[frigate] falta el bloque face_recognition con enabled, recognition_threshold y save_attempts explicitos (RNF-51)")
@@ -418,6 +481,8 @@ def main():
     for e in err:
         print("INCUMPLE:", e)
     print(f"check_policy: {len(err)} incumplimiento(s)")
+    for w in ADVERTENCIAS:
+        print("ADVERTENCIA:", w)
     return 1 if err else 0
 
 

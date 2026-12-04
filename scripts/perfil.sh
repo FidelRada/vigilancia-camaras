@@ -30,6 +30,16 @@ if [ "$PERFIL" = camaras ]; then
   done
   [ -s cache/ca/oficina_root.crt ] || echo "aviso: falta cache/ca/oficina_root.crt (CA de la oficina; scripts/importa_ca.sh). Sin ella el conector no verifica a Odoo y la cola retiene los eventos." >&2
 fi
+# Modelo YOLOv9 (solo al arrancar camaras): nombre valido, archivo presente y hash igual al de devsecops/entorno/modelos.lock
+if [ "$PERFIL" = camaras ] && [ "$SECO" = 0 ]; then
+  M="${MODELO_YOLO:-yolov9-t-320}"
+  [[ "$M" =~ ^yolov9-[tsmce]-320$ ]] || { echo "ERROR: MODELO_YOLO='$M' invalido (yolov9-[tsmce]-320). Ver .env.ejemplo y scripts/exporta_yolo.sh" >&2; exit 1; }
+  [ -s "cache/modelos/$M.onnx" ] || { echo "ERROR: falta cache/modelos/$M.onnx; generalo con scripts/exporta_yolo.sh" >&2; exit 1; }
+  esperado=$(awk -v m="$M" '$1==m { for (i=2;i<=NF;i++) if ($i ~ /^onnx_sha256=/) { sub(/^onnx_sha256=/,"",$i); print $i } }' devsecops/entorno/modelos.lock)
+  [[ "$esperado" =~ ^[0-9a-f]{64}$ ]] || { echo "ERROR: devsecops/entorno/modelos.lock no tiene un onnx_sha256 valido para $M (PENDIENTE o ausente); ejecuta scripts/exporta_yolo.sh" >&2; exit 1; }
+  real=$(sha256sum "cache/modelos/$M.onnx" | awk '{print $1}')
+  [ "$real" = "$esperado" ] || { echo "ERROR: el sha256 de cache/modelos/$M.onnx ($real) no coincide con modelos.lock ($esperado); regeneralo con scripts/exporta_yolo.sh" >&2; exit 1; }
+fi
 docker compose "${CF[@]}" -p "$P" --profile "$PERFIL" config >/dev/null
 echo "perfil $PERFIL (ENLACE=$ENLACE): configuracion valida"
 [ "$SECO" = 1 ] && exit 0
