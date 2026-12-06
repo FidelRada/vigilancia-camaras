@@ -1,0 +1,31 @@
+inicio 2026-12-06T09:17:46-04:00 prefijo=c091746- segundos=310 runs=1 (x250 eventos)
+previo: incidencias=4 accesos=210
+{'cola': 0, 'fallidos': 0, 'entregados': 220, 'reintentos': 0, 'incidencias_emitidas': 4, 'mensajes': 12903} acc 210 alertas []
+t=0 NIC LAN de oficina cortada
+lan              DOWN           52:54:00:77:0a:02 <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+t=1 inyecta run 1 fecha=2040-06-10: {"ejecucion": "ESC-24-1796563068418", "duracion_s": 56.8, "origen": "simulador"}
+t=21 s: {'cola': 164, 'fallidos': 0, 'entregados': 220, 'reintentos': 0, 'incidencias_emitidas': 80, 'mensajes': 13234} acc 210 alertas [] en_odoo=0 | host: disp_MiB=5265
+t=42 s: {'cola': 400, 'fallidos': 0, 'entregados': 220, 'reintentos': 1, 'incidencias_emitidas': 183, 'mensajes': 13647} acc 210 alertas [] en_odoo=0 | host: disp_MiB=5279
+t=62 s: {'cola': 569, 'fallidos': 0, 'entregados': 220, 'reintentos': 3, 'incidencias_emitidas': 254, 'mensajes': 13903} acc 210 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5280
+t=83 s: {'cola': 569, 'fallidos': 0, 'entregados': 220, 'reintentos': 4, 'incidencias_emitidas': 254, 'mensajes': 13903} acc 210 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5278
+t=103 s: {'cola': 569, 'fallidos': 0, 'entregados': 220, 'reintentos': 5, 'incidencias_emitidas': 254, 'mensajes': 13903} acc 210 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5273
+t=124 s: {'cola': 569, 'fallidos': 0, 'entregados': 220, 'reintentos': 6, 'incidencias_emitidas': 254, 'mensajes': 13903} acc 210 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5271
+t=145 s: {'cola': 569, 'fallidos': 0, 'entregados': 220, 'reintentos': 6, 'incidencias_emitidas': 254, 'mensajes': 13903} acc 210 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5276
+t=165 s: {'cola': 569, 'fallidos': 0, 'entregados': 220, 'reintentos': 7, 'incidencias_emitidas': 254, 'mensajes': 13903} acc 210 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5258
+t=186 s: {'cola': 569, 'fallidos': 0, 'entregados': 220, 'reintentos': 8, 'incidencias_emitidas': 254, 'mensajes': 13903} acc 210 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5274
+t=207 s: {'cola': 569, 'fallidos': 0, 'entregados': 220, 'reintentos': 8, 'incidencias_emitidas': 254, 'mensajes': 13903} acc 210 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5279
+t=227 s: {'cola': 569, 'fallidos': 0, 'entregados': 220, 'reintentos': 9, 'incidencias_emitidas': 254, 'mensajes': 13903} acc 210 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5261
+t=248 s: {'cola': 569, 'fallidos': 0, 'entregados': 220, 'reintentos': 10, 'incidencias_emitidas': 254, 'mensajes': 13903} acc 210 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5273
+t=269 s: {'cola': 569, 'fallidos': 0, 'entregados': 220, 'reintentos': 10, 'incidencias_emitidas': 254, 'mensajes': 13903} acc 210 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5265
+t=289 s: {'cola': 569, 'fallidos': 0, 'entregados': 220, 'reintentos': 11, 'incidencias_emitidas': 254, 'mensajes': 13903} acc 210 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5258
+t=310 s: {'cola': 569, 'fallidos': 0, 'entregados': 220, 'reintentos': 12, 'incidencias_emitidas': 254, 'mensajes': 13903} acc 210 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5261
+t=312 s: enlace restablecido
++5 s: {'cola': 569, 'fallidos': 0, 'entregados': 220, 'reintentos': 12, 'incidencias_emitidas': 254, 'mensajes': 13903} acc 210 alertas ['odoo_inaccesible'] en_odoo=0
++10 s: {'cola': 569, 'fallidos': 0, 'entregados': 220, 'reintentos': 12, 'incidencias_emitidas': 254, 'mensajes': 13903} acc 210 alertas ['odoo_inaccesible'] en_odoo=0
++16 s: {'cola': 569, 'fallidos': 0, 'entregados': 220, 'reintentos': 12, 'incidencias_emitidas': 254, 'mensajes': 13903} acc 210 alertas ['odoo_inaccesible'] en_odoo=0
++21 s: {'cola': 472, 'fallidos': 0, 'entregados': 317, 'reintentos': 12, 'incidencias_emitidas': 254, 'mensajes': 13903} acc 210 alertas [] en_odoo=48
++27 s: {'cola': 289, 'fallidos': 0, 'entregados': 500, 'reintentos': 12, 'incidencias_emitidas': 254, 'mensajes': 13903} acc 210 alertas [] en_odoo=127
++33 s: {'cola': 113, 'fallidos': 0, 'entregados': 676, 'reintentos': 12, 'incidencias_emitidas': 254, 'mensajes': 13903} acc 210 alertas [] en_odoo=205
++38 s: {'cola': 0, 'fallidos': 0, 'entregados': 789, 'reintentos': 12, 'incidencias_emitidas': 254, 'mensajes': 13903} acc 210 alertas [] en_odoo=250
+RESULTADO esperadas=250 distintas=250 filas=250 duplicadas=0 fallidos=0 (previos 0) vaciado_s=38 corte_real_s=312
+final: incidencias=254 accesos=210

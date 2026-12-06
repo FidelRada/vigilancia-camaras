@@ -54,6 +54,7 @@ class Servicio:
                             al_conectar=self.al_conectar, al_desconectar=self.al_desconectar)
         self.mqtt.suscribir("frigate/events", 1)
         self.mqtt.suscribir("frigate/available", 1)
+        self.mqtt.suscribir("frigate/stats", 1)     # latido de Frigate real: available solo se publica (retenido) al conectar
         self.mqtt.suscribir("frigate/+/status/+", 1)
         self.reconciliar = threading.Event()
         self.reconciliar.set()
@@ -70,6 +71,10 @@ class Servicio:
     def al_mensaje(self, tema, payload, qos, retenido, dup):
         if tema == "frigate/events":
             ingesta.ingiere(self.db, self.motor, self.reloj, tema, payload, registra)
+            return
+        if tema == "frigate/stats":
+            # Frigate 0.18.2 publica `available` UNA vez (retenido) y despues solo `stats` periodico: cuenta como prueba de vida.
+            self.available["ts"] = time.time()
             return
         valor = payload.decode(errors="replace").strip()
         if tema == "frigate/available":

@@ -146,9 +146,9 @@ class Entregador(threading.Thread):
 
     def _a_fallidos(self, fila, motivo, codigo, intentos=None):
         with self.db.tx() as con:
-            con.execute("INSERT INTO fallidos(seq,modelo,metodo,tipo,clave,cuerpo,motivo,codigo,intentos,fallido_en) VALUES(?,?,?,?,?,?,?,?,?,?)",
+            con.execute("INSERT INTO fallidos(seq,modelo,metodo,tipo,clave,cuerpo,motivo,codigo,intentos,fallido_en,foto_de) VALUES(?,?,?,?,?,?,?,?,?,?,?)",
                         (fila["seq"], fila["modelo"], fila["metodo"], fila["tipo"], fila["clave"], fila["cuerpo"], motivo, codigo,
-                         intentos if intentos is not None else fila["intentos"], time.time()))
+                         intentos if intentos is not None else fila["intentos"], time.time(), fila["foto_de"]))
             con.execute("DELETE FROM cola WHERE seq=?", (fila["seq"],))
         self.db.contar("fallidos_total")
         self.alertas.emitir("fallidos_no_vacia", "cola de fallidos: %d (ultimo: %s, %s)" % (self.db.tam_fallidos(), fila["clave"], motivo))
