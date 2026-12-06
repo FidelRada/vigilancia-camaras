@@ -1,0 +1,132 @@
+# Corte 1800 s, 4 x 250 eventos (lineas de estado cada ~20 s; disp_MiB = memoria disponible del anfitrion)
+inicio 2026-12-06T09:57:58-04:00 prefijo=c095758- segundos=1800 runs=4 (x250 eventos)
+previo: incidencias=1004 accesos=220
+{'cola': 0, 'fallidos': 0, 'entregados': 2512, 'reintentos': 14, 'incidencias_emitidas': 1004, 'mensajes': 17026} acc 220 alertas ['silencio_available']
+t=0 NIC LAN de oficina cortada
+lan              DOWN           52:54:00:77:0a:02 <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+t=1 inyecta run 1 fecha=2040-07-30: {"ejecucion": "ESC-24-1796565481135", "duracion_s": 56.8, "origen": "simulador"}
+t=21 s: {'cola': 163, 'fallidos': 0, 'entregados': 2512, 'reintentos': 14, 'incidencias_emitidas': 1080, 'mensajes': 17357} acc 220 alertas [] en_odoo=0 | host: disp_MiB=5385
+t=42 s: {'cola': 399, 'fallidos': 0, 'entregados': 2512, 'reintentos': 15, 'incidencias_emitidas': 1183, 'mensajes': 17770} acc 220 alertas [] en_odoo=0 | host: disp_MiB=5391
+t=62 s: {'cola': 568, 'fallidos': 0, 'entregados': 2512, 'reintentos': 18, 'incidencias_emitidas': 1254, 'mensajes': 18026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5394
+t=83 s: {'cola': 568, 'fallidos': 0, 'entregados': 2512, 'reintentos': 19, 'incidencias_emitidas': 1254, 'mensajes': 18026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5384
+t=83 inyecta run 2 fecha=2040-07-31: {"ejecucion": "ESC-24-1796565564072", "duracion_s": 56.8, "origen": "simulador"}
+t=104 s: {'cola': 731, 'fallidos': 0, 'entregados': 2512, 'reintentos': 19, 'incidencias_emitidas': 1330, 'mensajes': 18357} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5391
+t=124 s: {'cola': 967, 'fallidos': 0, 'entregados': 2512, 'reintentos': 20, 'incidencias_emitidas': 1433, 'mensajes': 18770} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5393
+t=145 s: {'cola': 1136, 'fallidos': 0, 'entregados': 2512, 'reintentos': 21, 'incidencias_emitidas': 1504, 'mensajes': 19026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5393
+t=166 s: {'cola': 1136, 'fallidos': 0, 'entregados': 2512, 'reintentos': 21, 'incidencias_emitidas': 1504, 'mensajes': 19026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5392
+t=166 inyecta run 3 fecha=2040-08-01: {"ejecucion": "ESC-24-1796565647030", "duracion_s": 56.8, "origen": "simulador"}
+t=187 s: {'cola': 1299, 'fallidos': 0, 'entregados': 2512, 'reintentos': 22, 'incidencias_emitidas': 1580, 'mensajes': 19357} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5392
+t=207 s: {'cola': 1535, 'fallidos': 0, 'entregados': 2512, 'reintentos': 23, 'incidencias_emitidas': 1683, 'mensajes': 19770} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5397
+t=228 s: {'cola': 1704, 'fallidos': 0, 'entregados': 2512, 'reintentos': 23, 'incidencias_emitidas': 1754, 'mensajes': 20026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5400
+t=249 s: {'cola': 1704, 'fallidos': 0, 'entregados': 2512, 'reintentos': 24, 'incidencias_emitidas': 1754, 'mensajes': 20026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5391
+t=249 inyecta run 4 fecha=2040-08-02: {"ejecucion": "ESC-24-1796565730063", "duracion_s": 56.8, "origen": "simulador"}
+t=270 s: {'cola': 1867, 'fallidos': 0, 'entregados': 2512, 'reintentos': 25, 'incidencias_emitidas': 1830, 'mensajes': 20357} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5393
+t=291 s: {'cola': 2103, 'fallidos': 0, 'entregados': 2512, 'reintentos': 25, 'incidencias_emitidas': 1933, 'mensajes': 20770} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5394
+t=311 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 26, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5394
+t=332 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 27, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5405
+t=353 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 27, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5396
+t=373 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 28, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5400
+t=394 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 29, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5397
+t=414 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 30, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5393
+t=435 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 30, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5392
+t=456 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 31, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5340
+t=476 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 32, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5380
+t=497 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 32, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5380
+t=518 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 33, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5371
+t=538 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 34, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5372
+t=559 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 34, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5385
+t=580 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 35, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5388
+t=600 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 36, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5385
+t=621 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 36, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5387
+t=642 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 37, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5394
+t=662 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 38, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5394
+t=683 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 38, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5388
+t=704 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 39, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5392
+t=724 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 40, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5391
+t=745 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 40, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5393
+t=766 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 41, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5392
+t=786 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 42, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5392
+t=807 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 42, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5388
+t=828 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 43, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5398
+t=848 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 44, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5395
+t=869 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 45, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5394
+t=890 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 45, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5388
+t=910 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 46, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5381
+t=931 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 47, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5381
+t=951 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 47, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5378
+t=972 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 48, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5381
+t=993 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 49, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5374
+t=1013 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 49, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5375
+t=1034 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 50, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5374
+t=1055 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 51, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5371
+t=1075 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 51, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5376
+t=1096 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 52, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5384
+t=1117 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 53, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5386
+t=1137 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 53, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5381
+t=1158 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 54, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5381
+t=1179 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 55, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5377
+t=1199 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 55, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5388
+t=1220 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 56, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5378
+t=1241 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 57, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5379
+t=1261 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 57, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5379
+t=1282 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 58, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5385
+t=1303 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 59, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5385
+t=1323 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 59, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5384
+t=1344 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 60, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5368
+t=1364 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 61, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5373
+t=1385 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 62, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5380
+t=1406 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 62, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5376
+t=1426 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 63, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5371
+t=1447 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 64, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5371
+t=1468 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 64, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5380
+t=1488 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 65, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5380
+t=1509 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 66, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5377
+t=1530 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 66, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5375
+t=1550 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 67, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5374
+t=1571 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 68, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5380
+t=1592 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 68, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5373
+t=1612 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 69, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5374
+t=1633 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 70, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5375
+t=1654 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 70, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5391
+t=1674 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 71, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5395
+t=1695 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 72, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5394
+t=1716 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 72, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5396
+t=1736 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 73, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5397
+t=1757 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 74, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5394
+t=1777 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 74, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5384
+t=1798 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 75, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5393
+t=1819 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 76, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0 | host: disp_MiB=5396
+t=1820 s: enlace restablecido
++6 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 76, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0
++11 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 76, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0
++17 s: {'cola': 2272, 'fallidos': 0, 'entregados': 2512, 'reintentos': 76, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas ['odoo_inaccesible'] en_odoo=0
++22 s: {'cola': 2201, 'fallidos': 0, 'entregados': 2583, 'reintentos': 76, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas [] en_odoo=37
++28 s: {'cola': 2047, 'fallidos': 0, 'entregados': 2737, 'reintentos': 76, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas [] en_odoo=104
++33 s: {'cola': 1897, 'fallidos': 0, 'entregados': 2887, 'reintentos': 76, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas [] en_odoo=170
++39 s: {'cola': 1748, 'fallidos': 0, 'entregados': 3036, 'reintentos': 76, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas [] en_odoo=237
++44 s: {'cola': 1592, 'fallidos': 0, 'entregados': 3192, 'reintentos': 76, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas [] en_odoo=304
++50 s: {'cola': 1441, 'fallidos': 0, 'entregados': 3343, 'reintentos': 76, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas [] en_odoo=370
++56 s: {'cola': 1289, 'fallidos': 0, 'entregados': 3495, 'reintentos': 76, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas [] en_odoo=438
++61 s: {'cola': 1133, 'fallidos': 0, 'entregados': 3651, 'reintentos': 76, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas [] en_odoo=507
++67 s: {'cola': 985, 'fallidos': 0, 'entregados': 3799, 'reintentos': 76, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas [] en_odoo=573
++72 s: {'cola': 835, 'fallidos': 0, 'entregados': 3949, 'reintentos': 76, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas [] en_odoo=636
++78 s: {'cola': 687, 'fallidos': 0, 'entregados': 4097, 'reintentos': 76, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas [] en_odoo=702
++84 s: {'cola': 545, 'fallidos': 0, 'entregados': 4239, 'reintentos': 76, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas [] en_odoo=767
++89 s: {'cola': 392, 'fallidos': 0, 'entregados': 4392, 'reintentos': 76, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas [] en_odoo=833
++95 s: {'cola': 240, 'fallidos': 0, 'entregados': 4544, 'reintentos': 76, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas [] en_odoo=897
++101 s: {'cola': 92, 'fallidos': 0, 'entregados': 4691, 'reintentos': 76, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas [] en_odoo=965
++107 s: {'cola': 0, 'fallidos': 0, 'entregados': 4784, 'reintentos': 76, 'incidencias_emitidas': 2004, 'mensajes': 21026} acc 220 alertas [] en_odoo=1000
+RESULTADO esperadas=1000 distintas=1000 filas=1000 duplicadas=0 fallidos=0 (previos 0) vaciado_s=107 corte_real_s=1820
+final: incidencias=2004 accesos=220
+
+# Camaras durante el corte (t~1000 s)
+Mem:            2919         714         967           1        1517        2205
+/dev/vda1        25G   11G   13G  46% /
+total 6136
+drwxr-xr-x 2 app  root    4096 Dec  6 10:12 .
+drwxr-xr-x 1 root root    4096 Dec  6 09:17 ..
+-rw-r--r-- 1 app  app    16147 Dec  6 10:12 alertas.json
+-rw-r--r-- 1 app  app  2048000 Dec  6 10:02 conector.db
+-rw-r--r-- 1 app  app    32768 Dec  6 10:12 conector.db-shm
+-rw-r--r-- 1 app  app  4177712 Dec  6 10:12 conector.db-wal
+condo_cam_conector 30.31MiB / 512MiB

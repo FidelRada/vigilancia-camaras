@@ -1,0 +1,90 @@
+# Escaneo desde intruso (192.168.77.30), nmap 7.93, TCP -p- y UDP top 100; luego estado de puertos concretos
+Starting Nmap 7.93 ( https://nmap.org ) at 2026-12-06 13:05 UTC
+Nmap scan report for 192.168.77.10
+Host is up (0.00084s latency).
+Not shown: 65532 closed tcp ports (reset)
+PORT      STATE SERVICE
+22/tcp    open  ssh
+5355/tcp  open  llmnr
+38443/tcp open  unknown
+MAC Address: 52:54:00:77:0A:02 (QEMU virtual NIC)
+
+Nmap scan report for 192.168.77.20
+Host is up (0.00091s latency).
+Not shown: 65532 closed tcp ports (reset)
+PORT      STATE SERVICE
+22/tcp    open  ssh
+5355/tcp  open  llmnr
+38444/tcp open  unknown
+MAC Address: 52:54:00:77:14:02 (QEMU virtual NIC)
+
+Nmap done: 2 IP addresses (2 hosts up) scanned in 5.62 seconds
+timeout 560 vm/ssh.sh intruso   0,02s user 0,01s system 0% cpu 5,807 total
+Starting Nmap 7.93 ( https://nmap.org ) at 2026-12-06 13:05 UTC
+Nmap scan report for 192.168.77.10
+Host is up (0.00051s latency).
+All 100 scanned ports on 192.168.77.10 are in ignored states.
+Not shown: 69 open|filtered udp ports (no-response), 31 closed udp ports (port-unreach)
+MAC Address: 52:54:00:77:0A:02 (QEMU virtual NIC)
+
+Nmap scan report for 192.168.77.20
+Host is up (0.00053s latency).
+All 100 scanned ports on 192.168.77.20 are in ignored states.
+Not shown: 68 open|filtered udp ports (no-response), 32 closed udp ports (port-unreach)
+MAC Address: 52:54:00:77:14:02 (QEMU virtual NIC)
+
+Nmap done: 2 IP addresses (2 hosts up) scanned in 26.83 seconds
+Nmap scan report for 192.168.77.10
+Host is up (0.00048s latency).
+
+PORT      STATE  SERVICE
+22/tcp    open   ssh
+80/tcp    closed http
+443/tcp   closed https
+1883/tcp  closed mqtt
+5000/tcp  closed upnp
+5432/tcp  closed postgresql
+8000/tcp  closed http-alt
+8069/tcp  closed unknown
+8554/tcp  closed rtsp-alt
+8971/tcp  closed unknown
+38443/tcp open   unknown
+38444/tcp closed unknown
+MAC Address: 52:54:00:77:0A:02 (QEMU virtual NIC)
+
+Nmap scan report for 192.168.77.20
+Host is up (0.00040s latency).
+
+PORT      STATE  SERVICE
+22/tcp    open   ssh
+80/tcp    closed http
+443/tcp   closed https
+1883/tcp  closed mqtt
+5000/tcp  closed upnp
+5432/tcp  closed postgresql
+8000/tcp  closed http-alt
+8069/tcp  closed unknown
+8554/tcp  closed rtsp-alt
+8971/tcp  closed unknown
+38443/tcp closed unknown
+38444/tcp open   unknown
+MAC Address: 52:54:00:77:14:02 (QEMU virtual NIC)
+
+timeout 590 vm/ssh.sh intruso   0,01s user 0,01s system 0% cpu 27,093 total
+
+# Peticiones HTTP desde intruso (codigo)
+camaras clip sin token -> 401
+camaras clip token falso -> 401
+camaras clip token falso (X-Token) -> 401
+camaras raiz -> 404
+camaras /api/events -> 404
+camaras /clip/../api -> 404
+camaras HTTP plano -> 400
+oficina login -> 200
+oficina /web/health -> 200
+oficina /web/database/manager -> 403
+oficina /web/database/ -> 403
+oficina /json/2/condo.incidencia/search_read sin clave -> 401
+oficina /json/2 clave falsa -> 401
+<title>Odoo
+Verify return code: 0 (ok)

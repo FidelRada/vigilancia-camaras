@@ -1,0 +1,48 @@
+VERIFICACION DE CORRECCIONES D4 EN VM (saneado; sin secretos; <raiz> = mvp_distribuido/)
+Fecha de las VM: 2026-12-06 (UTC). Camaras: commit 26cb978; oficina: commit a7449f1. Datos sinteticos, tres VM en una laptop.
+
+DESPLIEGUE
+- camaras: copiados desde `git show HEAD:<ruta>` servicios/conector/conector_condo/{almacen,entrega,cli,app}.py a ~/camaras en la VM.
+  Reconstruido SOLO el conector: `. scripts/enlace.sh; docker compose -p condo_cam --profile camaras up -d --no-deps --build conector`
+  (usa el .env de la VM; no se tocaron compose.yaml, secrets/, cache/ ni la adaptacion CPU de Frigate; Frigate no se reinicio).
+  Nota: un primer `up --build` sin cargar enlace.sh fallo por la red externa condo_dist_enlace (variables de .env sin exportar) y no cambio nada;
+  hay que cargar scripts/enlace.sh (o usar perfil.sh) antes de llamar a docker compose a mano.
+- oficina: copiado scripts/odoo_db.sh (chmod +x).
+
+3) frigate/stats como prueba de vida (camaras/app.py)
+- ANTES (log del conector previo, Frigate real): 13 lineas "silencio_available"; ultimas:
+  {"codigo": "silencio_available", "detalle": "sin frigate/available desde hace 482 s (limite 120 s)", "severidad": "alta", "ts": 1796567913}
+  y en alertas.json alertas continuas de silencio_available (la ultima ts=1796568093, 662 s sin available).
+- Reinicio del conector: ts 1796568094. Mensajes frigate/stats observados con mosquitto_sub (usuario conector):
+  14:42:57 frigate/stats {"cameras": {"cam1": {"camera_fps": 5.1, "process_fps": 5.0, ...   (intervalo ~60 s, menor que el limite de 120 s)
+- DESPUES: a ts 1796568494 (400 s, mas de 5 min, tras el reinicio): `docker logs --since 7m | grep -c silencio_available` = 0;
+  alertas.json "activas": {} y la ultima silencio_available sigue siendo la previa al reinicio (1796568093). RESULTADO: OK.
+
+2) fallidos conservan la foto (almacen/entrega/cli)
+- Migracion: la base existente del conector tenia fallidos(seq,...,fallido_en) SIN foto_de. Se inserto una fila sintetica (seq 999001)
+  en esa tabla antigua, se reconstruyo el conector: columnas ahora [..., 'fallido_en', 'foto_de'], la fila sigue (foto_de NULL),
+  sin perdida de filas. Fila sintetica borrada despues. RESULTADO: OK.
+- Extremo a extremo con 4xx real: se encolo una incidencia (frigate_id de un evento person de Frigate real con snapshot de 38 862 B,
+  regla N1_FUERA_HORARIO, foto_de = ese id) con modelo erroneo `condo.incidencia_inexistente`. Odoo respondio 404 -> a_fallidos
+  (motivo http_404): fallidos = [(4934, clave, 'http_404', 404, foto_de='1796568237.639758-x9br62')]  (foto_de conservado).
+  Se restablecio la causa (UPDATE modelo='condo.incidencia' en fallidos) y `python -m conector_condo.cli reintentar_fallidos`
+  -> "fallidos devueltos a la cola: 1"; cola 0 y fallidos 0 en 6 s.
+  Odoo (condo_dist): condo_incidencia id=2005, frigate_id=1796568237.639758-x9br62, sin_foto = f (el valor por defecto del campo es True;
+  antes de la correccion el reenvio perdia foto_de y quedaba sin foto). No hay ir_attachment con res_model condo.incidencia
+  (la foto no se guarda alli); el indicador comprobado es sin_foto=false.
+  Prueba adicional con modelo correcto (evento 1796568385.639314-bxpmcv, snapshot 40 434 B): entregado directo, fallidos 0. RESULTADO: OK.
+  Limitacion: el 4xx se forzo con un modelo inexistente en cola (reversible); una caida de Odoo no sirve porque se reintenta sin pasar a fallidos.
+  Quedan 2 incidencias sinteticas de prueba en condo_dist.
+
+1) odoo_db.sh reinicia Odoo y espera healthy (oficina)
+- `scripts/odoo_db.sh --pruebas --bd condo_dist_pruebas` (condo_dist NO se toco): 14:43:25 -> 14:46:22, rc=0.
+  "288 post-tests in 86.19s" / "0 failed, 0 error(s) of 288 tests" -> 288/0 (las lineas ERROR odoo.http son pruebas negativas esperadas).
+  Salida final: "reiniciando condo_ofi_odoo para que sus workers HTTP carguen el registro nuevo de la base condo_dist_pruebas..."
+  y "condo_ofi_odoo healthy: base condo_dist_pruebas lista". docker inspect: StartedAt 14:45:30 (reinicio efectivo).
+- Tras el reinicio, /json/2/condo.incidencia/recibir_evento sobre condo_dist (via conector) respondio 2xx, no 404: incidencia entregada. RESULTADO: OK.
+  Nota: la base condo_dist_pruebas no es servida por Odoo (db-filter ^condo_dist$); el 404 se descarta sobre condo_dist con el servicio ya reiniciado.
+
+ESTADO FINAL
+- verifica_oficina.sh: 12 OK, RC=0. verifica_camaras.sh: 16 OK, RC=0 (CA correcta aceptada y CA falsa rechazada: enlace arriba).
+- Conector: {"cola": 0, "fallidos": 0, "detenida": null}. Contenedores de ambas VM healthy; oficina y camaras encendidas.
+- Queda la base desechable condo_dist_pruebas en la oficina.

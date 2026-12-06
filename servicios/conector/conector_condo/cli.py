@@ -16,8 +16,8 @@ def main(argv):
     elif cmd == "reintentar_fallidos":
         n = 0
         for f in db.con.execute("SELECT * FROM fallidos ORDER BY seq").fetchall():
-            db.con.execute("INSERT INTO cola(modelo,metodo,tipo,clave,cuerpo,creado) VALUES(?,?,?,?,?,strftime('%s','now'))",
-                           (f["modelo"], f["metodo"], f["tipo"], f["clave"], f["cuerpo"]))
+            db.con.execute("INSERT INTO cola(modelo,metodo,tipo,clave,cuerpo,foto_de,creado) VALUES(?,?,?,?,?,?,strftime('%s','now'))",
+                           (f["modelo"], f["metodo"], f["tipo"], f["clave"], f["cuerpo"], f["foto_de"]))
             db.con.execute("DELETE FROM fallidos WHERE seq=?", (f["seq"],))
             n += 1
         print("fallidos devueltos a la cola:", n)
