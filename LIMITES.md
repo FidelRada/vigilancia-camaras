@@ -1,9 +1,9 @@
 # LIMITES del repo `camaras` (MVP distribuido)
 
 Cifras de una laptop; no extrapolables al servidor del condominio. Este repo es la computadora de las cámaras (Frigate, MQTT, conector y su proxy HTTPS).
-Origen: copia sin historial de `Final/mvp2` (commit `c0b117f`). Adaptado en D0/D1; **sin probar en vivo todavía** (lo hace la fase D2).
+Origen: copia sin historial de `Final/mvp2` (commit `c0b117f`). Adaptado en D0/D1; probado en D2 y D3 en una sola laptop con dos pilas Docker unidas por una red simulada; la prueba en 3 VM (D4) está pendiente (ver «Actualización D5»); **no** en equipos físicos.
 
-## Límites propios del despliegue distribuido (fases D0 y D1; sin probar aún: lo prueba D2)
+## Límites propios del despliegue distribuido (D0 y D1; probados en D2 y D3, ver la actualización D5 más abajo)
 
 - **Enlace HTTPS sin WireGuard.** El enlace cámaras/oficina va por HTTPS en ambos sentidos con CA internas de Caddy (`tls internal`). Cada lado verifica
   al otro con la CA pública del otro (`ODOO_CA` en cámaras, `condo.conector_ca` en oficina). WireGuard queda como recomendación para un condominio real.
@@ -30,6 +30,35 @@ Origen: copia sin historial de `Final/mvp2` (commit `c0b117f`). Adaptado en D0/D
   en la oficina con `scripts/gen_bot_key.sh` y se copia a cámaras.
 - **Copia de seguridad y restauración.** El libro de borrados vive en el conector (cámaras): `restore.sh` de la oficina exige `--libro` exportado desde cámaras y la
   confirmación de que `condo_cam_conector` está detenido (no puede detenerlo desde la oficina).
+
+## Actualización D5: límites del despliegue distribuido tras D2 y D3 (borrador)
+
+Esta sección completa y, donde se indica, corrige las viñetas anteriores. Evidencia: `PROGRESO_D2.md`, `PROGRESO_D3.md`, `evidencia_D2/`, `evidencia_D3/`.
+
+- **Alcance de la prueba.** Hasta D3 todo se probó en **una sola laptop**, con dos pilas Docker unidas por una red simulada (mismo kernel y mismo reloj). `[PENDIENTE D4: prueba en 3 VM con LAN virtual, kernels y relojes separados]` **No** se probó en equipos físicos distintos, ni con GPU, ni con una cámara real de condominio (Frigate procesó clips de prueba y un simulador de eventos). Los tiempos de red, la pérdida de paquetes y la carga de una LAN real no están medidos. Los datos son sintéticos. **Datos sintéticos, una laptop, no extrapolables.**
+  `[PENDIENTE D4: cifras de la prueba en equipos/VM separadas (latencia del enlace, tiempos de entrega y de clip)]`
+- **HTTPS en ambos sentidos, sin WireGuard.** Los dos sentidos (conector a Odoo con la clave del bot; Odoo al clip con el token de servicio) usan TLS con CA internas de Caddy verificadas
+  con la CA pública del otro lado. No hay túnel cifrado a nivel de red ni cortafuegos entre las computadoras: la protección es TLS más credenciales, y la superficie la define
+  qué proxy se publica. Para un condominio real se recomienda WireGuard (u otra VPN) además del TLS (ver `D5_despliegue_distribuido.md`).
+- **La LAN ve el login de Odoo y la entrada del clip.** En modo `lan` cualquier equipo de la red local alcanza el login de Odoo (puerto de `IP_OFICINA`) y `GET /clip/<id>` (puerto de `IP_CAMARAS`).
+  El clip exige el token de servicio y TLS; el login exige usuario y contraseña. No hay límite por intentos ni lista de IP permitidas en Compose: eso corresponde al cortafuegos del anfitrión.
+- **El cierre de puertos es por «bind», no por pertenencia de red.** `conector` escucha solo en `BIND_HOST=10.78.2.10` y `odoo` solo en `http_interface=10.79.2.10` (IP de su red `core`);
+  `check_policy` lo exige y `escanea_enlace.sh` lo verifica (puertos 1-10000 de cada miembro de `condo_dist_enlace`: solo 443 y 8443 abiertos). Pero `odoo` y `conector` **siguen conectados**
+  a la red de enlace (para salir), resuelven nombres y tienen salida a Internet. Si alguien cambia el bind o añade un servicio a esa red, la garantía se pierde; la política lo detecta en configuración, no en operación.
+- **Abiertos de D3 (sin probar o sin cerrar):**
+  1. La garantía «solo los proxies en la red de enlace» es de aplicación (bind), no de membresía de red. Cerrarlo del todo exigiría un proxy de salida por lado (que terminaría el TLS) o reglas de cortafuegos del anfitrión.
+  2. Sin probar: corte de horas o días (cola creciendo en disco), salto de reloj hacia atrás con eventos ya vistos, copia del clip (`copia.py`) con Frigate caído más de ~2 min,
+     y escaneo desde otro equipo real de la LAN `[PENDIENTE D4: escaneo desde un equipo distinto y cifra]`.
+  3. Del lado cámaras, un 500/503 de Odoo cuenta como fallo del mensaje: tras 12 intentos pasa a `fallidos` (los errores de red y 502/504 ya no agotan el tope tras la corrección de D3).
+- **Reloj: tolerancia de 5 min y NTP obligatorio.** Corrige la viñeta «Reloj» anterior: la clave de idempotencia de incidencias (`frigate_id|regla`) no usa reloj, y la de accesos usa el tiempo del evento de Frigate
+  (misma máquina que el conector), así que un desfase constante de cámaras no duplica. Lo único que compara relojes distintos es `recibir_acceso`: Odoo acepta una `fecha_hora` de hasta 5 min en el futuro; con más
+  la ajusta a su hora (`fecha_ajustada: true`) y rechaza (422) las de más de 30 días. Con cámaras adelantada más de 5 min los accesos pierden el orden fino entre ellos; atrasada, quedan con hora anterior; ni uno ni otro rechaza o duplica.
+  `revisa_reloj.sh` solo avisa (> 2 s) al arrancar y no vigila en marcha: se exige NTP en ambas computadoras. Los desfases se probaron simulados (sin tocar el reloj real); no se probó una deriva real de equipos físicos.
+- **Corte de enlace.** 250/250 incidencias, 0 duplicadas, tras un corte de 310 s (D3, `evidencia_D3/corte_enlace_310s.log`; en D2, con el simulador, ya se había comprobado con 303 s). Un corte mayor de ~4,5 min ya no manda
+  la cola a `fallidos` (corrección de D3 en `entrega.py`); cortes de horas no se probaron. `[PENDIENTE D4: corte repetido en equipos separados]`
+- **Cifras de pruebas citables** (laptop, no extrapolables): módulo Odoo 288 pruebas, 0 fallos; unitarias del conector 174; `check_policy` 0 incumplimientos; Gitleaks 0 hallazgos;
+  Trivy en los volúmenes nuevos: ver `PROGRESO_D3.md` `[PENDIENTE D4: confirmar si Trivy se ejecutó en el despliegue distribuido]`.
+- **Secretos copiados a mano** (token del clip, clave del bot y CA públicas): sin cambios respecto a la viñeta anterior; la clave del bot caduca en <= 90 días.
 
 ## Límites heredados de mvp2 que aplican a las cámaras
 
@@ -136,7 +165,7 @@ Todo contra el simulador de Frigate (no hay video real: ni acierto de detección
 - **`motion` ajustado a este clip** (`threshold: 60`, `contour_area: 400`); con los valores por defecto no detecta nada aquí. No es un ajuste validado para otras cámaras.
 - **`/api/config` de Frigate** (puerto 5000 sin autenticación, en la red `core`; no se publica): la auditoría y T5.5 anotaron que mostraba la contraseña MQTT. En la pasada de corrección (`evidencia/F5C_frigate_pasada.txt`) el campo `mqtt.password` NO coincide con la clave real ni con la del simulador (28 caracteres de letras y guion bajo; su valor no se imprimió): **no se reproduce el filtrado de la clave** en esta corrida; sí se leen sin autenticación las rutas, el detector, los usuarios MQTT y el resto de la configuración, y no se determinó qué es ese campo (la condición T5.5 «enmascarada/ausente: False» se calculó de otra forma). Se mantiene como riesgo declarado, no como hecho. Frigate imprime además la contraseña de `admin` generada en su registro de arranque.
 - `ORIGEN=frigate_real` y `FRIGATE_URL=http://frigate:5000` se pasan por entorno al levantar el perfil; el valor por defecto del compose sigue apuntando al simulador.
-- La iGPU funcionó como detector OpenVINO; no se midió rendimiento ni capacidad. Frigate y mediamtx NO están en `IMAGENES_TERCEROS` del pipeline (con `--severity CRITICAL --ignore-unfixed` lo dejarían en rojo y las excepciones las decide el autor). Se escanearon aparte (`informes/fase5_trivy.md`): mediamtx 1 crítica y 13 altas con corrección; Frigate 44 críticas y 495 altas, de las cuales 29 críticas y 289 altas son paquetes bookworm en una imagen trixie (falso positivo probable, verificado solo para un CVE), 2 críticas más son de bookworm sin verificar y 13 son reales según Trivy (Pillow 12.3.0, certifi, `tempio`, `yq`). Sin excepciones aplicadas; propuesta con revisión a 30 días pendiente del autor. Hasta que decida, el pipeline en verde NO cubre estas dos imágenes.
+- La iGPU funcionó como detector OpenVINO; no se midió rendimiento ni capacidad. (Nota: esa prueba se hizo con el modelo SSDLite MobileNet v2 por defecto de Frigate; fue reemplazado por YOLOv9, ver «Detector YOLOv9 (feature/yolov9)».) Frigate y mediamtx NO están en `IMAGENES_TERCEROS` del pipeline (con `--severity CRITICAL --ignore-unfixed` lo dejarían en rojo y las excepciones las decide el autor). Se escanearon aparte (`informes/fase5_trivy.md`): mediamtx 1 crítica y 13 altas con corrección; Frigate 44 críticas y 495 altas, de las cuales 29 críticas y 289 altas son paquetes bookworm en una imagen trixie (falso positivo probable, verificado solo para un CVE), 2 críticas más son de bookworm sin verificar y 13 son reales según Trivy (Pillow 12.3.0, certifi, `tempio`, `yq`). Sin excepciones aplicadas; propuesta con revisión a 30 días pendiente del autor. Hasta que decida, el pipeline en verde NO cubre estas dos imágenes.
 - Docker reinició solo el stack y los ajenos tras un apagado de la máquina a mitad de la fase; los resultados anteriores al reinicio (T5.4/T5.5 iniciales, hallazgo de `motion`) se repitieron después.
 
 
@@ -173,3 +202,15 @@ Todo lo de esta sección es «línea base sintética; de una laptop; no extrapol
 - La regla de demostracion (prueba.yaml copiada de prueba.demo_webcam.yaml) declara permitido solo 03:00 a 03:05 en `piscina`: es un ajuste de demostracion, no la norma de operacion. Las zonas de cam2 (izquierda exterior, derecha interior, recuadro central `piscina`) son ilustrativas.
 - La webcam se recodifica a H.264 por CPU (libx264 ultrafast, 640x480 a 15 fps); `group_add` usa el GID de `video` de esta maquina (983).
 
+## Detector YOLOv9 (feature/yolov9)
+
+Nota: todo texto anterior que hable de SSDLite MobileNet v2 o del «modelo por defecto» de Frigate describe el estado previo; fue reemplazado por lo que sigue.
+
+- **Corrección de una omisión.** El MVP usó SSDLite MobileNet v2 (modelo por defecto de Frigate) aunque la monografía prometía YOLOv9, y ningún LIMITES lo declaraba. Ya se corrigió en esta rama: YOLOv9 exportado a ONNX 320x320, Frigate 0.18.2 (`model_type: yolo-generic`), detector OpenVINO en la iGPU y labelmap `/labelmap/coco-80.txt`. La pila `mvp2` conserva SSDLite (congelada).
+- **Labelmap coco-80: bus y truck se mapean a «car».** La regla N3 (no estacionar) también cuenta buses y camiones como auto. Con SSDLite, bus y moto quedaban fuera; el comportamiento cambió y los resultados anteriores no son comparables sin repetirlos.
+- **Licencia GPL-3.0.** YOLOv9 (WongKinYiu) es GPL-3.0 y alcanza al ONNX exportado y a los pesos ajustados. Uso académico; entregarlos a terceros obliga a ofrecer la fuente.
+- **Hash de pesos: confianza en el primer uso.** El autor de YOLOv9 no publica hashes; el sha256 de `devsecops/entorno/modelos.lock` se calcula sobre lo que se descargó la primera vez. `perfil.sh camaras` detecta cambios posteriores, no un origen comprometido de entrada. Reexportar puede dar otro hash.
+- **Trivy no analiza la imagen de exportación.** Sus dependencias (torch, etc.) no se escanean; esa imagen tampoco forma parte de la pila en ejecución. El ONNX se monta de solo lectura en `/modelos/detector.onnx`.
+- **Sin medición de precisión ni exhaustividad.** Solo se comprobó el funcionamiento y el tiempo de inferencia, con datos sintéticos, en una laptop; no extrapolables. Inferencia medida (un clip, 120 s por modelo, `evidencia_D4/yolo_comparacion.md`): YOLOv9-t 9,4 ms, YOLOv9-s 12,5 ms, SSDLite 7,1 ms en la iGPU. No se afirma que YOLOv9 detecte mejor que SSDLite.
+- **Fine-tuning no ejecutado.** Está documentado en `docs/FINE_TUNING_YOLO.md`; no se corrió ni se entrenó ningún peso propio.
+- **No suspender el equipo de cámaras.** Con el detector OpenVINO en la iGPU, suspender y reanudar colgó la laptop (cuelgue del driver i915, observado una vez, `evidencia_D4/yolo_frigate.md` sección 3). En el equipo real hay que desactivar la suspensión y la acción de la tapa; durante las pruebas se bloqueó con `systemd-inhibit`.

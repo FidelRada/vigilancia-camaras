@@ -1,0 +1,8 @@
+# Modelos de deteccion YOLOv9 (ONNX) que acepta Frigate en este repo. Una linea por modelo:
+#   <nombre> onnx_sha256=<64 hex> pt_sha256=<64 hex> origen=<url> commit_yolov9=<sha de 40 hex>
+# onnx_sha256: hash del archivo cache/modelos/<nombre>.onnx (lo comprueba scripts/perfil.sh antes de arrancar).
+# pt_sha256 : hash de los pesos originales .pt de los que se exporto. origen: de donde se descargaron.
+# commit_yolov9: commit del repo YOLOv9 usado para exportar. PENDIENTE = aun sin fijar (perfil.sh se niega a arrancar).
+# Se regenera con scripts/exporta_yolo.sh; el .onnx no se versiona (cache/).
+yolov9-t-320 onnx_sha256=ef9bf7427ad578126bf10e2b18adbf64de2545576de0649edb02eaf2723af374 pt_sha256=61e080e964e65e32b884477c5e6344c607c7e02103d64649de810edaeb869803 origen=https://github.com/WongKinYiu/yolov9/releases/download/v0.1/yolov9-t-converted.pt commit_yolov9=5b1ea9a8b3f0ffe4fe0e203ec6232d788bb3fcff
+yolov9-s-320 onnx_sha256=3fa3c072afc1225b91208c03de0eadbcf2e09c5c0fca82a57840cd164658cb4b pt_sha256=09bf9ca4adef37944f4406455b5b81b451c1e67307916e4702da68cda4d3e46d origen=https://github.com/WongKinYiu/yolov9/releases/download/v0.1/yolov9-s-converted.pt commit_yolov9=5b1ea9a8b3f0ffe4fe0e203ec6232d788bb3fcff
