@@ -1,0 +1,819 @@
+# Salida cruda de pruebas/evaluacion/ft_humo.sh (2026-12-06), saneada: rutas del anfitrión como <raiz>/, sin barras de progreso ni 'Requirement already satisfied'
+sha256 yolov9-s.pt: e232b9c0423ff04608d973e684f8ee808f933e6b7fc052787efb30e43b8acac5
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+
+
+Step 1/12 : FROM python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+Step 2/12 : ARG YOLOV9_SHA=5b1ea9a8b3f0ffe4fe0e203ec6232d788bb3fcff
+Step 3/12 : ARG YOLOV9_TAR_SHA256=d115ea149be3cd7aa30275ac15a968ba2113e360c64f4490a5acf3e1a37174f1
+Step 4/12 : ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1 PYTHONUNBUFFERED=1     YOLOV5_CONFIG_DIR=/opt/yolo_config
+Step 5/12 : RUN apt-get update && apt-get install -y --no-install-recommends libglib2.0-0 libgomp1 curl ca-certificates     && rm -rf /var/lib/apt/lists/*
+Hit:1 http://deb.debian.org/debian trixie InRelease
+Get:2 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+Get:3 http://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]
+Get:4 http://deb.debian.org/debian trixie/main amd64 Packages [9679 kB]
+Get:5 http://deb.debian.org/debian trixie-updates/main amd64 Packages [1108 B]
+Get:6 http://deb.debian.org/debian-security trixie-security/main amd64 Packages [316 kB]
+Fetched 10.1 MB in 1s (7911 kB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+ca-certificates is already the newest version (20250419+deb13u1).
+The following additional packages will be installed:
+  libatomic1 libbrotli1 libcom-err2 libcurl4t64 libgnutls30t64
+  libgssapi-krb5-2 libidn2-0 libk5crypto3 libkeyutils1 libkrb5-3
+  libkrb5support0 libldap2 libnghttp2-14 libnghttp3-9 libp11-kit0 libpsl5t64
+  librtmp1 libsasl2-2 libsasl2-modules-db libssh2-1t64 libtasn1-6
+  libunistring5
+Suggested packages:
+  low-memory-monitor gnutls-bin krb5-doc krb5-user
+Recommended packages:
+  bash-completion libglib2.0-data shared-mime-info xdg-user-dirs krb5-locales
+  libldap-common publicsuffix libsasl2-modules
+The following NEW packages will be installed:
+  curl libatomic1 libbrotli1 libcom-err2 libcurl4t64 libglib2.0-0t64
+  libgnutls30t64 libgomp1 libgssapi-krb5-2 libidn2-0 libk5crypto3 libkeyutils1
+  libkrb5-3 libkrb5support0 libldap2 libnghttp2-14 libnghttp3-9 libp11-kit0
+  libpsl5t64 librtmp1 libsasl2-2 libsasl2-modules-db libssh2-1t64 libtasn1-6
+  libunistring5
+0 upgraded, 25 newly installed, 0 to remove and 6 not upgraded.
+Need to get 6556 kB of archives.
+After this operation, 19.7 MB of additional disk space will be used.
+Get:1 http://deb.debian.org/debian trixie/main amd64 libbrotli1 amd64 1.1.0-2+deb13u1 [304 kB]
+Get:2 http://deb.debian.org/debian-security trixie-security/main amd64 libkrb5support0 amd64 1.21.3-5+deb13u2 [34.0 kB]
+Get:3 http://deb.debian.org/debian trixie/main amd64 libcom-err2 amd64 1.47.2-3+b12 [25.0 kB]
+Get:4 http://deb.debian.org/debian-security trixie-security/main amd64 libk5crypto3 amd64 1.21.3-5+deb13u2 [82.0 kB]
+Get:5 http://deb.debian.org/debian trixie/main amd64 libkeyutils1 amd64 1.6.3-6 [9456 B]
+Get:6 http://deb.debian.org/debian-security trixie-security/main amd64 libkrb5-3 amd64 1.21.3-5+deb13u2 [328 kB]
+Get:7 http://deb.debian.org/debian-security trixie-security/main amd64 libgssapi-krb5-2 amd64 1.21.3-5+deb13u2 [139 kB]
+Get:8 http://deb.debian.org/debian trixie/main amd64 libunistring5 amd64 1.3-2 [477 kB]
+Get:9 http://deb.debian.org/debian trixie/main amd64 libidn2-0 amd64 2.3.8-2 [109 kB]
+Get:10 http://deb.debian.org/debian trixie/main amd64 libsasl2-modules-db amd64 2.1.28+dfsg1-9 [19.8 kB]
+Get:11 http://deb.debian.org/debian trixie/main amd64 libsasl2-2 amd64 2.1.28+dfsg1-9 [57.5 kB]
+Get:12 http://deb.debian.org/debian trixie/main amd64 libldap2 amd64 2.6.10+dfsg-1 [194 kB]
+Get:13 http://deb.debian.org/debian trixie/main amd64 libnghttp2-14 amd64 1.64.0-1.1+deb13u2 [75.4 kB]
+Get:14 http://deb.debian.org/debian trixie/main amd64 libnghttp3-9 amd64 1.8.0-1 [67.7 kB]
+Get:15 http://deb.debian.org/debian trixie/main amd64 libpsl5t64 amd64 0.21.2-1.1+b1 [57.2 kB]
+Get:16 http://deb.debian.org/debian trixie/main amd64 libp11-kit0 amd64 0.25.5-3 [425 kB]
+Get:17 http://deb.debian.org/debian trixie/main amd64 libtasn1-6 amd64 4.20.0-2+deb13u1 [50.1 kB]
+Get:18 http://deb.debian.org/debian trixie/main amd64 libgnutls30t64 amd64 3.8.9-3+deb13u4 [1469 kB]
+Get:19 http://deb.debian.org/debian trixie/main amd64 librtmp1 amd64 2.4+20151223.gitfa8646d.1-2+b5 [58.8 kB]
+Get:20 http://deb.debian.org/debian trixie/main amd64 libssh2-1t64 amd64 1.11.1-1+deb13u2 [245 kB]
+Get:21 http://deb.debian.org/debian trixie/main amd64 libcurl4t64 amd64 8.14.1-2+deb13u7 [392 kB]
+Get:22 http://deb.debian.org/debian trixie/main amd64 curl amd64 8.14.1-2+deb13u7 [270 kB]
+Get:23 http://deb.debian.org/debian trixie/main amd64 libatomic1 amd64 14.2.0-19 [9308 B]
+Get:24 http://deb.debian.org/debian trixie/main amd64 libglib2.0-0t64 amd64 2.84.4-3~deb13u5 [1521 kB]
+Get:25 http://deb.debian.org/debian trixie/main amd64 libgomp1 amd64 14.2.0-19 [137 kB]
+debconf: unable to initialize frontend: Dialog
+debconf: (TERM is not set, so the dialog frontend is not usable.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/x86_64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/D
+debconf: falling back to frontend: Teletype
+debconf: unable to initialize frontend: Teletype
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Noninteractive
+Fetched 6556 kB in 1s (8907 kB/s)
+Selecting previously unselected package libbrotli1:amd64.
+
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 5657 files and directories currently installed.)
+
+Preparing to unpack .../00-libbrotli1_1.1.0-2+deb13u1_amd64.deb ...
+
+Unpacking libbrotli1:amd64 (1.1.0-2+deb13u1) ...
+
+Selecting previously unselected package libkrb5support0:amd64.
+
+Preparing to unpack .../01-libkrb5support0_1.21.3-5+deb13u2_amd64.deb ...
+
+Unpacking libkrb5support0:amd64 (1.21.3-5+deb13u2) ...
+
+Selecting previously unselected package libcom-err2:amd64.
+
+Preparing to unpack .../02-libcom-err2_1.47.2-3+b12_amd64.deb ...
+
+Unpacking libcom-err2:amd64 (1.47.2-3+b12) ...
+
+Selecting previously unselected package libk5crypto3:amd64.
+
+Preparing to unpack .../03-libk5crypto3_1.21.3-5+deb13u2_amd64.deb ...
+
+Unpacking libk5crypto3:amd64 (1.21.3-5+deb13u2) ...
+
+Selecting previously unselected package libkeyutils1:amd64.
+
+Preparing to unpack .../04-libkeyutils1_1.6.3-6_amd64.deb ...
+
+Unpacking libkeyutils1:amd64 (1.6.3-6) ...
+
+Selecting previously unselected package libkrb5-3:amd64.
+
+Preparing to unpack .../05-libkrb5-3_1.21.3-5+deb13u2_amd64.deb ...
+
+Unpacking libkrb5-3:amd64 (1.21.3-5+deb13u2) ...
+
+Selecting previously unselected package libgssapi-krb5-2:amd64.
+
+Preparing to unpack .../06-libgssapi-krb5-2_1.21.3-5+deb13u2_amd64.deb ...
+
+Unpacking libgssapi-krb5-2:amd64 (1.21.3-5+deb13u2) ...
+
+Selecting previously unselected package libunistring5:amd64.
+
+Preparing to unpack .../07-libunistring5_1.3-2_amd64.deb ...
+
+Unpacking libunistring5:amd64 (1.3-2) ...
+
+Selecting previously unselected package libidn2-0:amd64.
+
+Preparing to unpack .../08-libidn2-0_2.3.8-2_amd64.deb ...
+
+Unpacking libidn2-0:amd64 (2.3.8-2) ...
+
+Selecting previously unselected package libsasl2-modules-db:amd64.
+
+Preparing to unpack .../09-libsasl2-modules-db_2.1.28+dfsg1-9_amd64.deb ...
+
+Unpacking libsasl2-modules-db:amd64 (2.1.28+dfsg1-9) ...
+
+Selecting previously unselected package libsasl2-2:amd64.
+
+Preparing to unpack .../10-libsasl2-2_2.1.28+dfsg1-9_amd64.deb ...
+
+Unpacking libsasl2-2:amd64 (2.1.28+dfsg1-9) ...
+
+Selecting previously unselected package libldap2:amd64.
+
+Preparing to unpack .../11-libldap2_2.6.10+dfsg-1_amd64.deb ...
+
+Unpacking libldap2:amd64 (2.6.10+dfsg-1) ...
+
+Selecting previously unselected package libnghttp2-14:amd64.
+
+Preparing to unpack .../12-libnghttp2-14_1.64.0-1.1+deb13u2_amd64.deb ...
+
+Unpacking libnghttp2-14:amd64 (1.64.0-1.1+deb13u2) ...
+
+Selecting previously unselected package libnghttp3-9:amd64.
+
+Preparing to unpack .../13-libnghttp3-9_1.8.0-1_amd64.deb ...
+
+Unpacking libnghttp3-9:amd64 (1.8.0-1) ...
+
+Selecting previously unselected package libpsl5t64:amd64.
+
+Preparing to unpack .../14-libpsl5t64_0.21.2-1.1+b1_amd64.deb ...
+
+Unpacking libpsl5t64:amd64 (0.21.2-1.1+b1) ...
+
+Selecting previously unselected package libp11-kit0:amd64.
+
+Preparing to unpack .../15-libp11-kit0_0.25.5-3_amd64.deb ...
+
+Unpacking libp11-kit0:amd64 (0.25.5-3) ...
+
+Selecting previously unselected package libtasn1-6:amd64.
+
+Preparing to unpack .../16-libtasn1-6_4.20.0-2+deb13u1_amd64.deb ...
+
+Unpacking libtasn1-6:amd64 (4.20.0-2+deb13u1) ...
+
+Selecting previously unselected package libgnutls30t64:amd64.
+
+Preparing to unpack .../17-libgnutls30t64_3.8.9-3+deb13u4_amd64.deb ...
+
+Unpacking libgnutls30t64:amd64 (3.8.9-3+deb13u4) ...
+
+Selecting previously unselected package librtmp1:amd64.
+
+Preparing to unpack .../18-librtmp1_2.4+20151223.gitfa8646d.1-2+b5_amd64.deb ...
+
+Unpacking librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b5) ...
+
+Selecting previously unselected package libssh2-1t64:amd64.
+
+Preparing to unpack .../19-libssh2-1t64_1.11.1-1+deb13u2_amd64.deb ...
+
+Unpacking libssh2-1t64:amd64 (1.11.1-1+deb13u2) ...
+
+Selecting previously unselected package libcurl4t64:amd64.
+
+Preparing to unpack .../20-libcurl4t64_8.14.1-2+deb13u7_amd64.deb ...
+
+Unpacking libcurl4t64:amd64 (8.14.1-2+deb13u7) ...
+
+Selecting previously unselected package curl.
+
+Preparing to unpack .../21-curl_8.14.1-2+deb13u7_amd64.deb ...
+
+Unpacking curl (8.14.1-2+deb13u7) ...
+
+Selecting previously unselected package libatomic1:amd64.
+
+Preparing to unpack .../22-libatomic1_14.2.0-19_amd64.deb ...
+
+Unpacking libatomic1:amd64 (14.2.0-19) ...
+
+Selecting previously unselected package libglib2.0-0t64:amd64.
+
+Preparing to unpack .../23-libglib2.0-0t64_2.84.4-3~deb13u5_amd64.deb ...
+
+Unpacking libglib2.0-0t64:amd64 (2.84.4-3~deb13u5) ...
+
+Selecting previously unselected package libgomp1:amd64.
+
+Preparing to unpack .../24-libgomp1_14.2.0-19_amd64.deb ...
+
+Unpacking libgomp1:amd64 (14.2.0-19) ...
+
+Setting up libkeyutils1:amd64 (1.6.3-6) ...
+
+Setting up libbrotli1:amd64 (1.1.0-2+deb13u1) ...
+
+Setting up libnghttp2-14:amd64 (1.64.0-1.1+deb13u2) ...
+
+Setting up libcom-err2:amd64 (1.47.2-3+b12) ...
+
+Setting up libgomp1:amd64 (14.2.0-19) ...
+
+Setting up libkrb5support0:amd64 (1.21.3-5+deb13u2) ...
+
+Setting up libsasl2-modules-db:amd64 (2.1.28+dfsg1-9) ...
+
+Setting up libp11-kit0:amd64 (0.25.5-3) ...
+
+Setting up libunistring5:amd64 (1.3-2) ...
+
+Setting up libatomic1:amd64 (14.2.0-19) ...
+
+Setting up libk5crypto3:amd64 (1.21.3-5+deb13u2) ...
+
+Setting up libsasl2-2:amd64 (2.1.28+dfsg1-9) ...
+
+Setting up libnghttp3-9:amd64 (1.8.0-1) ...
+
+Setting up libtasn1-6:amd64 (4.20.0-2+deb13u1) ...
+
+Setting up libkrb5-3:amd64 (1.21.3-5+deb13u2) ...
+
+Setting up libssh2-1t64:amd64 (1.11.1-1+deb13u2) ...
+
+Setting up libldap2:amd64 (2.6.10+dfsg-1) ...
+
+Setting up libidn2-0:amd64 (2.3.8-2) ...
+
+Setting up libglib2.0-0t64:amd64 (2.84.4-3~deb13u5) ...
+
+No schema files found: doing nothing.
+
+Setting up libgssapi-krb5-2:amd64 (1.21.3-5+deb13u2) ...
+
+Setting up libgnutls30t64:amd64 (3.8.9-3+deb13u4) ...
+
+Setting up libpsl5t64:amd64 (0.21.2-1.1+b1) ...
+
+Setting up librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b5) ...
+
+Setting up libcurl4t64:amd64 (8.14.1-2+deb13u7) ...
+
+Setting up curl (8.14.1-2+deb13u7) ...
+
+Processing triggers for libc-bin (2.41-12+deb13u5) ...
+
+Step 6/12 : RUN pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cpu
+Looking in indexes: https://download.pytorch.org/whl/cpu
+Collecting torch==2.8.0
+  Downloading https://download-r2.pytorch.org/whl/cpu/torch-2.8.0%2Bcpu-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (29 kB)
+Collecting torchvision==0.23.0
+  Downloading https://download-r2.pytorch.org/whl/cpu/torchvision-0.23.0%2Bcpu-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (6.1 kB)
+Collecting filelock (from torch==2.8.0)
+  Downloading filelock-4.2.4-py3-none-any.whl.metadata (2.0 kB)
+Collecting typing-extensions>=4.10.0 (from torch==2.8.0)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting sympy>=1.13.3 (from torch==2.8.0)
+  Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+Collecting networkx (from torch==2.8.0)
+  Downloading networkx-3.6.1-py3-none-any.whl.metadata (6.8 kB)
+Collecting jinja2 (from torch==2.8.0)
+  Downloading https://download.pytorch.org/whl/jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting fsspec (from torch==2.8.0)
+  Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting numpy (from torchvision==0.23.0)
+  Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting pillow!=8.3.*,>=5.3.0 (from torchvision==0.23.0)
+  Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.13.3->torch==2.8.0)
+  Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Collecting MarkupSafe>=2.0 (from jinja2->torch==2.8.0)
+  Downloading https://download.pytorch.org/whl/markupsafe-3.0.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Downloading https://download-r2.pytorch.org/whl/cpu/torch-2.8.0%2Bcpu-cp311-cp311-manylinux_2_28_x86_64.whl (184.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 184.1/184.1 MB 17.3 MB/s eta 0:00:00
+Downloading https://download-r2.pytorch.org/whl/cpu/torchvision-0.23.0%2Bcpu-cp311-cp311-manylinux_2_28_x86_64.whl (1.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 13.4 MB/s eta 0:00:00
+Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 980.1 kB/s eta 0:00:00
+Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 3.1 MB/s eta 0:00:00
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 6.5 MB/s eta 0:00:00
+Downloading filelock-4.2.4-py3-none-any.whl (162 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 162.5/162.5 kB 32.2 MB/s eta 0:00:00
+Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 221.7/221.7 kB 4.0 MB/s eta 0:00:00
+Downloading https://download.pytorch.org/whl/jinja2-3.1.6-py3-none-any.whl (134 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.9/134.9 kB 82.6 MB/s eta 0:00:00
+Downloading networkx-3.6.1-py3-none-any.whl (2.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 3.9 MB/s eta 0:00:00
+Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 7.4 MB/s eta 0:00:00
+Downloading https://download.pytorch.org/whl/markupsafe-3.0.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 39.0 MB/s eta 0:00:00
+Installing collected packages: mpmath, typing-extensions, sympy, pillow, numpy, networkx, MarkupSafe, fsspec, filelock, jinja2, torch, torchvision
+Successfully installed MarkupSafe-3.0.3 filelock-4.2.4 fsspec-2026.9.0 jinja2-3.1.6 mpmath-1.3.0 networkx-3.6.1 numpy-2.4.6 pillow-13.0.0 sympy-1.14.0 torch-2.8.0+cpu torchvision-0.23.0+cpu typing-extensions-4.16.0
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+Step 7/12 : RUN curl -fsSL -o /tmp/y.tar.gz https://github.com/WongKinYiu/yolov9/archive/${YOLOV9_SHA}.tar.gz     && echo "${YOLOV9_TAR_SHA256}  /tmp/y.tar.gz" | sha256sum -c -     && mkdir /opt/yolov9 && tar xzf /tmp/y.tar.gz -C /opt/yolov9 --strip-components=1 && rm /tmp/y.tar.gz
+/tmp/y.tar.gz: OK
+Step 8/12 : RUN pip install numpy==2.4.6 pandas==3.1.2 matplotlib==3.11.2 seaborn==0.13.2 scipy==1.17.1         tqdm==4.70.1 tensorboard==2.22.0 thop==0.1.1.post2209072238 psutil==7.2.2 PyYAML==6.0.4         pillow==13.0.0 requests==2.34.2 GitPython==3.2.1 ipython==9.19.1 albumentations==2.0.8         pycocotools==2.0.11 opencv-python-headless==5.1.0.95         onnx==1.18.0 onnxsim==0.4.36 onnxrun
+Collecting pandas==3.1.2
+  Downloading pandas-3.1.2-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+Collecting matplotlib==3.11.2
+  Downloading matplotlib-3.11.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (80 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.3/80.3 kB 984.7 kB/s eta 0:00:00
+Collecting seaborn==0.13.2
+  Downloading seaborn-0.13.2-py3-none-any.whl.metadata (5.4 kB)
+Collecting scipy==1.17.1
+  Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.1/62.1 kB 7.0 MB/s eta 0:00:00
+Collecting tqdm==4.70.1
+  Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 57.4/57.4 kB 7.5 MB/s eta 0:00:00
+Collecting tensorboard==2.22.0
+  Downloading tensorboard-2.22.0-py3-none-any.whl.metadata (1.8 kB)
+Collecting thop==0.1.1.post2209072238
+  Downloading thop-0.1.1.post2209072238-py3-none-any.whl.metadata (2.7 kB)
+Collecting psutil==7.2.2
+  Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl.metadata (22 kB)
+Collecting PyYAML==6.0.4
+  Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Collecting requests==2.34.2
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting GitPython==3.2.1
+  Downloading gitpython-3.2.1-py3-none-any.whl.metadata (13 kB)
+Collecting ipython==9.19.1
+  Downloading ipython-9.19.1-py3-none-any.whl.metadata (4.6 kB)
+Collecting albumentations==2.0.8
+  Downloading albumentations-2.0.8-py3-none-any.whl.metadata (43 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 43.1/43.1 kB 8.5 MB/s eta 0:00:00
+Collecting pycocotools==2.0.11
+  Downloading pycocotools-2.0.11-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (1.3 kB)
+Collecting opencv-python-headless==5.1.0.95
+  Downloading opencv_python_headless-5.1.0.95-cp37-abi3-manylinux_2_28_x86_64.whl.metadata (20 kB)
+Collecting onnx==1.18.0
+  Downloading onnx-1.18.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.9 kB)
+Collecting onnxsim==0.4.36
+  Downloading onnxsim-0.4.36-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.3 kB)
+Collecting onnxruntime==1.22.0
+  Downloading onnxruntime-1.22.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (4.5 kB)
+Collecting python-dateutil>=2.9.0 (from pandas==3.1.2)
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting contourpy>=1.0.1 (from matplotlib==3.11.2)
+  Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (5.5 kB)
+Collecting cycler>=0.10 (from matplotlib==3.11.2)
+  Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fonttools>=4.28.2 (from matplotlib==3.11.2)
+  Downloading fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (147 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 147.7/147.7 kB 3.5 MB/s eta 0:00:00
+Collecting kiwisolver>=1.3.1 (from matplotlib==3.11.2)
+  Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+Collecting pyparsing>=3 (from matplotlib==3.11.2)
+  Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+Collecting absl-py>=0.4 (from tensorboard==2.22.0)
+  Downloading absl_py-2.5.1-py3-none-any.whl.metadata (3.3 kB)
+Collecting grpcio<2.0,>=1.74.0 (from tensorboard==2.22.0)
+  Downloading grpcio-1.86.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.8 kB)
+Collecting markdown>=2.6.8 (from tensorboard==2.22.0)
+  Downloading markdown-3.11.4-py3-none-any.whl.metadata (5.1 kB)
+Collecting protobuf<8.0.0,>=6.31.1 (from tensorboard==2.22.0)
+  Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl.metadata (595 bytes)
+Collecting tensorboard-data-server<0.8.0,>=0.7.0 (from tensorboard==2.22.0)
+  Downloading tensorboard_data_server-0.7.2-py3-none-manylinux_2_31_x86_64.whl.metadata (1.1 kB)
+Collecting werkzeug>=1.0.1 (from tensorboard==2.22.0)
+  Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+Collecting charset_normalizer<4,>=2 (from requests==2.34.2)
+  Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 43.3/43.3 kB 18.3 MB/s eta 0:00:00
+Collecting idna<4,>=2.5 (from requests==2.34.2)
+  Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+Collecting urllib3<3,>=1.26 (from requests==2.34.2)
+  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting certifi>=2023.5.7 (from requests==2.34.2)
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting gitdb<5,>=4.0.1 (from GitPython==3.2.1)
+  Downloading gitdb-4.0.12-py3-none-any.whl.metadata (1.2 kB)
+Collecting ipython-pygments-lexers>=1.0.0 (from ipython==9.19.1)
+  Downloading ipython_pygments_lexers-1.2.0-py3-none-any.whl.metadata (1.5 kB)
+Collecting jedi>=0.18.2 (from ipython==9.19.1)
+  Downloading jedi-0.20.1-py2.py3-none-any.whl.metadata (23 kB)
+Collecting matplotlib-inline>=0.1.6 (from ipython==9.19.1)
+  Downloading matplotlib_inline-0.2.2-py3-none-any.whl.metadata (2.4 kB)
+Collecting pexpect>4.6 (from ipython==9.19.1)
+  Downloading pexpect-4.9.0-py2.py3-none-any.whl.metadata (2.5 kB)
+Collecting prompt_toolkit<3.1.0,>=3.0.41 (from ipython==9.19.1)
+  Downloading prompt_toolkit-3.0.53-py3-none-any.whl.metadata (6.4 kB)
+Collecting pygments>=2.14.0 (from ipython==9.19.1)
+  Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting stack_data>=0.6.0 (from ipython==9.19.1)
+  Downloading stack_data-0.6.3-py3-none-any.whl.metadata (18 kB)
+Collecting traitlets>=5.13.0 (from ipython==9.19.1)
+  Downloading traitlets-5.16.1-py3-none-any.whl.metadata (10 kB)
+Collecting pydantic>=2.9.2 (from albumentations==2.0.8)
+  Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 144.0/144.0 kB 17.1 MB/s eta 0:00:00
+Collecting albucore==0.0.24 (from albumentations==2.0.8)
+  Downloading albucore-0.0.24-py3-none-any.whl.metadata (5.3 kB)
+Collecting rich (from onnxsim==0.4.36)
+  Downloading rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+Collecting coloredlogs (from onnxruntime==1.22.0)
+  Downloading coloredlogs-15.0.1-py2.py3-none-any.whl.metadata (12 kB)
+Collecting flatbuffers (from onnxruntime==1.22.0)
+  Downloading flatbuffers-25.12.19-py2.py3-none-any.whl.metadata (1.0 kB)
+Collecting stringzilla>=3.10.4 (from albucore==0.0.24->albumentations==2.0.8)
+  Downloading stringzilla-5.3.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (56 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 56.3/56.3 kB 20.5 MB/s eta 0:00:00
+Collecting simsimd>=5.9.2 (from albucore==0.0.24->albumentations==2.0.8)
+  Downloading simsimd-6.5.16-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (70 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 70.4/70.4 kB 17.3 MB/s eta 0:00:00
+Collecting smmap<6,>=3.0.1 (from gitdb<5,>=4.0.1->GitPython==3.2.1)
+  Downloading smmap-5.0.3-py3-none-any.whl.metadata (4.6 kB)
+Collecting parso<0.9.0,>=0.8.7 (from jedi>=0.18.2->ipython==9.19.1)
+  Downloading parso-0.8.7-py2.py3-none-any.whl.metadata (8.2 kB)
+Collecting ptyprocess>=0.5 (from pexpect>4.6->ipython==9.19.1)
+  Downloading ptyprocess-0.7.0-py2.py3-none-any.whl.metadata (1.3 kB)
+Collecting wcwidth>=0.1.4 (from prompt_toolkit<3.1.0,>=3.0.41->ipython==9.19.1)
+  Downloading wcwidth-0.9.6-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (26 kB)
+Collecting annotated-types>=0.6.0 (from pydantic>=2.9.2->albumentations==2.0.8)
+  Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting pydantic-core==2.50.5 (from pydantic>=2.9.2->albumentations==2.0.8)
+  Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+Collecting typing-inspection>=0.4.4 (from pydantic>=2.9.2->albumentations==2.0.8)
+  Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Collecting tzdata (from python-dateutil>=2.9.0->pandas==3.1.2)
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting executing>=1.2.0 (from stack_data>=0.6.0->ipython==9.19.1)
+  Downloading executing-2.3.0-py3-none-any.whl.metadata (9.1 kB)
+Collecting asttokens>=2.1.0 (from stack_data>=0.6.0->ipython==9.19.1)
+  Downloading asttokens-3.0.2-py3-none-any.whl.metadata (5.7 kB)
+Collecting pure-eval (from stack_data>=0.6.0->ipython==9.19.1)
+  Downloading pure_eval-0.2.4-py3-none-any.whl.metadata (6.4 kB)
+Collecting humanfriendly>=9.1 (from coloredlogs->onnxruntime==1.22.0)
+  Downloading humanfriendly-10.1-py2.py3-none-any.whl.metadata (9.2 kB)
+Collecting markdown-it-py>=2.2.0 (from rich->onnxsim==0.4.36)
+  Downloading markdown_it_py-4.3.0-py3-none-any.whl.metadata (7.9 kB)
+Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich->onnxsim==0.4.36)
+  Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+Downloading pandas-3.1.2-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.4/12.4 MB 13.7 MB/s eta 0:00:00
+Downloading matplotlib-3.11.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (9.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.9/9.9 MB 18.6 MB/s eta 0:00:00
+Downloading seaborn-0.13.2-py3-none-any.whl (294 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 294.9/294.9 kB 17.2 MB/s eta 0:00:00
+Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 11.3 MB/s eta 0:00:00
+Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.2/80.2 kB 3.7 MB/s eta 0:00:00
+Downloading tensorboard-2.22.0-py3-none-any.whl (5.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.6/5.6 MB 12.7 MB/s eta 0:00:00
+Downloading thop-0.1.1.post2209072238-py3-none-any.whl (15 kB)
+Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl (155 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 155.6/155.6 kB 16.3 MB/s eta 0:00:00
+Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (828 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.0/828.0 kB 12.8 MB/s eta 0:00:00
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.1/73.1 kB 15.5 MB/s eta 0:00:00
+Downloading gitpython-3.2.1-py3-none-any.whl (231 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 231.5/231.5 kB 16.1 MB/s eta 0:00:00
+Downloading ipython-9.19.1-py3-none-any.whl (649 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 649.9/649.9 kB 11.7 MB/s eta 0:00:00
+Downloading albumentations-2.0.8-py3-none-any.whl (369 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 369.4/369.4 kB 14.7 MB/s eta 0:00:00
+Downloading pycocotools-2.0.11-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (493 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 493.2/493.2 kB 16.0 MB/s eta 0:00:00
+Downloading opencv_python_headless-5.1.0.95-cp37-abi3-manylinux_2_28_x86_64.whl (63.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 63.7/63.7 MB 13.1 MB/s eta 0:00:00
+Downloading onnx-1.18.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (17.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17.6/17.6 MB 14.4 MB/s eta 0:00:00
+Downloading onnxsim-0.4.36-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 16.2 MB/s eta 0:00:00
+Downloading onnxruntime-1.22.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.4/16.4 MB 14.9 MB/s eta 0:00:00
+Downloading albucore-0.0.24-py3-none-any.whl (15 kB)
+Downloading absl_py-2.5.1-py3-none-any.whl (137 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 137.7/137.7 kB 279.1 MB/s eta 0:00:00
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 kB 661.5 MB/s eta 0:00:00
+Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 263.4/263.4 kB 6.9 MB/s eta 0:00:00
+Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (355 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 355.2/355.2 kB 13.3 MB/s eta 0:00:00
+Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.8/6.8 MB 15.1 MB/s eta 0:00:00
+Downloading gitdb-4.0.12-py3-none-any.whl (62 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.8/62.8 kB 2.0 MB/s eta 0:00:00
+Downloading grpcio-1.86.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (7.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.4/7.4 MB 14.6 MB/s eta 0:00:00
+Downloading idna-3.21-py3-none-any.whl (69 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.8/69.8 kB 2.3 MB/s eta 0:00:00
+Downloading ipython_pygments_lexers-1.2.0-py3-none-any.whl (8.7 kB)
+Downloading jedi-0.20.1-py2.py3-none-any.whl (4.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 15.0 MB/s eta 0:00:00
+Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 13.9 MB/s eta 0:00:00
+Downloading markdown-3.11.4-py3-none-any.whl (119 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 119.6/119.6 kB 529.0 MB/s eta 0:00:00
+Downloading matplotlib_inline-0.2.2-py3-none-any.whl (9.5 kB)
+Downloading pexpect-4.9.0-py2.py3-none-any.whl (63 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 63.8/63.8 kB 587.8 MB/s eta 0:00:00
+Downloading prompt_toolkit-3.0.53-py3-none-any.whl (392 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 392.3/392.3 kB 20.0 MB/s eta 0:00:00
+Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl (343 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 343.2/343.2 kB 715.2 MB/s eta 0:00:00
+Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 494.9/494.9 kB 17.7 MB/s eta 0:00:00
+Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 16.9 MB/s eta 0:00:00
+Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 18.2 MB/s eta 0:00:00
+Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.4/126.4 kB 24.3 MB/s eta 0:00:00
+Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 92.9/92.9 kB 23.6 MB/s eta 0:00:00
+Downloading stack_data-0.6.3-py3-none-any.whl (24 kB)
+Downloading tensorboard_data_server-0.7.2-py3-none-manylinux_2_31_x86_64.whl (6.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.6/6.6 MB 17.8 MB/s eta 0:00:00
+Downloading traitlets-5.16.1-py3-none-any.whl (86 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 86.2/86.2 kB 20.2 MB/s eta 0:00:00
+Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.7/135.7 kB 22.9 MB/s eta 0:00:00
+Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 228.7/228.7 kB 23.4 MB/s eta 0:00:00
+Downloading coloredlogs-15.0.1-py2.py3-none-any.whl (46 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 46.0/46.0 kB 23.7 MB/s eta 0:00:00
+Downloading flatbuffers-25.12.19-py2.py3-none-any.whl (26 kB)
+Downloading rich-15.0.0-py3-none-any.whl (310 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 310.7/310.7 kB 21.5 MB/s eta 0:00:00
+Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Downloading asttokens-3.0.2-py3-none-any.whl (28 kB)
+Downloading executing-2.3.0-py3-none-any.whl (29 kB)
+Downloading humanfriendly-10.1-py2.py3-none-any.whl (86 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 86.9/86.9 kB 24.2 MB/s eta 0:00:00
+Downloading markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 97.0/97.0 kB 28.4 MB/s eta 0:00:00
+Downloading parso-0.8.7-py2.py3-none-any.whl (107 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 107.0/107.0 kB 19.9 MB/s eta 0:00:00
+Downloading ptyprocess-0.7.0-py2.py3-none-any.whl (13 kB)
+Downloading simsimd-6.5.16-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (583 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 583.8/583.8 kB 22.8 MB/s eta 0:00:00
+Downloading smmap-5.0.3-py3-none-any.whl (24 kB)
+Downloading stringzilla-5.3.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.2/4.2 MB 15.2 MB/s eta 0:00:00
+Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Downloading wcwidth-0.9.6-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (827 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 827.3/827.3 kB 18.8 MB/s eta 0:00:00
+Downloading pure_eval-0.2.4-py3-none-any.whl (11 kB)
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 348.2/348.2 kB 17.9 MB/s eta 0:00:00
+Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+Installing collected packages: simsimd, pure-eval, ptyprocess, flatbuffers, werkzeug, wcwidth, urllib3, tzdata, typing-inspection, traitlets, tqdm, tensorboard-data-server, stringzilla, smmap, scipy, PyYAML, pyparsing, pygments, pydantic-core, pycocotools, psutil, protobuf, pexpect, parso, opencv-python-headless, mdurl, markdown, kiwisolver, idna, humanfriendly, grpcio, fonttools, executing, cycle
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+Successfully installed GitPython-3.2.1 PyYAML-6.0.4 absl-py-2.5.1 albucore-0.0.24 albumentations-2.0.8 annotated-types-0.8.0 asttokens-3.0.2 certifi-2026.11.20 charset_normalizer-3.5.3 coloredlogs-15.0.1 contourpy-1.3.3 cycler-0.12.1 executing-2.3.0 flatbuffers-25.12.19 fonttools-4.69.1 gitdb-4.0.12 grpcio-1.86.0 humanfriendly-10.1 idna-3.21 ipython-9.19.1 ipython-pygments-lexers-1.2.0 jedi-0.20.1
+No broken requirements found.
+Step 9/12 : RUN sed -i "s/map_location='cpu')/map_location='cpu', weights_only=False)/" /opt/yolov9/models/experimental.py /opt/yolov9/train_dual.py     && sed -i "s/map_location=torch.device('cpu'))/map_location=torch.device('cpu'), weights_only=False)/" /opt/yolov9/utils/general.py     && grep -n "weights_only" /opt/yolov9/models/experimental.py /opt/yolov9/train_dual.py /opt/yolov9/utils/genera
+/opt/yolov9/models/experimental.py:243:        ckpt = torch.load(attempt_download(w), map_location='cpu', weights_only=False)  # load
+/opt/yolov9/train_dual.py:110:        ckpt = torch.load(weights, map_location='cpu', weights_only=False)  # load checkpoint to CPU to avoid CUDA memory leak
+/opt/yolov9/train_dual.py:506:            d = torch.load(last, map_location='cpu', weights_only=False)['opt']
+/opt/yolov9/utils/general.py:999:    x = torch.load(f, map_location=torch.device('cpu'), weights_only=False)
+Step 10/12 : RUN sed -i 's/np\.trapz(/np.trapezoid(/' /opt/yolov9/utils/metrics.py && grep -n "trapezoid" /opt/yolov9/utils/metrics.py
+113:        ap = np.trapezoid(np.interp(x, mrec, mpre), x)  # integrate
+Step 11/12 : RUN mkdir -p /opt/yolo_config && chmod 777 /opt/yolo_config     && cp "$(python -c 'import matplotlib,os;print(os.path.join(matplotlib.get_data_path(),"fonts/ttf/DejaVuSans.ttf"))')" /opt/yolo_config/Arial.ttf
+Step 12/12 : WORKDIR /opt/yolov9
+Successfully built dccda982334f
+Successfully tagged camaras-ft-yolo:1
+fotogramas: train=20 val=5; cajas por clase COCO (0 person,2 car,15 cat,16 dog): {2: 72, 0: 53}
+train_dual: weights=/pesos/yolov9-s.pt, cfg=models/detect/yolov9-s.yaml, data=/datos/ft_humo.yaml, hyp=hyp.scratch-high.yaml, epochs=1, batch_size=2, imgsz=320, rect=False, resume=False, nosave=False, noval=False, noautoanchor=False, noplots=True, evolve=None, bucket=, cache=None, image_weights=False, device=cpu, multi_scale=False, single_cls=False, optimizer=SGD, sync_bn=False, workers=0, project
+YOLO 🚀 2026-12-6 Python-3.11.18 torch-2.8.0+cpu CPU
+
+hyperparameters: lr0=0.01, lrf=0.01, momentum=0.937, weight_decay=0.0005, warmup_epochs=3.0, warmup_momentum=0.8, warmup_bias_lr=0.1, box=7.5, cls=0.5, cls_pw=1.0, obj=0.7, obj_pw=1.0, dfl=1.5, iou_t=0.2, anchor_t=5.0, fl_gamma=0.0, hsv_h=0.015, hsv_s=0.7, hsv_v=0.4, degrees=0.0, translate=0.1, scale=0.9, shear=0.0, perspective=0.0, flipud=0.0, fliplr=0.5, mosaic=1.0, mixup=0.15, copy_paste=0.3
+ClearML: run 'pip install clearml' to automatically track, visualize and remotely train YOLO 🚀 in ClearML
+Comet: run 'pip install comet_ml' to automatically track and visualize YOLO 🚀 runs in Comet
+TensorBoard: Start with 'tensorboard --logdir /runs', view at http://localhost:6006/
+
+                 from  n    params  module                                  arguments                     
+  0                -1  1       928  models.common.Conv                      [3, 32, 3, 2]                 
+  1                -1  1     18560  models.common.Conv                      [32, 64, 3, 2]                
+  2                -1  1     31104  models.common.ELAN1                     [64, 64, 64, 32]              
+  3                -1  1     73984  models.common.AConv                     [64, 128]                     
+  4                -1  1    258432  models.common.RepNCSPELAN4              [128, 128, 128, 64, 3]        
+  5                -1  1    221568  models.common.AConv                     [128, 192]                    
+  6                -1  1    579648  models.common.RepNCSPELAN4              [192, 192, 192, 96, 3]        
+  7                -1  1    442880  models.common.AConv                     [192, 256]                    
+  8                -1  1   1028864  models.common.RepNCSPELAN4              [256, 256, 256, 128, 3]       
+  9                -1  1    164608  models.common.SPPELAN                   [256, 256, 128]               
+ 10                -1  1         0  torch.nn.modules.upsampling.Upsample    [None, 2, 'nearest']          
+ 11           [-1, 6]  1         0  models.common.Concat                    [1]                           
+ 12                -1  1    628800  models.common.RepNCSPELAN4              [448, 192, 192, 96, 3]        
+ 13                -1  1         0  torch.nn.modules.upsampling.Upsample    [None, 2, 'nearest']          
+ 14           [-1, 4]  1         0  models.common.Concat                    [1]                           
+ 15                -1  1    283008  models.common.RepNCSPELAN4              [320, 128, 128, 64, 3]        
+ 16                -1  1    110784  models.common.AConv                     [128, 96]                     
+ 17          [-1, 12]  1         0  models.common.Concat                    [1]                           
+ 18                -1  1    598080  models.common.RepNCSPELAN4              [288, 192, 192, 96, 3]        
+ 19                -1  1    221440  models.common.AConv                     [192, 128]                    
+ 20           [-1, 9]  1         0  models.common.Concat                    [1]                           
+ 21                -1  1   1061632  models.common.RepNCSPELAN4              [384, 256, 256, 128, 3]       
+ 22                 8  1    164608  models.common.SPPELAN                   [256, 256, 128]               
+ 23                -1  1         0  torch.nn.modules.upsampling.Upsample    [None, 2, 'nearest']          
+ 24           [-1, 6]  1         0  models.common.Concat                    [1]                           
+ 25                -1  1    628800  models.common.RepNCSPELAN4              [448, 192, 192, 96, 3]        
+ 26                -1  1         0  torch.nn.modules.upsampling.Upsample    [None, 2, 'nearest']          
+ 27           [-1, 4]  1         0  models.common.Concat                    [1]                           
+ 28                -1  1    283008  models.common.RepNCSPELAN4              [320, 128, 128, 64, 3]        
+ 29[28, 25, 22, 15, 18, 21]  1   3003776  models.yolo.DualDDetect                 [80, [128, 192, 256, 128, 192, 256]]
+yolov9-s summary: 1219 layers, 9804512 parameters, 9804480 gradients, 39.9 GFLOPs
+
+Transferred 1772/1772 items from /pesos/yolov9-s.pt
+optimizer: SGD(lr=0.01) with parameter groups 291 weight(decay=0.0), 305 weight(decay=0.0005), 303 bias
+albumentations: 1 validation error for InitSchema
+size
+  Field required [type=missing, input_value={'scale': (0.8, 1.0), 'ra...: None, 'strict': False}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/missing
+
+train: Scanning /datos/labels/train...:   0%|          | 0/20 00:00
+train: Scanning /datos/labels/train... 20 images, 0 backgrounds, 0 corrupt: 100%|██████████| 20/20 00:00
+train: New cache created: /datos/labels/train.cache
+
+val: Scanning /datos/labels/val...:   0%|          | 0/5 00:00
+val: Scanning /datos/labels/val... 5 images, 0 backgrounds, 0 corrupt: 100%|██████████| 5/5 00:00
+val: New cache created: /datos/labels/val.cache
+/opt/yolov9/train_dual.py:255: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=amp)
+Image sizes 320 train, 320 val
+Using 0 dataloader workers
+Logging results to /runs/ft_humo
+Starting training for 1 epochs...
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+  0%|          | 0/10 00:00/opt/yolov9/train_dual.py:313: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(amp):
+
+        0/0         0G      2.372       3.95      1.408         34        320:   0%|          | 0/10 00:01
+        0/0         0G      2.372       3.95      1.408         34        320:  10%|█         | 1/10 00:01
+        0/0         0G      2.284      4.829      1.593         37        320:  10%|█         | 1/10 00:02
+        0/0         0G      2.284      4.829      1.593         37        320:  20%|██        | 2/10 00:02
+        0/0         0G      2.271      4.127      1.477         43        320:  20%|██        | 2/10 00:03
+        0/0         0G      2.271      4.127      1.477         43        320:  30%|███       | 3/10 00:03
+        0/0         0G      2.216      3.854      1.518         12        320:  30%|███       | 3/10 00:04
+        0/0         0G      2.216      3.854      1.518         12        320:  40%|████      | 4/10 00:04
+        0/0         0G        2.3      3.795      1.561         28        320:  40%|████      | 4/10 00:05
+        0/0         0G        2.3      3.795      1.561         28        320:  50%|█████     | 5/10 00:05
+        0/0         0G      2.209      3.953       1.53         24        320:  50%|█████     | 5/10 00:06
+        0/0         0G      2.209      3.953       1.53         24        320:  60%|██████    | 6/10 00:06
+        0/0         0G      2.157      3.953      1.549         28        320:  60%|██████    | 6/10 00:07
+        0/0         0G      2.157      3.953      1.549         28        320:  70%|███████   | 7/10 00:07
+        0/0         0G          2      3.699      1.497          8        320:  70%|███████   | 7/10 00:07
+        0/0         0G          2      3.699      1.497          8        320:  80%|████████  | 8/10 00:07
+        0/0         0G      1.919      3.612      1.475         17        320:  80%|████████  | 8/10 00:08
+        0/0         0G      1.919      3.612      1.475         17        320:  90%|█████████ | 9/10 00:08
+        0/0         0G      1.913      3.571      1.434         21        320:  90%|█████████ | 9/10 00:09
+        0/0         0G      1.913      3.571      1.434         21        320: 100%|██████████| 10/10 00:09
+        0/0         0G      1.913      3.571      1.434         21        320: 100%|██████████| 10/10 00:09
+
+                   all          5         26      0.692          1      0.881      0.663
+
+1 epochs completed in 0.003 hours.
+Optimizer stripped from /runs/ft_humo/weights/last.pt, 20.4MB
+Optimizer stripped from /runs/ft_humo/weights/best.pt, 20.4MB
+
+Validating /runs/ft_humo/weights/best.pt...
+Fusing layers... 
+yolov9-s summary: 658 layers, 9659168 parameters, 0 gradients, 39.1 GFLOPs
+
+                   all          5         26      0.692          1      0.881      0.663
+                person          5         10      0.711          1      0.871      0.565
+                   car          5         16      0.673          1      0.891       0.76
+Results saved to /runs/ft_humo
+tiempo de entrenamiento: 19 s
+RAM pico (docker stats): 1028 MiB
+--- results.csv ---
+               epoch,      train/box_loss,      train/cls_loss,      train/dfl_loss,   metrics/precision,      metrics/recall,     metrics/mAP_0.5,metrics/mAP_0.5:0.95,        val/box_loss,        val/cls_loss,        val/dfl_loss,               x/lr0,               x/lr1,               x/lr2
+                   0,              1.9132,              3.5714,              1.4339,             0.69189,                   1,              0.8812,             0.66262,                   0,                   0,                   0,              0.0919,              0.0009,              0.0009
+Overriding model.yaml anchors with anchors=3
+
+                 from  n    params  module                                  arguments                     
+  0                -1  1       928  models.common.Conv                      [3, 32, 3, 2]                 
+  1                -1  1     18560  models.common.Conv                      [32, 64, 3, 2]                
+  2                -1  1     31104  models.common.ELAN1                     [64, 64, 64, 32]              
+  3                -1  1     73984  models.common.AConv                     [64, 128]                     
+  4                -1  1    258432  models.common.RepNCSPELAN4              [128, 128, 128, 64, 3]        
+  5                -1  1    221568  models.common.AConv                     [128, 192]                    
+  6                -1  1    579648  models.common.RepNCSPELAN4              [192, 192, 192, 96, 3]        
+  7                -1  1    442880  models.common.AConv                     [192, 256]                    
+  8                -1  1   1028864  models.common.RepNCSPELAN4              [256, 256, 256, 128, 3]       
+  9                -1  1    164608  models.common.SPPELAN                   [256, 256, 128]               
+ 10                -1  1         0  torch.nn.modules.upsampling.Upsample    [None, 2, 'nearest']          
+ 11           [-1, 6]  1         0  models.common.Concat                    [1]                           
+ 12                -1  1    628800  models.common.RepNCSPELAN4              [448, 192, 192, 96, 3]        
+ 13                -1  1         0  torch.nn.modules.upsampling.Upsample    [None, 2, 'nearest']          
+ 14           [-1, 4]  1         0  models.common.Concat                    [1]                           
+ 15                -1  1    283008  models.common.RepNCSPELAN4              [320, 128, 128, 64, 3]        
+ 16                -1  1    110784  models.common.AConv                     [128, 96]                     
+ 17          [-1, 12]  1         0  models.common.Concat                    [1]                           
+ 18                -1  1    598080  models.common.RepNCSPELAN4              [288, 192, 192, 96, 3]        
+ 19                -1  1    221440  models.common.AConv                     [192, 128]                    
+ 20           [-1, 9]  1         0  models.common.Concat                    [1]                           
+ 21                -1  1   1061632  models.common.RepNCSPELAN4              [384, 256, 256, 128, 3]       
+ 22      [15, 18, 21]  1   1501888  models.yolo.DDetect                     [80, [128, 192, 256]]         
+gelan-s summary: 920 layers, 7226208 parameters, 7226192 gradients, 27.0 GFLOPs
+
+reparametrización: 1339 tensores copiados, sin claves huérfanas
+export: data=data/coco.yaml, weights=['/tmp/trabajo/yolov9-s-ft-humo.pt'], imgsz=[320], batch_size=1, device=cpu, half=False, inplace=False, keras=False, optimize=False, int8=False, dynamic=False, simplify=True, opset=12, verbose=False, workspace=4, nms=False, agnostic_nms=False, topk_per_class=100, topk_all=100, iou_thres=0.45, conf_thres=0.25, include=['onnx']
+YOLO 🚀 2026-12-6 Python-3.11.18 torch-2.8.0+cpu CPU
+
+Fusing layers... 
+gelan-s summary: 489 layers, 7105888 parameters, 34224 gradients, 26.4 GFLOPs
+
+PyTorch: starting from /tmp/trabajo/yolov9-s-ft-humo.pt with output shape (1, 84, 2100) (14.4 MB)
+
+ONNX: starting export with onnx 1.18.0...
+/opt/yolov9/export.py:105: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter will be the default. To switch now, set dynamo=True in torch.onnx.export. This new exporter supports features like exporting LLMs with DynamicCache. We encourage you to try it and share feedback to help improve the experience. Lear
+  torch.onnx.export(
+requirements: YOLO requirement "onnx-simplifier>=0.4.1" not found, attempting AutoUpdate...
+WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x7f9943df7510>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/onnx-simplifier/
+WARNING: Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x7f9942504850>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/onnx-simplifier/
+WARNING: Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x7f9942505210>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/onnx-simplifier/
+WARNING: Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x7f9942505c50>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/onnx-simplifier/
+WARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x7f99425065d0>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/onnx-simplifier/
+ERROR: Could not find a version that satisfies the requirement onnx-simplifier>=0.4.1 (from versions: none)
+ERROR: No matching distribution found for onnx-simplifier>=0.4.1
+requirements: ❌ Command 'pip install "onnx-simplifier>=0.4.1"  ' returned non-zero exit status 1.
+ONNX: simplifying with onnx-simplifier 0.4.36...
+ONNX: export success ✅ 9.1s, saved as /tmp/trabajo/yolov9-s-ft-humo.onnx (27.3 MB)
+
+Export complete (9.7s)
+Results saved to /tmp/trabajo
+Detect:          python detect.py --weights /tmp/trabajo/yolov9-s-ft-humo.onnx 
+Validate:        python val.py --weights /tmp/trabajo/yolov9-s-ft-humo.onnx 
+PyTorch Hub:     model = torch.hub.load('ultralytics/yolov5', 'custom', '/tmp/trabajo/yolov9-s-ft-humo.onnx')  
+Visualize:       https://netron.app
+entrada: images [1, 3, 320, 320] tensor(float)
+salida: output0 [1, 84, 2100] tensor(float)
+forma de salida real: (1, 84, 2100)
+fotograma 0: max conf person=0.788, candidatos>0.5: 13
+fotograma 1: max conf person=0.763, candidatos>0.5: 15
+fotograma 2: max conf person=0.751, candidatos>0.5: 16
+fotograma 3: max conf person=0.687, candidatos>0.5: 6
+fotograma 4: max conf person=0.677, candidatos>0.5: 9
+HUMO OK (max person=0.788)
+clip_f00062.jpg: person: max=0.670 (>0.5: 13 candidatos); car: max=0.769 (>0.5: 20 candidatos); cat: max=0.000 (>0.5: 0 candidatos); dog: max=0.000 (>0.5: 0 candidatos)
+clip_f00131.jpg: person: max=0.779 (>0.5: 13 candidatos); car: max=0.809 (>0.5: 29 candidatos); cat: max=0.000 (>0.5: 0 candidatos); dog: max=0.000 (>0.5: 0 candidatos)
+clip_f00200.jpg: person: max=0.772 (>0.5: 9 candidatos); car: max=0.890 (>0.5: 38 candidatos); cat: max=0.000 (>0.5: 0 candidatos); dog: max=0.000 (>0.5: 0 candidatos)
+sha256 onnx ajustado: a70d97be2c8fd0210a394c87f3b6680af6eb22dd5cdf0047297167c931af9524
+tiempo total: 188 s
+bash pruebas/evaluacion/ft_humo.sh  0,20s user 0,08s system 0% cpu 3:07,83 total
+
+# results.csv
+ epoch, train/box_loss, train/cls_loss, train/dfl_loss, metrics/precision, metrics/recall, metrics/mAP_0.5,metrics/mAP_0.5:0.95, val/box_loss, val/cls_loss, val/dfl_loss, x/lr0, x/lr1, x/lr2
+ 0, 1.9132, 3.5714, 1.4339, 0.69189, 1, 0.8812, 0.66262, 0, 0, 0, 0.0919, 0.0009, 0.0009
+# dataset
+train: 20 imágenes; val: 5
+# sha256
+e232b9c0423ff04608d973e684f8ee808f933e6b7fc052787efb30e43b8acac5  <raiz>/cache/pesos/yolov9-s.pt
+a70d97be2c8fd0210a394c87f3b6680af6eb22dd5cdf0047297167c931af9524  <raiz>/cache/modelos/yolov9-s-ft-humo-320.onnx
+3fa3c072afc1225b91208c03de0eadbcf2e09c5c0fca82a57840cd164658cb4b  <raiz>/cache/modelos/yolov9-s-320.onnx
