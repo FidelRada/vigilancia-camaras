@@ -1,0 +1,131 @@
+# DESFASE +3 min (180 s). Nota: en esta corrida inicial los accesos de ESC-34 (fecha de hoy) dieron 0 nuevos porque ya existia esa fecha/camara (supresion del conector, defecto del guion); los accesos de +3 min se midieron despues con ESC-34N (abajo).
+=== desfase 180 s (p3) 2026-12-06T09:25:42-04:00 ===
+oficina: 13:25:42.870014380  camaras: 13:25:43.095543236
+tras ajuste: oficina 13:25:43  camaras 13:28:43
+System clock synchronized: no
+              NTP service: inactive
+--- revisa_reloj.sh (aviso de arranque, comparacion con cabecera Date de Odoo)
+AVISO RELOJ: esta computadora difiere 180 s de la oficina (limite 2 s). Activa NTP en ambas (timedatectl set-ntp true): afecta la clave de idempotencia y los plazos.
+--- reinicio del conector y lineas de su log de arranque (reloj/aviso/error/ssl)
+(fin log)
+{'cola': 0, 'fallidos': 0, 'entregados': 791, 'reintentos': 12, 'incidencias_emitidas': 254, 'mensajes': 13917} acc 212 alertas []
+previo: incidencias=254 accesos=212
+inyecta ESC-24 (fecha 2040-06-19) y ESC-34 (fecha 2026-12-06, tiempos del reloj de camaras)
+{"ejecucion": "ESC-24-1796563748366", "duracion_s": 56.8, "origen": "simulador"}
+{"ejecucion": "ESC-34-1796563748708", "duracion_s": 36, "origen": "simulador"}
++10 s {'cola': 1, 'fallidos': 0, 'entregados': 841, 'reintentos': 12, 'incidencias_emitidas': 281, 'mensajes': 14060} acc 212 alertas [] en_odoo=28
++20 s {'cola': 3, 'fallidos': 0, 'entregados': 963, 'reintentos': 12, 'incidencias_emitidas': 335, 'mensajes': 14275} acc 212 alertas [] en_odoo=81
++30 s {'cola': 0, 'fallidos': 0, 'entregados': 1092, 'reintentos': 12, 'incidencias_emitidas': 388, 'mensajes': 14490} acc 212 alertas [] en_odoo=134
++40 s {'cola': 3, 'fallidos': 0, 'entregados': 1208, 'reintentos': 12, 'incidencias_emitidas': 442, 'mensajes': 14710} acc 212 alertas [] en_odoo=188
++50 s {'cola': 2, 'fallidos': 0, 'entregados': 1325, 'reintentos': 12, 'incidencias_emitidas': 495, 'mensajes': 14903} acc 212 alertas [] en_odoo=242
++60 s {'cola': 0, 'fallidos': 0, 'entregados': 1359, 'reintentos': 12, 'incidencias_emitidas': 504, 'mensajes': 14931} acc 212 alertas [] en_odoo=250
++70 s {'cola': 0, 'fallidos': 0, 'entregados': 1359, 'reintentos': 12, 'incidencias_emitidas': 504, 'mensajes': 14931} acc 212 alertas [] en_odoo=250
++80 s {'cola': 0, 'fallidos': 0, 'entregados': 1359, 'reintentos': 12, 'incidencias_emitidas': 504, 'mensajes': 14931} acc 212 alertas [] en_odoo=250
+incidencias: distintas=250 filas=250 dup=0
+accesos nuevos=0 claves distintas=0
+212|cam1|salida|2026-12-06 13:24:37|13:24:37|1
+211|cam1|entrada|2026-12-06 13:24:07|13:24:07|1
+210|cam1|salida|2026-12-06 13:17:16.630006|13:17:27|11
+209|cam1|salida|2026-12-06 13:17:13.230167|13:17:24|11
+incidencias nuevas (hora de Odoo): create_date min/max, detectado_en min, vencimiento min:
+2026-12-06 13:26:14.09297|2026-12-06 13:27:04.072288|2040-06-20 03:00:05|2026-12-07 13:26:14
+alertas conector: alertas []
+log Odoo (6 min, filtro ajust/fecha/reloj/warn): 2026-12-06 13:24:07,579 11 WARNING condo_dist odoo.addons.condo_incidencias.models.acceso_consentimiento: condo acceso: fecha_hora 2026-12-06 14:00:03 en el futuro (ahora 2026-12-06 13:24:07); se ajusta a la hora del servidor 
+2026-12-06 13:24:37,632 12 WARNING condo_dist odoo.addons.condo_incidencias.models.acceso_consentimiento: condo acceso: fecha_hora 2026-12-06 14:00:33 en el futuro (ahora 2026-12-06 13:24:37); se ajusta a la hora del servidor 
+
+## Accesos a +3 min (ESC-34N: hora de los eventos = reloj de camaras, +4 s; dos corridas)
+accesos 211/212 (13:24, base sin desfase, de una prueba previa en el mismo reloj sincronizado: entrada y salida, ajustadas a la hora de Odoo por la hora fija del escenario)
+213|entrada|fecha_hora 2026-12-06 13:31:07|creado 13:28:15|dif -171 s   (camaras adelantada 3 min: se acepta tal cual, queda 171 s en el futuro respecto a Odoo)
+214|salida |fecha_hora 2026-12-06 13:31:37|creado 13:28:45|dif -171 s
+215|entrada|fecha_hora 2026-12-06 13:32:07|creado 13:29:15|dif -171 s   (2.a corrida, mismas condiciones)
+216|salida |fecha_hora 2026-12-06 13:32:37|creado 13:29:45|dif -171 s
+Odoo no emitio aviso para estos 4 (tolerancia 5 min).
+
+# NTP tras +3 min
++3 s dif_camaras-oficina=-0.06 sync=yes
+
+# DESFASE +10 min (600 s). Nota: en esta corrida se inyectaron a la vez ESC-24 (frame_time 2040) y ESC-34N (2026): el reloj del conector salta entre ambas fechas y expiro los objetos de acceso (0 accesos, defecto del guion). Accesos medidos aparte, abajo.
+=== desfase 600 s (p10) 2026-12-06T09:30:00-04:00 ===
+oficina: 13:30:00.651737226  camaras: 13:30:00.829332608
+tras ajuste: oficina 13:30:01  camaras 13:40:01
+System clock synchronized: no
+              NTP service: inactive
+--- revisa_reloj.sh (aviso de arranque, comparacion con cabecera Date de Odoo)
+AVISO RELOJ: esta computadora difiere 600 s de la oficina (limite 2 s). Activa NTP en ambas (timedatectl set-ntp true): afecta la clave de idempotencia y los plazos.
+--- reinicio del conector y lineas de su log de arranque (reloj/aviso/error/ssl)
+(fin log)
+{'cola': 0, 'fallidos': 0, 'entregados': 1363, 'reintentos': 12, 'incidencias_emitidas': 504, 'mensajes': 14959} acc 216 alertas []
+previo: incidencias=504 accesos=216
+inyecta ESC-24 (fecha 2040-06-24) y ESC-34N (accesos con hora del reloj de camaras: 2026-12-06 09:40:29 La Paz)
+{"ejecucion": "ESC-24-1796564426342", "duracion_s": 56.8, "origen": "simulador"}
+{"ejecucion": "ESC-34N-1796564426688", "duracion_s": 36, "origen": "simulador"}
++10 s {'cola': 2, 'fallidos': 0, 'entregados': 1414, 'reintentos': 12, 'incidencias_emitidas': 532, 'mensajes': 15104} acc 216 alertas [] en_odoo=28
++20 s {'cola': 1, 'fallidos': 0, 'entregados': 1537, 'reintentos': 12, 'incidencias_emitidas': 585, 'mensajes': 15318} acc 216 alertas [] en_odoo=81
++30 s {'cola': 0, 'fallidos': 0, 'entregados': 1664, 'reintentos': 12, 'incidencias_emitidas': 638, 'mensajes': 15532} acc 216 alertas [] en_odoo=134
++40 s {'cola': 2, 'fallidos': 0, 'entregados': 1781, 'reintentos': 12, 'incidencias_emitidas': 692, 'mensajes': 15752} acc 216 alertas [] en_odoo=189
++50 s {'cola': 2, 'fallidos': 0, 'entregados': 1897, 'reintentos': 12, 'incidencias_emitidas': 745, 'mensajes': 15945} acc 216 alertas [] en_odoo=242
++60 s {'cola': 0, 'fallidos': 0, 'entregados': 1931, 'reintentos': 12, 'incidencias_emitidas': 754, 'mensajes': 15973} acc 216 alertas [] en_odoo=250
++70 s {'cola': 0, 'fallidos': 0, 'entregados': 1931, 'reintentos': 12, 'incidencias_emitidas': 754, 'mensajes': 15973} acc 216 alertas [] en_odoo=250
++80 s {'cola': 0, 'fallidos': 0, 'entregados': 1931, 'reintentos': 12, 'incidencias_emitidas': 754, 'mensajes': 15973} acc 216 alertas [] en_odoo=250
+incidencias: distintas=250 filas=250 dup=0
+accesos nuevos=0 claves distintas=0
+216|cam1|salida|2026-12-06 13:32:37|13:29:45|-171
+215|cam1|entrada|2026-12-06 13:32:07|13:29:15|-171
+214|cam1|salida|2026-12-06 13:31:37|13:28:45|-171
+213|cam1|entrada|2026-12-06 13:31:07|13:28:15|-171
+incidencias nuevas (hora de Odoo): create_date min/max, detectado_en min, vencimiento min:
+2026-12-06 13:30:31.709161|2026-12-06 13:31:21.563942|2040-06-25 03:00:05|2026-12-07 13:30:31
+alertas conector: alertas []
+log Odoo (6 min, filtro ajust/fecha/reloj/warn): 
+
+## Accesos a +10 min (ESC-34N, repetido solo)
+camaras 13:42:17 oficina 13:32:17
+ESC-34N 2026-12-06 09:42:21
+{"ejecucion": "ESC-34N-1796564537766", "duracion_s": 36, "origen": "simulador"}
+{'cola': 0, 'fallidos': 0, 'entregados': 1933, 'reintentos': 12, 'incidencias_emitidas': 754, 'mensajes': 15987} acc 218 alertas []
+215|entrada|2026-12-06 13:32:07|13:29:15|-171
+216|salida|2026-12-06 13:32:37|13:29:45|-171
+217|entrada|2026-12-06 13:32:31|13:32:31|1
+218|salida|2026-12-06 13:33:01|13:33:01|1
+accesos nuevos=2
+2026-12-06 13:32:31,620 12 WARNING condo_dist odoo.addons.condo_incidencias.models.acceso_consentimiento: condo acceso: fecha_hora 2026-12-06 13:42:24 en el futuro (ahora 2026-12-06 13:32:31); se ajusta a la hora del servidor 
+2026-12-06 13:32:31,624 12 INFO condo_dist werkzeug: 192.168.77.20 - - [06/Dec/2026 13:32:31] "POST /json/2/condo.registro_acceso/recibir_acceso HTTP/1.1" 200 - 6 0.002 0.008
+2026-12-06 13:33:01,680 12 WARNING condo_dist odoo.addons.condo_incidencias.models.acceso_consentimiento: condo acceso: fecha_hora 2026-12-06 13:42:54 en el futuro (ahora 2026-12-06 13:33:01); se ajusta a la hora del servidor 
+2026-12-06 13:33:01,685 12 INFO condo_dist werkzeug: 192.168.77.20 - - [06/Dec/2026 13:33:01] "POST /json/2/condo.registro_acceso/recibir_acceso HTTP/1.1" 200 - 6 0.001 0.009
+
+# NTP tras +10 min
++2 s dif_camaras-oficina=-0.12 sync=yes
+
+# DESFASE -10 min (-600 s). El guion se corto por timeout propio tras inyectar ESC-24; el anfitrion se SUSPENDIO (KDE powerdevil, 09:35:30 hora local, ~20 min) durante la entrega: 231 incidencias entregadas en 1 min, 19 al reanudarse. Artefacto del anfitrion, no del sistema.
+=== desfase -600 s (m10) 2026-12-06T09:33:16-04:00 ===
+oficina: 13:33:16.782740432  camaras: 13:33:16.923158488
+tras ajuste: oficina 13:33:17  camaras 13:23:17
+System clock synchronized: no
+              NTP service: inactive
+--- revisa_reloj.sh (aviso de arranque, comparacion con cabecera Date de Odoo)
+AVISO RELOJ: esta computadora difiere -600 s de la oficina (limite 2 s). Activa NTP en ambas (timedatectl set-ntp true): afecta la clave de idempotencia y los plazos.
+--- reinicio del conector y lineas de su log de arranque (reloj/aviso/error/ssl)
+(fin log)
+{'cola': 0, 'fallidos': 0, 'entregados': 1933, 'reintentos': 12, 'incidencias_emitidas': 754, 'mensajes': 15987} acc 218 alertas []
+previo: incidencias=754 accesos=218 camaras=13:23:42 oficina=13:33:42
+FASE ACCESOS: ESC-34N con hora del reloj de camaras (2026-12-06 09:23:46 La Paz)
+{"ejecucion": "ESC-34N-1796563422615", "duracion_s": 36, "origen": "simulador"}
+{'cola': 0, 'fallidos': 0, 'entregados': 1935, 'reintentos': 12, 'incidencias_emitidas': 754, 'mensajes': 16001} acc 220 alertas []
+accesos nuevos=2 claves distintas=2
+220|salida|2026-12-06 13:24:19|13:34:26|608
+219|entrada|2026-12-06 13:23:49|13:33:56|608
+log Odoo (ajustes de fecha): 2026-12-06 13:32:31,620 12 WARNING condo_dist odoo.addons.condo_incidencias.models.acceso_consentimiento: condo acceso: fecha_hora 2026-12-06 13:42:24 en el futuro (ahora 2026-12-06 13:32:31); se ajusta a la hora del servidor 
+2026-12-06 13:33:01,680 12 WARNING condo_dist odoo.addons.condo_incidencias.models.acceso_consentimiento: condo acceso: fecha_hora 2026-12-06 13:42:54 en el futuro (ahora 2026-12-06 13:33:01); se ajusta a la hora del servidor 
+FASE INCIDENCIAS: ESC-24 (fecha 2040-06-28, 250 objetos)
+{"ejecucion": "ESC-24-1796563479141", "duracion_s": 56.8, "origen": "simulador"}
++10 s {'cola': 0, 'fallidos': 0, 'entregados': 1984, 'reintentos': 12, 'incidencias_emitidas': 780, 'mensajes': 16133} acc 220 alertas [] en_odoo=27
+
+## Cierre -10 min (despues de la suspension del anfitrion)
+{'cola': 0, 'fallidos': 0, 'entregados': 2512, 'reintentos': 14, 'incidencias_emitidas': 1004, 'mensajes': 17026} acc 220 alertas []
+incidencias: distintas=250 filas=250 dup=0
+2026-12-06 13:34:44.621887|2026-12-06 13:55:57.848449|2040-06-29 03:00:05|2026-12-07 13:34:44
+reloj camaras 13:47:05  oficina 13:57:05
+conector log (errores tls/cert): 0
+
+# NTP tras -10 min
++3 s dif_camaras-oficina=-0.25 sync=yes

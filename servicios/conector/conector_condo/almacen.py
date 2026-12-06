@@ -16,7 +16,7 @@ CREATE TABLE IF NOT EXISTS cola(seq INTEGER PRIMARY KEY AUTOINCREMENT, modelo TE
   cuerpo TEXT NOT NULL, foto_de TEXT, intentos INTEGER DEFAULT 0, proximo REAL DEFAULT 0, creado REAL,
   t0 REAL, t1 REAL, t2 REAL);
 CREATE TABLE IF NOT EXISTS fallidos(seq INTEGER PRIMARY KEY, modelo TEXT, metodo TEXT, tipo TEXT, clave TEXT, cuerpo TEXT,
-  motivo TEXT, codigo INTEGER, intentos INTEGER, fallido_en REAL);
+  motivo TEXT, codigo INTEGER, intentos INTEGER, fallido_en REAL, foto_de TEXT);
 CREATE TABLE IF NOT EXISTS rechazados(id INTEGER PRIMARY KEY AUTOINCREMENT, ts REAL, motivo TEXT, tema TEXT, payload TEXT);
 CREATE TABLE IF NOT EXISTS contadores(nombre TEXT PRIMARY KEY, valor INTEGER NOT NULL DEFAULT 0);
 CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY, v TEXT);
@@ -38,7 +38,14 @@ class Almacen:
         self.ruta = ruta
         self._local = threading.local()
         self.con.executescript(ESQUEMA)
+        self._migra_fallidos()
         self._migra_libro()
+
+    def _migra_fallidos(self):
+        """Bases creadas antes de conservar la foto: agrega `fallidos.foto_de` (idempotente)."""
+        cols = [r["name"] for r in self.con.execute("PRAGMA table_info(fallidos)")]
+        if "foto_de" not in cols:
+            self.con.execute("ALTER TABLE fallidos ADD COLUMN foto_de TEXT")
 
     def _migra_libro(self):
         """T3.7: copia las filas de `libro_borrados` (v1, insuficiente para restaurar) a `libro_borrados_v2` sin perder ni duplicar
