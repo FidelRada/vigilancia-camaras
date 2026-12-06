@@ -1,6 +1,6 @@
 # Ajuste fino (fine-tuning) de YOLOv9-t para las cámaras del condominio
 
-Estado: **guía de diseño**. Nada de lo que sigue se ha ejecutado en este repo. Los comandos son *ilustrativos, por verificar*. Las cifras de datos son órdenes de magnitud con cautela, no resultados.
+Estado: **guía de diseño + prueba de humo ejecutada el 2026-12-06** (ver `evidencia_D4/fine_tuning_humo.md`; script `pruebas/evaluacion/ft_humo.sh`, imagen `scripts/ft_yolo/`). La prueba demuestra que la cadena técnica funciona (datos → entrenamiento 1 época en CPU → reparametrización → ONNX 320), **no** que el modelo mejore. Lo demás (ajuste real, medición con video propio) sigue sin ejecutarse: los comandos de las secciones 5 y 6 son *ilustrativos*, salvo lo confirmado por la prueba (marcas «verificado en la prueba de humo» abajo). Las cifras de datos son órdenes de magnitud con cautela, no resultados.
 
 Contexto: el MVP pasa de SSDLite a **YOLOv9-t 320 exportado a ONNX**, servido por Frigate 0.18.2 con OpenVINO en una iGPU Intel (sin CUDA). `scripts/exporta_yolo.sh <tamaño>` (existe en la rama; su exportación ya se ejecutó, el fine-tuning no) hace la exportación en una imagen Docker con el repo `WongKinYiu/yolov9` en un commit fijo. `MODELO_YOLO=yolov9-<t|s|m|c|e>-320` elige el modelo y su hash va en `devsecops/entorno/modelos.lock`. Las normas del conector (`servicios/conector/config/reglas.yaml`) usan solo `person`, `car`, `dog` y `cat` (`etiquetas_validas`), con el labelmap COCO-80 de Frigate (`/labelmap/coco-80.txt`, que además mapea `bus` y `truck` a `car`).
 
@@ -76,6 +76,7 @@ Una idea para ahorrar horas: **preetiquetar con el modelo base** y corregir a ma
 Todo **por verificar** con la prueba de humo (sección 7).
 
 - YOLOv9 se entrena con `train_dual.py` desde pesos **no convertidos** (`yolov9-t.pt`), que conservan la rama auxiliar. Después hay que **reparametrizar** (quitar la rama auxiliar y fusionar) antes de exportar. Los `*-converted.pt` son **solo de inferencia**: no sirven para continuar el entrenamiento.
+- **Verificado en la prueba de humo (2026-12-06):** la release v0.1 trae `yolov9-s.pt` sin convertir (sí entrena con `train_dual.py`); no se comprobó `yolov9-t.pt` sin convertir (la prueba usó `s`). Con torch 2.8 y numpy 2 hubo que parchear el repo en la imagen (`weights_only=False`, `np.trapz` → `np.trapezoid`) y dar una fuente local (Arial.ttf) para entrenar sin red; todo está en `scripts/ft_yolo/Dockerfile`. La reparametrización se hizo con el equivalente en script de `tools/reparameterization.ipynb` (`scripts/ft_yolo/reparametriza.py`, `yolov9-s.yaml` → `gelan-s.yaml`).
 - **POR VERIFICAR:** si la release oficial no trae pesos sin convertir para el tamaño `t`, la vía alternativa es `train.py` con `models/detect/gelan-t.yaml` (arquitectura GELAN, sin rama auxiliar), partiendo de otros pesos o desde cero. No se afirma que esto funcione ni qué pesos existen hasta que la prueba de humo lo compruebe.
 
 Comandos de ejemplo (**ilustrativos, por verificar**; se ejecutan dentro de la imagen de exportación, no en el anfitrión):
@@ -111,7 +112,9 @@ Recursos: en la laptop (solo CPU) el entrenamiento tarda **de horas a días** se
 5. **Comparar** con `pruebas/evaluacion/compara_modelos.sh`. **Por verificar:** ese script no está en `pruebas/evaluacion/` hoy (solo `reglas_accesos.py`, `repro_b190.py`, `verdad_terreno.json`); si no llega, la comparación se hace como en la sección 8.
 6. Si se usa la opción B (`nc=4`), cambiar también `labelmap_path` en `servicios/frigate/config.yml`.
 
-## 7. Prueba de humo `ft_humo.sh` (diseño; NO ejecutar sin OK)
+## 7. Prueba de humo `ft_humo.sh` (diseño original; ejecutada el 2026-12-06 con variantes, ver `evidencia_D4/fine_tuning_humo.md`)
+
+Variantes respecto al diseño de abajo: se usó `yolov9-s` (no hay `yolov9-t.pt` sin convertir probado), 25 fotogramas (20 train / 5 val, val = cada 5.º fotograma), lote 2, `--workers 0`, 6 GB y 6 CPU.
 
 Objetivo: comprobar que **la cadena técnica funciona de punta a punta** (datos → entrenamiento → reparametrización → ONNX). **No demuestra ninguna mejora**: con 1 época, unas 20 imágenes y pseudo-etiquetas del propio modelo base, no hay nada que mejorar; cualquier cambio en la métrica es ruido. No debe citarse como resultado de calidad.
 
@@ -146,7 +149,7 @@ Flujo, en línea con la Tabla de evaluación de la monografía (por verificar la
 
 ## 9. Límites
 
-- Nada de esto se ha ejecutado ni medido; no hay cifras de mejora.
+- Solo se ejecutó la prueba de humo (sección 7); no hay ajuste real ni medición con video propio, y no hay cifras de mejora.
 - El ajuste puede **empeorar** otros casos (olvido, sobreajuste a pocas cámaras); por eso se mide en `test` separado por secuencia.
 - Las pseudo-etiquetas no aportan información nueva.
 - A 320 px los objetos pequeños (gatos, perros lejanos) pueden seguir perdiéndose independientemente del ajuste; subir la resolución afecta la carga de la iGPU (no medido).
