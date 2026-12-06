@@ -5,6 +5,10 @@ Proyecto Compose `condo_cam`. Contenedores: `condo_cam_mediamtx`, `condo_cam_cam
 Origen: copia sin historial de `Final/mvp2` (commit `c0b117f`). La otra mitad del sistema es el repo hermano `oficina`; el mapa y el orden de arranque están en `../README.md`.
 Cualquier cifra es «de una laptop; no extrapolable al servidor del condominio».
 
+
+## Estado (2026-12-06)
+Fases D0 a D5 hechas: separación, enlace HTTPS, pruebas D2 y D3 en una laptop, prueba D4 en tres VM (sin equipos físicos, sin GPU, sin cámara real; datos sintéticos, no extrapolables), pipeline DevSecOps y CI en GitHub Actions. Producción es `main`: exige PR y la aprobación humana en el entorno «produccion» (usada por primera vez en el PR n.º 2). El CD es manual con `devsecops/despliega.sh` y `rollback.sh`. Ver `LIMITES.md`, `RAMAS.md` y `evidencia_D4/`.
+
 ```
 Webcam/clip -> Frigate -> MQTT -> Conector (cola) ==(1) HTTPS + clave API del bot==> proxy de la oficina -> Odoo
 Odoo (pide el video) ==(2) HTTPS + token del clip==> condo_cam_proxy (solo GET /clip/<id>) -> conector:8000

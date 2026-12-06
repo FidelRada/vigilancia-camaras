@@ -6,3 +6,5 @@
 # Se regenera con scripts/exporta_yolo.sh; el .onnx no se versiona (cache/).
 yolov9-t-320 onnx_sha256=ef9bf7427ad578126bf10e2b18adbf64de2545576de0649edb02eaf2723af374 pt_sha256=61e080e964e65e32b884477c5e6344c607c7e02103d64649de810edaeb869803 origen=https://github.com/WongKinYiu/yolov9/releases/download/v0.1/yolov9-t-converted.pt commit_yolov9=5b1ea9a8b3f0ffe4fe0e203ec6232d788bb3fcff
 yolov9-s-320 onnx_sha256=3fa3c072afc1225b91208c03de0eadbcf2e09c5c0fca82a57840cd164658cb4b pt_sha256=09bf9ca4adef37944f4406455b5b81b451c1e67307916e4702da68cda4d3e46d origen=https://github.com/WongKinYiu/yolov9/releases/download/v0.1/yolov9-s-converted.pt commit_yolov9=5b1ea9a8b3f0ffe4fe0e203ec6232d788bb3fcff
+# Pesos SIN convertir para ENTRENAR (prueba de humo de fine-tuning, docs/FINE_TUNING_YOLO.md); NO es un modelo de despliegue: no hay onnx_sha256 ni se admite en MODELO_YOLO.
+yolov9-s-entrenable pt_sha256=e232b9c0423ff04608d973e684f8ee808f933e6b7fc052787efb30e43b8acac5 origen=https://github.com/WongKinYiu/yolov9/releases/download/v0.1/yolov9-s.pt commit_yolov9=5b1ea9a8b3f0ffe4fe0e203ec6232d788bb3fcff

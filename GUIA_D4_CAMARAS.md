@@ -1,5 +1,11 @@
 # Guía D4: computadora «cámaras» (para el Claude Code de esta computadora)
 
+> **Ejecutada el 2026-12-06 en VM; ver `evidencia_D4/`.** Tres VM Debian 12 (QEMU/KVM) en una laptop, datos sintéticos, no extrapolables.
+>
+> Lecciones prácticas que muestra la evidencia:
+> - Cargar `scripts/enlace.sh` (o usar `scripts/perfil.sh`) **antes** de `docker compose`, para que `docker compose` reciba las variables del enlace (`ENLACE`, `IP_OFICINA`, `IP_CAMARAS`).
+> - En una VM sin GPU, Frigate usa `openvino` con `device: CPU` (no el tipo `cpu`) y se quitó el bloque `devices: /dev/dri/renderD128` del Compose (corrección versionada, anotada en la evidencia); es una adaptación solo de la VM (inferencia de unos 13 ms con YOLOv9-t).
+
 Esta computadora corre **solo la parte cámaras**: Mosquitto, Frigate, MediaMTX, el simulador de cámara, el conector y su proxy HTTPS (Caddy).
 La otra computadora, «oficina», corre Postgres, Odoo con el módulo `condo_incidencias` y Caddy. Los dos Claude no se hablan: **el usuario hace de puente**.
 Es el espejo de `GUIA_D4_OFICINA.md` (repo `oficina`). Ejecuta **solo el paso que el usuario te pida** («haz el paso N»). Al terminar cada paso, anota el resultado en `evidencia_D4/camaras.md` y dile al usuario qué tiene que llevar a la otra computadora.

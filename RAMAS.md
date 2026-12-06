@@ -108,7 +108,7 @@ sequenceDiagram
 
 - `devsecops/despliega.sh <conector|proxy_cam>`: lee la imagen del servicio en `compose.yaml` (proyecto `condo_cam`), guarda el ID de la imagen vigente en `cache/anterior/<servicio>` y en `devsecops/entorno/imagenes_registradas.log`, reconstruye y levanta solo ese servicio con `up -d --no-deps --wait` (espera `ESPERA`, 60 s por defecto). Si no queda sano, ejecuta `rollback.sh`. No toca los demás contenedores.
 - `devsecops/rollback.sh <servicio>`: re-etiqueta la imagen anterior registrada y recrea el servicio con `--force-recreate --wait`. Falla si no hay imagen anterior registrada o si ya no existe localmente.
-- El despliegue es **local** (no lo ejecuta GitHub Actions): el pipeline autoriza, el autor despliega.
+- El despliegue es **local** (no lo ejecuta GitHub Actions): el pipeline autoriza, el autor despliega con `despliega.sh` (CD manual o semiautomático, decisión del autor del 2026-12-06).
 
 ## Pruebas por etapa
 
@@ -123,9 +123,9 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s pruebas/unitarias    #
 
 Lo que **no** corre en CI: levantar el stack completo, Frigate (detección con GPU/CPU), MQTT real ni el guion de `pruebas/distribuido/`. Eso se valida a mano en las VM de D4.
 
-## Configuración manual en GitHub (Settings)
+## Configuración en GitHub (hecha el 2026-12-06)
 
-> Estos pasos los hace el autor a mano en la web de GitHub (Settings del repo). **El agente no los aplicó**: hasta que se configuren, el modelo de ramas es una convención, no una restricción técnica.
+> Estos pasos los hizo el autor a mano en la web de GitHub y **ya están configurados** en este repo: `main` protegida (exige PR) y entorno «produccion» con revisor requerido. Se usaron en el PR n.º 2 (2026-12-06): el pipeline de producción se detuvo en «Aprobación humana» hasta que el autor aprobó en el entorno. Los pasos siguientes quedan como referencia para reproducir la configuración.
 
 1. **Protección de `main` y de `staging`** (Settings > Branches > Add branch protection rule, una regla por rama):
    - Require a pull request before merging (PR obligatorio).
